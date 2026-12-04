@@ -1,0 +1,2484 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบจัดการร้านหอมหัวใหญ่และกระเทียม</title>
+<style>
+:root{--bg:#f4f6f3;--panel:#fff;--ink:#202820;--muted:#6c766d;--green:#2d6a4f;--green2:#e6f2e9;--line:#e1e7e0;--red:#b33b35;--amber:#8a5b0a;--shadow:0 8px 28px #1833210b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 13px;background:var(--green);color:white;font-weight:650}button.secondary{background:#edf1ed;color:#29372d;border:1px solid var(--line)}button.danger{background:#fff0ef;color:var(--red);border:1px solid #f2d1cf}button.small{padding:5px 8px;font-size:12px}.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.sidebar{background:#183d2c;color:white;padding:24px 15px}.brand{font-size:19px;font-weight:800;line-height:1.3;padding:4px 10px 24px}.brand small{display:block;font-size:12px;font-weight:500;color:#c5d9ca;margin-top:7px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#d8e6db;text-align:left;font-weight:550;font-size:14px}.nav button.active,.nav button:hover{background:#2a5a42;color:white}.main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap}.top h1{margin:0;font-size:26px}.muted{color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.stat-label{font-size:13px;color:var(--muted)}.stat{font-size:25px;font-weight:800;margin:7px 0 2px}.stat-sub{font-size:12px;color:var(--muted)}.panel{margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 15px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px;flex-wrap:wrap}.section-head h2{margin:0;font-size:22px}.grid2{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:16px;align-items:start}.form-grid{display:grid;gap:11px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:9px 10px;border:1px solid #d6ded6;border-radius:8px;background:#fff;color:var(--ink);min-width:0}.field textarea{min-height:70px;resize:vertical}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.toolbar input,.toolbar select{width:auto;min-width:140px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:680px;background:white}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f7f9f6;color:#667166;font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}.right{text-align:right}.pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;background:var(--green2);color:var(--green);white-space:nowrap}.pill.warn{background:#fff4dd;color:var(--amber)}.pill.bad{background:#fff0ef;color:var(--red)}.pill.blue{background:#e8f1ff;color:#1d4f91}.empty{text-align:center;color:var(--muted);padding:24px}.notice{padding:11px 13px;background:#edf6ef;border:1px solid #d3e8d8;border-radius:9px;color:#27583c;font-size:13px;margin-bottom:14px}.notice.warn{background:#fff8e8;border-color:#f0dfb0;color:#7a5a12}.notice.bad{background:#fff0ef;border-color:#f2d1cf;color:var(--red)}.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.footer-note{font-size:12px;color:var(--muted);margin-top:18px}.flow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.flow .step{background:#eef5ef;border:1px solid #d5e5d8;border-radius:999px;padding:6px 12px;font-size:12px;color:#2d5a3d}.flow .step b{margin-right:4px}.flow .step.active{background:#d7eadc;outline:2px solid #2d6a4f}
+.qty-box{display:grid;grid-template-columns:1fr;gap:10px}
+.qty-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfb}
+.qty-card h4{margin:0 0 4px;font-size:14px}.qty-card .hint{font-size:11px;color:var(--muted);margin-bottom:8px}
+.modal-back{position:fixed;inset:0;background:#0b1a1288;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:white;border-radius:16px;max-width:520px;width:100%;padding:20px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 12px;font-size:18px}
+.report-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.report-controls label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.report-controls select,.report-controls input[type=date]{padding:8px 10px;border:1px solid #d6ded6;border-radius:8px;background:#fff}
+.report-title{text-align:center;margin:8px 0 4px}
+.report-title h2{margin:0;font-size:20px}
+.report-title .range{color:var(--muted);font-size:14px;margin-top:4px}
+.report-title .unit-note{color:var(--muted);font-size:12px;margin-top:2px}
+.ledger th.daycol,.ledger td.daycol{text-align:right;min-width:64px;font-variant-numeric:tabular-nums}
+.ledger th.open,.ledger td.open{background:#fffbeb}
+.ledger th.waste,.ledger td.waste{background:#fff0ef}
+.ledger th.remain,.ledger td.remain{background:#f3faf4;font-weight:700}
+.ledger tfoot td{background:#f7f9f6;font-weight:700}
+.ledger .num{text-align:right;font-variant-numeric:tabular-nums}
+.sales-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.sales-table th.profit,.sales-table td.profit{background:#f3faf4;font-weight:700}
+.sales-table th.excess,.sales-table td.excess{background:#fff8e8}
+.sales-table th.cost,.sales-table td.cost{background:#f7f9f6}
+.sales-table tfoot td{background:#f7f9f6;font-weight:700}
+.profit-pos{color:#1b5e3a}.profit-neg{color:var(--red)}
+.bill-pick{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfb;margin-bottom:8px;cursor:pointer}
+.bill-pick:hover,.bill-pick.active{border-color:var(--green);background:var(--green2)}
+.bill-pick .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bill-lines{margin-top:6px;padding-top:6px;border-top:1px dashed #d5e0d6;font-size:12px;color:var(--muted)}
+.bill-lines div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.tx-group{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff}
+.tx-group-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;background:#f3f7f3;border-bottom:1px solid var(--line)}
+.tx-group-head h3{margin:0;font-size:15px}
+.tx-group .table-wrap{border:0;border-radius:0}
+.tx-group table{min-width:900px}
+.storage-bar{height:18px;background:#e8eee8;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.storage-bar > span{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s ease}
+.storage-bar.warn > span{background:#d4a017}
+.storage-bar.bad > span{background:var(--red)}
+.storage-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.storage-breakdown{display:grid;gap:8px}
+.storage-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfb}
+.storage-row .bar-mini{height:8px;background:#e8eee8;border-radius:999px;overflow:hidden;min-width:80px;width:120px}
+.storage-row .bar-mini > span{display:block;height:100%;background:#6a9b7a}
+.check-list{display:grid;gap:8px;margin:10px 0}
+.check-list label{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfb;cursor:pointer}
+.check-list label:hover{border-color:var(--green)}
+.filter-sum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:12px 14px;background:#f3f7f3;border:1px solid #d5e5d8;border-radius:12px}
+.filter-sum .fs-item{min-width:120px}
+.filter-sum .fs-label{font-size:12px;color:var(--muted)}
+.filter-sum .fs-val{font-size:18px;font-weight:800;margin-top:2px}
+.ms{position:relative;min-width:160px;user-select:none}
+.ms-btn{width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid #d6ded6;border-radius:8px;padding:9px 28px 9px 10px;font-weight:500;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-btn:after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px}
+.ms.open .ms-btn{border-color:var(--green);box-shadow:0 0 0 2px #2d6a4f22}
+.ms-btn.has{background:var(--green2);border-color:#b7d4c0;font-weight:650}
+.ms-menu{display:none;position:absolute;z-index:40;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:320px;max-height:260px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px}
+.ms.open .ms-menu{display:block}
+.ms-opt{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.ms-opt:hover{background:#f3f7f3}
+.ms-opt input{margin:0}
+.ms-actions{display:flex;gap:6px;padding:4px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.ms-actions button{padding:4px 8px;font-size:11px}
+.toolbar .ms{min-width:150px}
+@media print{
+.sidebar,.top .quick-actions,.footer-note,.no-print{display:none!important}
+.shell{display:block}.main{padding:0;max-width:none}
+.panel,.card{box-shadow:none;border-color:#ccc}
+body{background:#fff}
+}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}.sidebar{padding:14px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.main{padding:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr}.qty-box{grid-template-columns:1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px}.stat{font-size:20px}.main{padding:12px}.top h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand">🧄 หอม & กระเทียม<small>ซื้อ → ขึ้นรถ → ตัดบิล → เก็บเงิน · Offline</small></div>
+<nav class="nav" id="nav">
+<button data-page="dashboard" class="active">▦ ภาพรวม</button>
+<button data-page="stock">▤ 2. สต็อก</button>
+<button data-page="purchases">＋ บันทึกซื้อ</button>
+<button data-page="loads">🚚 ขึ้นรถ (ตัดสต็อก)</button>
+<button data-page="billing">🧾 ตัดบิลกลับ</button>
+<button data-page="billTx">☰ รายการตัดบิล</button>
+<button data-page="collections">💰 เก็บเงิน</button>
+<button data-page="expenses">💸 ค่าใช้จ่ายอื่นๆ</button>
+<button data-page="claims">♧ เคลมของเสีย</button>
+<button data-page="reports">▥ รายงานสต็อก</button>
+<button data-page="sales">฿ รายงานขาย</button>
+<button data-page="settings">⚙ ตั้งค่า</button>
+<button data-page="storage">💾 จัดการข้อมูล</button>
+<button data-page="backup">⇧ สำรองข้อมูล</button>
+</nav>
+</aside>
+<main class="main">
+<div class="top">
+<div>
+<h1 id="pageTitle">ภาพรวมร้าน</h1>
+<div class="muted" id="todayLabel"></div>
+</div>
+<div class="quick-actions no-print">
+<button class="secondary" type="button" onclick="exportCSV('loads')">ส่งออกขึ้นรถ CSV</button>
+</div>
+</div>
+<div id="app"></div>
+<div class="footer-note no-print">ข้อมูลเก็บใน localStorage ของเบราว์เซอร์เครื่องนี้ · ควรสำรอง JSON เป็นประจำ · เช็คพื้นที่ที่แท็บ จัดการข้อมูล</div>
+</main>
+</div>
+<div id="modalRoot"></div>
+
+<script>
+const KEY = 'onion_garlic_shop_v2';
+const LOAD_TYPES = [{ id: 'ส่งลูกค้า', label: 'ขึ้นรถ-ส่งลูกค้า' }];
+const PAY_METHODS = ['สด', 'โอน', 'เช็ค'];
+const EXPENSE_CATS = ['ค่าขนส่ง','ค่าแรง','ค่าน้ำมัน','ค่าเช่า','ค่าน้ำ/ไฟ','วัสดุสิ้นเปลือง','ซ่อมบำรุง','อื่นๆ'];
+const DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const STORAGE_WARN = 0.80;
+const STORAGE_CRITICAL = 0.92;
+const DEFAULT_QUOTA_ESTIMATE = 5 * 1024 * 1024;
+const OPEN_LOAD_STATUSES = ['pending','partial','over'];
+
+const defaultData = {
+  products: [
+    { id: 'p1', name: 'หอมหัวใหญ่', unitKg: 10 },
+    { id: 'p2', name: 'กระเทียม', unitKg: 10 }
+  ],
+  suppliers: [], customers: [], purchases: [], loads: [], bills: [], collections: [], claims: [], expenses: []
+};
+
+let db = loadDB();
+let page = 'dashboard';
+let editing = {};
+let billTargetId = null;
+let preloadProductId = '';
+let collectBillId = null;
+let collectGroupKey = null;
+let collectReportMode = 'week';
+let collectReportAnchor = dateToday();
+let storageInfoCache = null;
+let reportMode = 'week';
+let reportAnchor = dateToday();
+let salesMode = 'week';
+let salesAnchor = dateToday();
+let carryTargetDate = '';
+
+function loadDB() {
+  try {
+    let x = JSON.parse(localStorage.getItem(KEY));
+    if (!x) {
+      const old = JSON.parse(localStorage.getItem('onion_garlic_shop_v1') || 'null');
+      if (old && old.products) {
+        x = {
+          products: old.products || [], suppliers: old.suppliers || [], customers: old.customers || [],
+          purchases: old.purchases || [],
+          loads: (old.loads || []).filter(l => l.loadType !== 'รวม'),
+          bills: old.bills || [], collections: old.collections || [], claims: old.claims || [], expenses: old.expenses || []
+        };
+      }
+    }
+    if (!x || !x.products) return structuredClone(defaultData);
+    if (!Array.isArray(x.loads)) x.loads = [];
+    x.loads = x.loads.filter(l => {
+      if (l.loadType !== 'รวม') return true;
+      return (x.bills || []).some(b => b.loadId === l.id);
+    });
+    ['bills','collections','claims','purchases','expenses'].forEach(k => { if (!Array.isArray(x[k])) x[k] = []; });
+    x.bills.forEach(b => {
+      if (!b.billNo || !String(b.billNo).trim()) b.billNo = b.legacy ? ('OLD-' + String(b.id).slice(-6).toUpperCase()) : ('B' + String(b.id).slice(-6).toUpperCase());
+      if (b.legacy == null) b.legacy = !b.loadId;
+    });
+    return x;
+  } catch (e) { return structuredClone(defaultData); }
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(db));
+    storageInfoCache = null;
+    return true;
+  } catch (e) {
+    const msg = String(e && e.name === 'QuotaExceededError'
+      ? 'พื้นที่เก็บข้อมูลในเบราว์เซอร์เต็ม (QuotaExceeded)\n\nไปแท็บ «💾 จัดการข้อมูล» เพื่อสำรอง JSON แล้วล้างข้อมูลเก่า หรือ Reset'
+      : 'บันทึกไม่สำเร็จ: ' + (e && e.message ? e.message : e));
+    alert(msg);
+    try { setPage('storage'); } catch (_) {}
+    return false;
+  }
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function money(n) { return Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' บาท'; }
+function moneyShort(n) { return Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function num(n) { return Number(n) || 0; }
+function dateToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function parseYMD(s) {
+  const [y,m,d] = String(s).split('-').map(Number);
+  return new Date(y, (m||1)-1, d||1);
+}
+function toYMD(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function addDaysYMD(s, days) {
+  const d = parseYMD(s || dateToday());
+  d.setDate(d.getDate() + days);
+  return toYMD(d);
+}
+function niceDate(s) {
+  if (!s) return '-';
+  const d = new Date(s + 'T00:00:00');
+  return isNaN(d) ? s : d.toLocaleDateString('th-TH');
+}
+function fmtNum(n) {
+  const v = Math.round(num(n) * 1000) / 1000;
+  return v.toLocaleString('th-TH', { maximumFractionDigits: 3 });
+}
+function options(items, selected, placeholder = '— เลือก —') {
+  return `<option value="">${placeholder}</option>` + items.map(x =>
+    `<option value="${esc(x.id)}" ${x.id===selected?'selected':''}>${esc(x.name)}</option>`
+  ).join('');
+}
+function productName(id) { return db.products.find(x => x.id === id)?.name || 'ไม่พบสินค้า'; }
+function supplierName(id) { return db.suppliers.find(x => x.id === id)?.name || '-'; }
+function customerName(id) { return db.customers.find(x => x.id === id)?.name || '-'; }
+function loadTypeLabel(id) { return LOAD_TYPES.find(x => x.id === id)?.label || id || '-'; }
+function loadTypePill(id) { return id === 'ส่งลูกค้า' ? 'blue' : ''; }
+function billDisplayNo(b) {
+  if (!b) return '-';
+  return (b.billNo && String(b.billNo).trim()) || ('B' + String(b.id).slice(-6).toUpperCase());
+}
+function ensureBillNo(b) {
+  if (!b.billNo || !String(b.billNo).trim()) {
+    b.billNo = b.legacy ? ('OLD-' + String(b.id).slice(-6).toUpperCase()) : ('B' + String(b.id).slice(-6).toUpperCase());
+  }
+  return b.billNo;
+}
+function billGroupKey(b) {
+  return String(billDisplayNo(b)).trim().toLowerCase() + '|' + String(b.date || '');
+}
+function billedKg(loadId) {
+  return db.bills.filter(b => b.loadId === loadId).reduce((s,b) => s + num(b.kg), 0);
+}
+function remainingKg(load) {
+  return Math.round((num(load.kg) - billedKg(load.id)) * 1000) / 1000;
+}
+function loadStatus(load) {
+  const rem = remainingKg(load);
+  const billed = billedKg(load.id);
+  if (billed <= 0) return { key:'pending', label:'รอตัดบิล', cls:'warn' };
+  if (rem > 0.0005) return { key:'partial', label:'ตัดบางส่วน', cls:'blue' };
+  if (rem < -0.0005) return { key:'over', label:'บิลเกินขึ้นรถ', cls:'bad' };
+  return { key:'done', label:'ตัดครบ', cls:'' };
+}
+
+function collectedAmount(billId, excludeId) {
+  return db.collections
+    .filter(c => c.billId === billId && c.status === 'เก็บแล้ว' && c.id !== excludeId)
+    .reduce((s, c) => s + num(c.amount), 0);
+}
+function billCollectInfo(bill, excludeId) {
+  const total = num(bill.total);
+  const got = collectedAmount(bill.id, excludeId);
+  const remain = Math.round((total - got) * 100) / 100;
+  let key = 'pending', label = 'ค้างเก็บ', cls = 'warn';
+  if (total <= 0) { key = 'na'; label = 'ไม่ต้องเก็บ'; cls = 'blue'; }
+  else if (got <= 0) { key = 'pending'; label = 'ค้างเก็บ'; cls = 'warn'; }
+  else if (remain > 0.009) { key = 'partial'; label = 'เก็บบางส่วน'; cls = 'blue'; }
+  else { key = 'done'; label = 'เก็บครบ'; cls = ''; }
+  return { total, got, remain, key, label, cls };
+}
+
+function buildBillGroups() {
+  const map = new Map();
+  db.bills.forEach(b => {
+    if (num(b.total) <= 0) return;
+    const key = billGroupKey(b);
+    if (!map.has(key)) {
+      map.set(key, { key, billNo: billDisplayNo(b), date: b.date || '', bills: [], customerIds: new Set(), legacy: false });
+    }
+    const g = map.get(key);
+    g.bills.push(b);
+    if (b.customerId) g.customerIds.add(b.customerId);
+    if (b.legacy) g.legacy = true;
+  });
+  return [...map.values()].map(g => {
+    g.bills.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    const lines = g.bills.map(b => ({ b, info: billCollectInfo(b) }));
+    const total = lines.reduce((s, x) => s + x.info.total, 0);
+    const got = lines.reduce((s, x) => s + x.info.got, 0);
+    const remain = Math.round((total - got) * 100) / 100;
+    let key = 'pending', label = 'ค้างเก็บ', cls = 'warn';
+    if (total <= 0) { key = 'na'; label = 'ไม่ต้องเก็บ'; cls = 'blue'; }
+    else if (got <= 0) { key = 'pending'; label = 'ค้างเก็บ'; cls = 'warn'; }
+    else if (remain > 0.009) { key = 'partial'; label = 'เก็บบางส่วน'; cls = 'blue'; }
+    else { key = 'done'; label = 'เก็บครบ'; cls = ''; }
+    const customers = [...g.customerIds].map(id => customerName(id)).filter(n => n && n !== '-');
+    const productSummary = lines.map(x => {
+      const name = x.b.productId ? productName(x.b.productId) : (x.b.legacy ? 'บิลเก่า' : '—');
+      return `${name} ${fmtNum(x.b.kg)} กก. (${moneyShort(x.info.total)})`;
+    }).join(' · ');
+    return {
+      key: g.key, billNo: g.billNo, date: g.date, bills: g.bills, lines, legacy: g.legacy, customers,
+      customerLabel: customers.length ? customers.join(', ') : '—', productSummary, lineCount: lines.length,
+      info: { total, got, remain, key, label, cls }
+    };
+  });
+}
+function getBillGroup(key) { return buildBillGroups().find(g => g.key === key) || null; }
+function getBillGroupByBillId(billId) {
+  const b = db.bills.find(x => x.id === billId);
+  if (!b) return null;
+  return getBillGroup(billGroupKey(b));
+}
+function collectableGroups() {
+  return buildBillGroups()
+    .filter(g => g.info.key !== 'done' && g.info.key !== 'na')
+    .sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.billNo.localeCompare(b.billNo, 'th'));
+}
+function collectableBills() {
+  return db.bills.filter(b => num(b.total) > 0).map(b => ({ b, info: billCollectInfo(b) })).filter(x => x.info.key !== 'done');
+}
+
+function totals() {
+  const purchase = db.purchases.reduce((s,r) => s + num(r.total), 0);
+  const billSales = db.bills.reduce((s,r) => s + num(r.total), 0);
+  const claims = db.claims.reduce((s,r) => s + num(r.claimValue), 0);
+  const expenses = (db.expenses || []).reduce((s,r) => s + num(r.amount), 0);
+  const stock = {};
+  db.products.forEach(p => { stock[p.id] = 0; });
+  db.purchases.forEach(r => { stock[r.productId] = (stock[r.productId]||0) + num(r.kg); });
+  db.loads.forEach(r => { stock[r.productId] = (stock[r.productId]||0) - num(r.kg); });
+  db.claims.forEach(r => { if (r.deductStock) stock[r.productId] = (stock[r.productId]||0) - num(r.kg); });
+  const openLoads = db.loads.filter(l => remainingKg(l) > 0.0005);
+  const openKg = openLoads.reduce((s,l) => s + remainingKg(l), 0);
+  const loadKg = db.loads.reduce((s,r) => s + num(r.kg), 0);
+  const billedTotalKg = db.bills.reduce((s,r) => s + num(r.kg), 0);
+  const collected = db.collections.filter(c => c.status === 'เก็บแล้ว').reduce((s,c) => s + num(c.amount), 0);
+  const groups = collectableGroups();
+  const pendingCollect = groups.reduce((s,g) => s + Math.max(0, g.info.remain), 0);
+  const pendingCollectCount = groups.length;
+  return { purchase, billSales, claims, expenses, stock, totalKg: Object.values(stock).reduce((s,n)=>s+n,0), loadKg, openKg, openCount: openLoads.length, billedTotalKg, collected, pendingCollect, pendingCollectCount };
+}
+
+/* ===== Multi-select helpers ===== */
+function msHTML(id, opts, selectedValues, allLabel) {
+  const sel = new Set((selectedValues || []).map(String).filter(Boolean));
+  const labels = opts.filter(o => sel.has(String(o.value))).map(o => o.label);
+  const btnText = !sel.size ? (allLabel || 'ทั้งหมด') : (labels.length <= 2 ? labels.join(', ') : labels.slice(0,2).join(', ') + ' +' + (labels.length-2));
+  const has = sel.size > 0;
+  return `<div class="ms" id="${esc(id)}" data-ms="${esc(id)}">
+<button type="button" class="ms-btn ${has?'has':''}" onclick="msToggle('${esc(id)}')">${esc(btnText)}</button>
+<div class="ms-menu" onclick="event.stopPropagation()">
+<div class="ms-actions">
+<button type="button" class="secondary small" onclick="msSelectAll('${esc(id)}')">เลือกทั้งหมด</button>
+<button type="button" class="secondary small" onclick="msClear('${esc(id)}')">ล้าง</button>
+</div>
+${opts.map(o => {
+  const v = String(o.value);
+  const checked = sel.has(v) ? 'checked' : '';
+  return `<label class="ms-opt"><input type="checkbox" value="${esc(v)}" ${checked} onchange="msChanged('${esc(id)}')"><span>${esc(o.label)}</span></label>`;
+}).join('')}
+</div>
+</div>`;
+}
+function msGet(id) {
+  const root = document.getElementById(id);
+  if (!root) return [];
+  return [...root.querySelectorAll('input[type=checkbox]:checked')].map(x => x.value);
+}
+function msToggle(id) {
+  document.querySelectorAll('.ms.open').forEach(el => { if (el.id !== id) el.classList.remove('open'); });
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+function msSelectAll(id) {
+  const root = document.getElementById(id);
+  if (!root) return;
+  root.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = true; });
+  msChanged(id);
+}
+function msClear(id) {
+  const root = document.getElementById(id);
+  if (!root) return;
+  root.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = false; });
+  msChanged(id);
+}
+function msChanged(id) {
+  const root = document.getElementById(id);
+  if (!root) return;
+  const opts = [...root.querySelectorAll('.ms-opt')].map(lab => {
+    const inp = lab.querySelector('input');
+    return { value: inp.value, label: lab.querySelector('span')?.textContent || inp.value, checked: inp.checked };
+  });
+  const labels = opts.filter(o => o.checked).map(o => o.label);
+  const btn = root.querySelector('.ms-btn');
+  if (btn) {
+    btn.textContent = !labels.length ? 'ทั้งหมด' : (labels.length <= 2 ? labels.join(', ') : labels.slice(0,2).join(', ') + ' +' + (labels.length-2));
+    btn.classList.toggle('has', labels.length > 0);
+  }
+  if (id.startsWith('load')) filterLoads();
+  else if (id.startsWith('btx')) refreshBillTxList();
+  else if (id.startsWith('col')) filterCollections();
+  else if (id.startsWith('exp')) filterExpenses();
+  else if (id.startsWith('pur')) filterPurchases();
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.ms')) document.querySelectorAll('.ms.open').forEach(el => el.classList.remove('open'));
+});
+
+function byteLength(str) {
+  try { if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(String(str ?? '')).length; } catch (_) {}
+  let s = String(str ?? ''), n = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c < 0x80) n += 1; else if (c < 0x800) n += 2;
+    else if (c >= 0xd800 && c <= 0xdfff) { n += 4; i++; } else n += 3;
+  }
+  return n;
+}
+function fmtBytes(n) {
+  const v = Math.max(0, Number(n) || 0);
+  if (v < 1024) return v.toFixed(0) + ' B';
+  if (v < 1024 * 1024) return (v / 1024).toFixed(1) + ' KB';
+  return (v / (1024 * 1024)).toFixed(2) + ' MB';
+}
+function measureLocalStorage() {
+  let total = 0; const items = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i); if (k == null) continue;
+      const val = localStorage.getItem(k) || '';
+      const size = byteLength(k) + byteLength(val);
+      total += size;
+      items.push({ key: k, size, isApp: k === KEY || k === 'onion_garlic_shop_v1' });
+    }
+  } catch (_) {}
+  items.sort((a, b) => b.size - a.size);
+  return { total, items };
+}
+function measureDbParts() {
+  const parts = [
+    { id: 'products', label: 'สินค้า (master)', data: db.products },
+    { id: 'suppliers', label: 'Supplier (master)', data: db.suppliers },
+    { id: 'customers', label: 'ลูกค้า (master)', data: db.customers },
+    { id: 'purchases', label: 'บันทึกซื้อ', data: db.purchases },
+    { id: 'loads', label: 'ขึ้นรถ', data: db.loads },
+    { id: 'bills', label: 'บิล', data: db.bills },
+    { id: 'collections', label: 'เก็บเงิน', data: db.collections },
+    { id: 'claims', label: 'เคลม', data: db.claims },
+    { id: 'expenses', label: 'ค่าใช้จ่ายอื่นๆ', data: db.expenses || [] }
+  ];
+  return parts.map(p => {
+    const json = JSON.stringify(p.data || []);
+    return { ...p, count: (p.data || []).length, size: byteLength(json) };
+  }).sort((a, b) => b.size - a.size);
+}
+async function getStorageQuota() {
+  try {
+    if (navigator.storage && navigator.storage.estimate) {
+      const est = await navigator.storage.estimate();
+      return { quota: est.quota || DEFAULT_QUOTA_ESTIMATE, usage: est.usage || 0, source: 'navigator.storage.estimate (ทั้ง origin)', note: 'ตัวเลขนี้รวม cache/IndexedDB ด้วย ไม่ใช่แค่ localStorage' };
+    }
+  } catch (_) {}
+  return { quota: DEFAULT_QUOTA_ESTIMATE, usage: null, source: 'ประมาณการ (Chrome มัก ~5MB ต่อ origin สำหรับ localStorage)', note: 'เบราว์เซอร์ไม่รองรับ estimate — ใช้ค่าประมาณ 5MB' };
+}
+async function refreshStorageInfo(force) {
+  if (storageInfoCache && !force) return storageInfoCache;
+  const ls = measureLocalStorage();
+  const parts = measureDbParts();
+  const appItem = ls.items.find(x => x.key === KEY);
+  const appSize = appItem ? appItem.size : byteLength(JSON.stringify(db));
+  const quotaInfo = await getStorageQuota();
+  const lsQuota = DEFAULT_QUOTA_ESTIMATE;
+  const ratio = lsQuota > 0 ? (ls.total / lsQuota) : 0;
+  let level = 'ok';
+  if (ratio >= STORAGE_CRITICAL) level = 'bad';
+  else if (ratio >= STORAGE_WARN) level = 'warn';
+  storageInfoCache = { lsTotal: ls.total, lsItems: ls.items, appSize, parts, lsQuota, ratio, level, quotaInfo, checkedAt: new Date().toISOString() };
+  return storageInfoCache;
+}
+
+function setPage(p, productId) {
+  page = p; editing = {}; billTargetId = null; preloadProductId = productId || '';
+  if (p !== 'collections') { collectBillId = null; collectGroupKey = null; }
+  closeModal();
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  render();
+}
+function goLoadFromStock(productId) { setPage('loads', productId); }
+function goCollectBill(billId) {
+  collectBillId = billId;
+  const g = getBillGroupByBillId(billId);
+  collectGroupKey = g ? g.key : null;
+  setPage('collections');
+}
+function goCollectGroup(groupKey) {
+  collectGroupKey = groupKey; collectBillId = null; setPage('collections');
+}
+
+document.getElementById('nav').addEventListener('click', e => {
+  const b = e.target.closest('button[data-page]');
+  if (b) setPage(b.dataset.page);
+});
+document.getElementById('todayLabel').textContent = 'วันที่ ' + niceDate(dateToday());
+
+function render() {
+  const titles = {
+    dashboard:'ภาพรวมร้าน', stock:'2. สต็อกคงเหลือ', purchases:'บันทึกซื้อสินค้า',
+    loads:'ขึ้นรถ (ตัดสต็อก)', billing:'ตัดบิลกลับจากขึ้นรถ', billTx:'รายการตัดบิล (แต่ละ transaction)',
+    collections:'เก็บเงินตามบิล', expenses:'ค่าใช้จ่ายอื่นๆ', claims:'เคลมของเสีย', reports:'รายงานสต็อกแบบสมุด',
+    sales:'รายงานขาย / กำไร', settings:'ตั้งค่าข้อมูล', storage:'จัดการพื้นที่ข้อมูล', backup:'สำรองและกู้คืนข้อมูล'
+  };
+  document.getElementById('pageTitle').textContent = titles[page] || 'ระบบจัดการร้าน';
+  const root = document.getElementById('app');
+  const pages = {
+    dashboard: dashboardHTML, stock: stockHTML, purchases: purchasesHTML,
+    loads: loadsHTML, billing: billingHTML, billTx: billTxHTML, collections: collectionsHTML,
+    expenses: expensesHTML, claims: claimsHTML, reports: reportsHTML, sales: salesHTML,
+    settings: settingsHTML, storage: storageHTML, backup: backupHTML
+  };
+  root.innerHTML = pages[page]();
+  if (page === 'settings') bindSettings();
+  if (page === 'collections') bindCollections();
+  if (page === 'expenses') bindExpenses();
+  if (page === 'storage') bindStoragePage();
+  if (page === 'billTx') bindBillTx();
+  if (page === 'loads') bindLoadsPage();
+  if (page === 'purchases') bindPurchasesPage();
+  if (billTargetId) openBillModal(billTargetId);
+}
+
+function flowBar(active) {
+  const steps = [
+    { id:'purchases', n:1, t:'บันทึกซื้อ' },
+    { id:'stock', n:2, t:'ดูสต็อก' },
+    { id:'loads', n:3, t:'ขึ้นรถ ตัดสต็อก' },
+    { id:'billing', n:4, t:'ตัดบิลกลับ' },
+    { id:'collections', n:5, t:'เก็บเงิน' }
+  ];
+  return `<div class="flow">${steps.map(s =>
+    `<span class="step ${s.id===active?'active':''}"><b>${s.n}.</b>${s.t}</span>`
+  ).join('')}</div>`;
+}
+
+function storageBannerHTML(info) {
+  if (!info) return '';
+  if (info.level === 'bad') return `<div class="notice bad"><b>พื้นที่ใกล้เต็มมาก (${(info.ratio*100).toFixed(0)}%)</b> — ควรสำรอง JSON แล้วล้างข้อมูลเก่าหรือ Reset ทันที</div>`;
+  if (info.level === 'warn') return `<div class="notice warn"><b>พื้นที่ใช้งานสูง (${(info.ratio*100).toFixed(0)}%)</b> — แนะนำสำรอง JSON และลบประวัติเก่าที่ไม่ใช้</div>`;
+  return '';
+}
+
+function dashboardHTML() {
+  const t = totals();
+  const today = dateToday();
+  const loadToday = db.loads.filter(x => x.date === today);
+  const expToday = (db.expenses||[]).filter(x => x.date === today);
+  const open = db.loads.map(l => ({ l, rem: remainingKg(l), st: loadStatus(l) }))
+    .filter(x => x.rem > 0.0005 || x.st.key === 'over')
+    .sort((a,b) => (a.l.date||'').localeCompare(b.l.date||''));
+  const pendingGroups = collectableGroups().slice(0, 8);
+  const openBlock = open.length
+    ? `<div class="table-wrap"><table>
+<thead><tr><th>วันที่ขึ้นรถ</th><th>ประเภท</th><th>สินค้า</th><th class="right">ขึ้นรถ</th><th class="right">ตัดบิลแล้ว</th><th class="right">เหลือ</th><th>สถานะ</th><th></th></tr></thead>
+<tbody>${open.slice(0,10).map(({l,rem,st}) => `<tr>
+<td>${niceDate(l.date)}</td>
+<td><span class="pill ${loadTypePill(l.loadType)}">${esc(loadTypeLabel(l.loadType))}</span></td>
+<td>${esc(productName(l.productId))}${l.customerId?`<div class="muted">${esc(customerName(l.customerId))}</div>`:''}</td>
+<td class="right">${fmtNum(l.kg)}</td>
+<td class="right">${fmtNum(billedKg(l.id))}</td>
+<td class="right"><b>${fmtNum(rem)}</b></td>
+<td><span class="pill ${st.cls}">${st.label}</span></td>
+<td><button class="small" type="button" onclick="openBillModal('${l.id}')">ตัดบิล</button></td>
+</tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">ไม่มีรายการรอตัดบิล</div>';
+  const pendingCollectBlock = pendingGroups.length
+    ? `<div class="table-wrap"><table>
+<thead><tr><th>เลขที่บิล</th><th>วันที่</th><th>ลูกค้า</th><th>รายการ</th><th class="right">ยอดรวม</th><th class="right">เก็บแล้ว</th><th class="right">ค้าง</th><th></th></tr></thead>
+<tbody>${pendingGroups.map(g => `<tr>
+<td><b>${esc(g.billNo)}</b>${g.legacy?'<div class="muted">บิลค้างเก่า</div>':''}
+${g.lineCount>1?`<div class="muted">${g.lineCount} รายการรวม</div>`:''}</td>
+<td>${niceDate(g.date)}</td>
+<td>${esc(g.customerLabel)}</td>
+<td class="muted">${esc(g.productSummary)}</td>
+<td class="right">${moneyShort(g.info.total)}</td>
+<td class="right">${moneyShort(g.info.got)}</td>
+<td class="right"><b>${moneyShort(g.info.remain)}</b></td>
+<td><button class="small" type="button" onclick="goCollectGroup('${esc(g.key)}')">เก็บเงิน</button></td>
+</tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">ไม่มีบิลค้างเก็บ</div>';
+  return `
+<div class="notice">ลำดับงาน: <b>ซื้อเข้า</b> → ดูสต็อก → <b>ขึ้นรถ</b> → ตัดบิลกลับ → <b>เก็บเงิน</b> · เลขบิลเดียวกันวันเดียวกัน <b>รวมยอดตั้งเก็บ</b></div>
+${flowBar('dashboard')}
+<div id="dashStorageBanner"></div>
+<div class="cards">
+<div class="card"><div class="stat-label">ยอดซื้อสะสม</div><div class="stat">${money(t.purchase)}</div><div class="stat-sub">${db.purchases.length} รายการ</div></div>
+<div class="card"><div class="stat-label">ยอดตัดบิล</div><div class="stat">${money(t.billSales)}</div><div class="stat-sub">${db.bills.length} บิล · ${fmtNum(t.billedTotalKg)} กก.</div></div>
+<div class="card"><div class="stat-label">ค้างเก็บเงิน</div><div class="stat">${money(t.pendingCollect)}</div><div class="stat-sub">${t.pendingCollectCount} กลุ่มบิล · เก็บแล้ว ${money(t.collected)}</div></div>
+<div class="card"><div class="stat-label">ค่าใช้จ่ายอื่นๆ</div><div class="stat">${money(t.expenses)}</div><div class="stat-sub">วันนี้ ${money(expToday.reduce((s,r)=>s+num(r.amount),0))} · ขึ้นรถวันนี้ ${fmtNum(loadToday.reduce((s,r)=>s+num(r.kg),0))} กก.</div></div>
+</div>
+<div class="panel">
+<div class="section-head"><h2>บิลค้างเก็บเงิน <span class="muted" style="font-size:13px;font-weight:500">(รวมเลขบิล+วันเดียวกัน)</span></h2><button class="secondary small" type="button" onclick="setPage('collections')">ไปหน้าเก็บเงิน</button></div>
+${pendingCollectBlock}
+</div>
+<div class="panel">
+<div class="section-head"><h2>รายการขึ้นรถ-ส่งลูกค้า ที่ยังตัดบิลไม่ครบ</h2>
+<div class="quick-actions">
+<button class="secondary small" type="button" onclick="setPage('billTx')">ดูรายการตัดบิล</button>
+<button class="secondary small" type="button" onclick="setPage('billing')">ไปหน้าตัดบิล</button>
+</div>
+</div>
+${openBlock}
+</div>
+<div class="panel">
+<div class="section-head"><h2>สต็อกคงเหลือ</h2><button class="secondary small" type="button" onclick="setPage('stock')">ไปแท็บสต็อก</button></div>
+${stockTable(true)}
+</div>`;
+}
+
+function stockTable(compact=false) {
+  const t = totals();
+  const rows = db.products.map(p => ({ p, kg: t.stock[p.id]||0 }));
+  return `<div class="table-wrap"><table>
+<thead><tr><th>สินค้า</th><th class="right">คงเหลือ (กก.)</th><th class="right">เทียบหน่วย*</th><th>สถานะ</th><th>ไปยัง</th></tr></thead>
+<tbody>${rows.map(({p,kg}) => `<tr>
+<td>${esc(p.name)}</td>
+<td class="right"><b>${fmtNum(kg)}</b></td>
+<td class="right">${p.unitKg ? fmtNum(kg/p.unitKg)+' หน่วย' : '—'}</td>
+<td>${kg<0?'<span class="pill bad">ติดลบ</span>':kg===0?'<span class="pill warn">หมด</span>':'<span class="pill">มีสินค้า</span>'}</td>
+<td><button class="small" type="button" onclick="goLoadFromStock('${p.id}')">ไปขึ้นรถ (ตัดสต็อก)</button></td>
+</tr>`).join('') || '<tr><td colspan="5" class="empty">ยังไม่มีสินค้า</td></tr>'}</tbody></table></div>
+${compact?'<div class="muted" style="margin-top:8px">* กก./หน่วยจากตั้งค่า · สต็อก = ซื้อ − ขึ้นรถ − เคลมที่ตัด</div>':''}`;
+}
+
+function stockHTML() {
+  const t = totals();
+  return `${flowBar('stock')}
+<div class="panel">
+<div class="section-head"><h2>สต็อกในร้าน</h2>
+<div class="quick-actions">
+<button type="button" onclick="setPage('loads')">ไปขึ้นรถ (ตัดสต็อก)</button>
+<button class="secondary" type="button" onclick="exportCSV('stock')">ส่งออก CSV</button>
+</div>
+</div>
+<div class="notice">สูตร: <b>ซื้อ − ขึ้นรถ − เคลมที่ตัดสต็อก</b></div>
+${stockTable()}
+</div>
+<div class="cards">
+<div class="card"><div class="stat-label">ขึ้นรถสะสม</div><div class="stat" style="font-size:22px">${fmtNum(t.loadKg)} กก.</div></div>
+<div class="card"><div class="stat-label">ตัดบิลแล้ว</div><div class="stat" style="font-size:22px">${fmtNum(t.billedTotalKg)} กก.</div></div>
+<div class="card"><div class="stat-label">รอตัดบิล</div><div class="stat" style="font-size:22px">${fmtNum(t.openKg)} กก.</div></div>
+<div class="card"><div class="stat-label">ค่าใช้จ่ายอื่นๆ</div><div class="stat" style="font-size:22px">${money(t.expenses)}</div></div>
+</div>`;
+}
+
+function purchasesHTML() {
+  const r = editing.purchases ? db.purchases.find(x => x.id === editing.purchases) : null;
+  const form = `<div class="panel"><h2>${r?'แก้ไข':'เพิ่ม'}รายการซื้อ</h2>
+<form class="form-grid" id="purchaseForm">
+<div class="field"><label>วันที่ *</label><input type="date" name="date" value="${esc(r?.date||dateToday())}" required></div>
+<div class="field"><label>สินค้า *</label><select name="productId" required>${options(db.products,r?.productId,'เลือกสินค้า')}</select></div>
+<div class="field"><label>Supplier *</label><select name="supplierId" required>${options(db.suppliers,r?.supplierId,'เลือก Supplier')}</select></div>
+<div class="field"><label>หน่วย *</label>
+<select name="unit" id="unitSelect">
+<option value="kg" ${(!r||r.unit==='kg')?'selected':''}>กิโลกรัม</option>
+<option value="sack" ${r?.unit==='sack'?'selected':''}>กระสอบ</option>
+<option value="crate" ${r?.unit==='crate'?'selected':''}>ลัง</option>
+</select>
+</div>
+<div class="field"><label>จำนวนหน่วย *</label><input type="number" min="0.001" step="0.001" name="qty" value="${esc(r?.qty??'')}" required></div>
+<div class="field"><label>กก. ต่อกระสอบ/ลัง</label><input type="number" min="0.001" step="0.001" name="unitKg" id="unitKgInput" value="${esc(r?.unitKg??'')}"></div>
+<div class="field"><label>ต้นทุนต่อกก. (บาท) *</label><input type="number" min="0" step="0.01" name="priceKg" value="${esc(r?.priceKg??'')}" required></div>
+<div class="field"><label>หมายเหตุ</label><textarea name="note">${esc(r?.note||'')}</textarea></div>
+<div class="form-actions">
+<button type="submit">บันทึกซื้อ</button>
+${r?`<button type="button" class="secondary" onclick="editing.purchases=null;render()">ยกเลิก</button>`:''}
+</div>
+</form></div>`;
+  const table = `<div class="panel">
+<div class="section-head"><h2>ประวัติซื้อ</h2><span class="pill">${db.purchases.length} รายการ</span></div>
+<div class="toolbar">
+<input id="filterText" placeholder="ค้นหาสินค้า / supplier">
+<input type="date" id="filterDate">
+${msHTML('purProductMs', db.products.map(p=>({value:p.id,label:p.name})), [], 'ทุกสินค้า')}
+${msHTML('purSupplierMs', db.suppliers.map(s=>({value:s.id,label:s.name})), [], 'ทุก Supplier')}
+<button class="secondary" type="button" onclick="exportCSV('purchases')">ส่งออก CSV</button>
+</div>
+<div id="purchaseTable">${purchaseTable()}</div>
+</div>`;
+  return `${flowBar('purchases')}<div class="grid2">${form}<div>${table}</div></div>`;
+}
+function bindPurchasesPage() {
+  document.getElementById('purchaseForm')?.addEventListener('submit', savePurchase);
+  document.getElementById('unitSelect')?.addEventListener('change', updateUnitHint);
+  document.getElementById('filterText')?.addEventListener('input', filterPurchases);
+  document.getElementById('filterDate')?.addEventListener('change', filterPurchases);
+  updateUnitHint();
+}
+function updateUnitHint() {
+  const u = document.getElementById('unitSelect'), k = document.getElementById('unitKgInput');
+  if (!u||!k) return;
+  k.required = u.value !== 'kg';
+}
+function calcQtyFields(f) {
+  const unit = f.get('unit'), qty = num(f.get('qty'));
+  const unitKg = unit === 'kg' ? 1 : num(f.get('unitKg'));
+  if (unit !== 'kg' && unitKg <= 0) return null;
+  return { unit, qty, unitKg, kg: qty * unitKg };
+}
+function savePurchase(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const q = calcQtyFields(f);
+  if (!q) { alert('กรุณาระบุกิโลกรัมต่อหน่วย'); return; }
+  const priceKg = num(f.get('priceKg'));
+  const obj = { id: editing.purchases||uid(), date:f.get('date'), productId:f.get('productId'), supplierId:f.get('supplierId'), ...q, priceKg, total:q.kg*priceKg, note:f.get('note')||'' };
+  const old = db.purchases.find(x => x.id === obj.id);
+  if (old) Object.assign(old, obj); else db.purchases.push(obj);
+  editing.purchases = null; if (save()) render();
+}
+function purchaseTable(list=db.purchases) {
+  if (!list.length) return '<div class="empty">ยังไม่มีรายการซื้อ</div>';
+  return `<div class="table-wrap"><table>
+<thead><tr><th>วันที่</th><th>สินค้า</th><th>Supplier</th><th class="right">จำนวน</th><th class="right">ต้นทุน/กก.</th><th class="right">ยอดรวม</th><th></th></tr></thead>
+<tbody>${[...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r => {
+  const unitLabel = r.unit==='kg'?'กก.':r.unit==='sack'?'กระสอบ':'ลัง';
+  return `<tr>
+<td>${niceDate(r.date)}</td>
+<td>${esc(productName(r.productId))}<div class="muted">${esc(r.note||'')}</div></td>
+<td>${esc(supplierName(r.supplierId))}</td>
+<td class="right">${num(r.qty)} ${unitLabel}<div class="muted">= ${fmtNum(r.kg)} กก.</div></td>
+<td class="right">${moneyShort(r.priceKg)}</td>
+<td class="right"><b>${money(r.total)}</b></td>
+<td class="quick-actions">
+<button class="secondary small" type="button" onclick="editing.purchases='${r.id}';render()">แก้ไข</button>
+<button class="danger small" type="button" onclick="deletePurchase('${r.id}')">ลบ</button>
+</td>
+</tr>`;
+}).join('')}</tbody></table></div>`;
+}
+function filterPurchases() {
+  const q = (document.getElementById('filterText')?.value||'').toLowerCase();
+  const d = document.getElementById('filterDate')?.value||'';
+  const prods = msGet('purProductMs');
+  const sups = msGet('purSupplierMs');
+  const rows = db.purchases.filter(r => {
+    if (d && r.date !== d) return false;
+    if (prods.length && !prods.includes(r.productId)) return false;
+    if (sups.length && !sups.includes(r.supplierId)) return false;
+    return `${productName(r.productId)} ${supplierName(r.supplierId)}`.toLowerCase().includes(q);
+  });
+  document.getElementById('purchaseTable').innerHTML = purchaseTable(rows);
+}
+function deletePurchase(id) {
+  if (!confirm('ยืนยันลบรายการซื้อ?')) return;
+  db.purchases = db.purchases.filter(x => x.id !== id); save(); render();
+}
+
+function getOpenCarryCandidates() {
+  return db.loads
+    .map(l => ({ l, rem: remainingKg(l), st: loadStatus(l), billed: billedKg(l.id) }))
+    .filter(x => x.rem > 0.0005)
+    .sort((a,b) => (a.l.date||'').localeCompare(b.l.date||'') || String(a.l.id).localeCompare(String(b.l.id)));
+}
+
+function loadsHTML() {
+  const r = editing.loads ? db.loads.find(x => x.id === editing.loads) : null;
+  const selectedProduct = r?.productId || preloadProductId || '';
+  const openCandidates = getOpenCarryCandidates();
+  const openKgSum = openCandidates.reduce((s,x)=>s+x.rem,0);
+  if (!carryTargetDate) carryTargetDate = addDaysYMD(dateToday(), 1);
+
+  const form = `<div class="panel"><h2>${r?'แก้ไข':'บันทึก'}ขึ้นรถ (ตัดสต็อก)</h2>
+<form class="form-grid" id="loadForm">
+<div class="field"><label>วันที่ *</label><input type="date" name="date" value="${esc(r?.date||dateToday())}" required></div>
+<div class="field"><label>สินค้า *</label><select name="productId" required>${options(db.products,selectedProduct,'เลือกสินค้า')}</select></div>
+<div class="field"><label>จำนวนขึ้นรถ-ส่งลูกค้า (กก.) *</label>
+<div class="qty-card">
+<div class="hint">ตัดสต็อกทันที · รอตัดบิลกลับทีหลัง</div>
+<input type="number" min="0.001" step="0.001" name="kgSend" id="kgSend" value="${esc(r?.kg??'')}" placeholder="0" required>
+</div>
+</div>
+<div class="field" id="loadCustomerField"><label>ลูกค้า</label>
+<select name="customerId">${options(db.customers,r?.customerId,'ไม่ระบุ')}</select>
+</div>
+<div class="field"><label>ทะเบียนรถ / รอบส่ง</label><input name="vehicle" value="${esc(r?.vehicle||'')}"></div>
+<div class="field"><label>หมายเหตุ</label><textarea name="note">${esc(r?.note||'')}</textarea></div>
+<div class="form-actions">
+<button type="submit">บันทึกขึ้นรถ</button>
+${r?`<button type="button" class="secondary" onclick="editing.loads=null;preloadProductId='';render()">ยกเลิก</button>`:''}
+</div>
+</form></div>`;
+
+  const carryPanel = `<div class="panel">
+<div class="section-head">
+<h2>การทำรายการ · ยกยอดค้างตัดบิล</h2>
+<span class="pill warn">${openCandidates.length} รายการ · ${fmtNum(openKgSum)} กก.</span>
+</div>
+<div class="notice warn">
+ใช้เมื่อสิ้นวันยังตัดบิลไม่ครบ · ระบบจะ <b>ลดยอดขึ้นรถวันเดิม</b> เหลือเท่าที่ตัดบิลแล้ว
+แล้ว <b>สร้างรายการขึ้นรถวันถัดไป</b> = ยอดค้าง (สต็อกสุทธิไม่เปลี่ยน) · ต้องกดยืนยัน
+</div>
+<div class="form-grid">
+<div class="field"><label>วันที่ยกไป *</label>
+<input type="date" id="carryToDate" value="${esc(carryTargetDate)}">
+</div>
+<div class="check-list" id="carryCheckList" style="max-height:220px;overflow:auto">
+${openCandidates.length ? openCandidates.map(x => `
+<label>
+<input type="checkbox" class="carry-item" value="${esc(x.l.id)}" checked>
+<span>
+<b>${niceDate(x.l.date)}</b> · ${esc(productName(x.l.productId))}
+${x.l.customerId ? ' · ' + esc(customerName(x.l.customerId)) : ''}
+<div class="muted">ขึ้นรถ ${fmtNum(x.l.kg)} · ตัดแล้ว ${fmtNum(x.billed)} · <b>ค้าง ${fmtNum(x.rem)} กก.</b>
+· <span class="pill ${x.st.cls}">${x.st.label}</span>
+${x.l.carriedFrom ? ' · ยกมาจากก่อนหน้า' : ''}
+</div>
+</span>
+</label>`).join('') : '<div class="empty">ไม่มียอดค้างตัดบิลให้ยก</div>'}
+</div>
+<div class="form-actions">
+<button type="button" class="secondary" onclick="carrySelectAll(true)">เลือกทั้งหมด</button>
+<button type="button" class="secondary" onclick="carrySelectAll(false)">ไม่เลือก</button>
+<button type="button" onclick="previewCarryForward()">ดูสรุปก่อนยืนยัน</button>
+<button type="button" class="danger" onclick="confirmCarryForward()">ยืนยันยกยอดไปวันถัดไป</button>
+</div>
+<div id="carryPreview" class="muted" style="margin-top:8px"></div>
+</div>
+</div>`;
+
+  const statusOpts = [
+    { value:'pending', label:'รอตัดบิล' },
+    { value:'partial', label:'ตัดบางส่วน' },
+    { value:'over', label:'บิลเกิน' },
+    { value:'done', label:'ตัดครบ' }
+  ];
+  const defaultStatus = OPEN_LOAD_STATUSES.slice();
+
+  const table = `<div class="panel">
+<div class="section-head"><h2>ประวัติขึ้นรถ</h2>
+<div class="quick-actions">
+<span class="pill">ค่าเริ่มต้น: คงค้างตัดบิล</span>
+<span class="pill">${db.loads.length} รายการ</span>
+</div></div>
+<div class="toolbar">
+<input id="loadFilterText" placeholder="ค้นหา">
+${msHTML('loadStatusMs', statusOpts, defaultStatus, 'ทุกสถานะ')}
+${msHTML('loadProductMs', db.products.map(p=>({value:p.id,label:p.name})), [], 'ทุกสินค้า')}
+${msHTML('loadCustomerMs', db.customers.map(c=>({value:c.id,label:c.name})), [], 'ทุกลูกค้า')}
+<input type="date" id="loadFilterDate">
+<button class="secondary" type="button" onclick="exportCSV('loads')">ส่งออก CSV</button>
+</div>
+<div id="loadTable"></div>
+</div>`;
+
+  return `${flowBar('loads')}
+<div class="notice">หน้านี้เปิดมาแสดง <b>คงค้างตัดบิล</b> เป็นค่าเริ่มต้น · ใช้ปุ่ม <b>ยืนยันยกยอดไปวันถัดไป</b> เมื่อต้องการยกยอดค้าง</div>
+<div class="grid2">${form}<div>${carryPanel}</div></div>
+${table}`;
+}
+
+function bindLoadsPage() {
+  document.getElementById('loadForm')?.addEventListener('submit', saveLoad);
+  document.getElementById('loadFilterText')?.addEventListener('input', filterLoads);
+  document.getElementById('loadFilterDate')?.addEventListener('change', filterLoads);
+  document.getElementById('carryToDate')?.addEventListener('change', e => { carryTargetDate = e.target.value || addDaysYMD(dateToday(),1); });
+  if (preloadProductId) preloadProductId = '';
+  filterLoads();
+}
+
+function carrySelectAll(on) {
+  document.querySelectorAll('.carry-item').forEach(c => { c.checked = !!on; });
+}
+function getSelectedCarryIds() {
+  return [...document.querySelectorAll('.carry-item:checked')].map(x => x.value);
+}
+function previewCarryForward() {
+  const toDate = document.getElementById('carryToDate')?.value || carryTargetDate || addDaysYMD(dateToday(),1);
+  const ids = new Set(getSelectedCarryIds());
+  const list = getOpenCarryCandidates().filter(x => ids.has(x.l.id));
+  const box = document.getElementById('carryPreview');
+  if (!list.length) { if (box) box.innerHTML = '<span style="color:var(--red)">ยังไม่ได้เลือกรายการ</span>'; return; }
+  const sum = list.reduce((s,x)=>s+x.rem,0);
+  if (box) box.innerHTML = `จะยก <b>${list.length}</b> รายการ รวม <b>${fmtNum(sum)} กก.</b> ไปวันที่ <b>${niceDate(toDate)}</b><br>` +
+    list.map(x => `• ${niceDate(x.l.date)} ${esc(productName(x.l.productId))}: ค้าง ${fmtNum(x.rem)} → วันใหม่ ${fmtNum(x.rem)} / วันเดิมเหลือ ${fmtNum(x.billed)}`).join('<br>');
+}
+
+function confirmCarryForward() {
+  const toDate = document.getElementById('carryToDate')?.value || carryTargetDate || addDaysYMD(dateToday(),1);
+  if (!toDate) { alert('เลือกวันที่ยกไป'); return; }
+  const ids = new Set(getSelectedCarryIds());
+  const list = getOpenCarryCandidates().filter(x => ids.has(x.l.id));
+  if (!list.length) { alert('เลือกรายการที่ยกยอดก่อน'); return; }
+  const sum = list.reduce((s,x)=>s+x.rem,0);
+  const lines = list.map(x => `- ${niceDate(x.l.date)} ${productName(x.l.productId)}: ค้าง ${fmtNum(x.rem)} กก.`).join('\n');
+  if (!confirm(`ยืนยันการทำรายการยกยอดค้างตัดบิล\n\nไปวันที่: ${niceDate(toDate)}\nจำนวน: ${list.length} รายการ\nรวม: ${fmtNum(sum)} กก.\n\n${lines}\n\nระบบจะลดยอดวันเดิมเหลือเท่าที่ตัดบิลแล้ว แล้วสร้างรายการวันใหม่`)) return;
+  if (!confirm('ยืนยันอีกครั้ง: ทำรายการยกยอดเลยหรือไม่?')) return;
+
+  let done = 0;
+  list.forEach(({ l, rem, billed }) => {
+    const carryKg = Math.round(rem * 1000) / 1000;
+    if (carryKg <= 0) return;
+    const newOldKg = Math.round(billed * 1000) / 1000;
+    const noteExtra = `ยกยอดค้าง ${fmtNum(carryKg)} กก. ไป ${toDate}`;
+    if (newOldKg <= 0.0005) {
+      l.date = toDate;
+      const baseNote = (l.note || '').replace(/\s*\|?\s*ยกยอดค้าง.*$/,'').trim();
+      l.note = (baseNote ? baseNote + ' | ' : '') + `ยกมาจากก่อนหน้า · ${noteExtra}`;
+      l.carriedFrom = l.carriedFrom || l.id;
+      l.carriedOn = dateToday();
+    } else {
+      l.kg = newOldKg;
+      l.qty = newOldKg;
+      l.unit = 'kg';
+      l.unitKg = 1;
+      const baseNote = (l.note || '').replace(/\s*\|?\s*ยกยอดค้าง.*$/,'').trim();
+      l.note = (baseNote ? baseNote + ' | ' : '') + noteExtra;
+      db.loads.push({
+        id: uid(),
+        date: toDate,
+        loadType: l.loadType || 'ส่งลูกค้า',
+        productId: l.productId,
+        customerId: l.customerId || '',
+        unit: 'kg', qty: carryKg, unitKg: 1, kg: carryKg,
+        vehicle: l.vehicle || '',
+        note: `ยกยอดจาก ${l.date || niceDate(l.date)} · ต้นทาง ${fmtNum(carryKg)} กก.` + (l.note && !l.note.includes('ยกยอด') ? ' · ' + l.note : ''),
+        carriedFrom: l.id,
+        carriedOn: dateToday()
+      });
+    }
+    done++;
+  });
+
+  carryTargetDate = toDate;
+  if (save()) {
+    alert('ยกยอดสำเร็จ ' + done + ' รายการ\nไปวันที่ ' + niceDate(toDate));
+    render();
+  }
+}
+
+function saveLoad(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const date = f.get('date'), productId = f.get('productId');
+  const customerId = f.get('customerId')||'', vehicle = f.get('vehicle')||'', note = f.get('note')||'';
+  const kgSend = num(f.get('kgSend'));
+  if (!productId) { alert('เลือกสินค้า'); return; }
+  if (kgSend <= 0) { alert('จำนวนต้องมากกว่า 0'); return; }
+  if (editing.loads) {
+    const old = db.loads.find(x => x.id === editing.loads);
+    if (!old) return;
+    const billed = billedKg(old.id);
+    if (kgSend + 0.0005 < billed) {
+      alert('ลดน้ำหนักไม่ได้ ต่ำกว่ายอดตัดบิลแล้ว (' + billed + ' กก.)'); return;
+    }
+    Object.assign(old, { date, productId, customerId, vehicle, note, loadType:'ส่งลูกค้า', unit:'kg', qty:kgSend, unitKg:1, kg:kgSend });
+    editing.loads = null; if (save()) render(); return;
+  }
+  db.loads.push({ id:uid(), date, loadType:'ส่งลูกค้า', productId, customerId, unit:'kg', qty:kgSend, unitKg:1, kg:kgSend, vehicle, note });
+  if (save()) render();
+}
+function loadsTable(list=db.loads) {
+  if (!list.length) return '<div class="empty">ไม่พบรายการตามตัวกรอง (ค่าเริ่มต้น = คงค้างตัดบิล)</div>';
+  return `<div class="table-wrap"><table>
+<thead><tr><th>วันที่</th><th>ประเภท</th><th>สินค้า</th><th class="right">ขึ้นรถ</th><th class="right">ตัดบิลแล้ว</th><th class="right">เหลือ</th><th>สถานะ</th><th></th></tr></thead>
+<tbody>${[...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r => {
+  const rem = remainingKg(r), st = loadStatus(r);
+  return `<tr>
+<td>${niceDate(r.date)}${r.vehicle?`<div class="muted">รถ: ${esc(r.vehicle)}</div>`:''}
+${r.carriedFrom?`<div class="muted">↩ ยกยอด</div>`:''}</td>
+<td><span class="pill ${loadTypePill(r.loadType)}">${esc(loadTypeLabel(r.loadType))}</span>
+${r.customerId?`<div class="muted">${esc(customerName(r.customerId))}</div>`:''}</td>
+<td>${esc(productName(r.productId))}<div class="muted">${esc(r.note||'')}</div></td>
+<td class="right"><b>${fmtNum(r.kg)}</b></td>
+<td class="right">${fmtNum(billedKg(r.id))}</td>
+<td class="right"><b>${fmtNum(rem)}</b></td>
+<td><span class="pill ${st.cls}">${st.label}</span></td>
+<td><div class="quick-actions">
+<button class="small" type="button" onclick="openBillModal('${r.id}')">ตัดบิล</button>
+<button class="secondary small" type="button" onclick="editing.loads='${r.id}';render()">แก้ไข</button>
+<button class="danger small" type="button" onclick="deleteLoad('${r.id}')">ลบ</button>
+</div></td>
+</tr>`;
+}).join('')}</tbody></table></div>`;
+}
+function filterLoads() {
+  const q = (document.getElementById('loadFilterText')?.value||'').toLowerCase();
+  const d = document.getElementById('loadFilterDate')?.value||'';
+  const sts = msGet('loadStatusMs');
+  const prods = msGet('loadProductMs');
+  const custs = msGet('loadCustomerMs');
+  const rows = db.loads.filter(r => {
+    if (d && r.date !== d) return false;
+    if (sts.length && !sts.includes(loadStatus(r).key)) return false;
+    if (prods.length && !prods.includes(r.productId)) return false;
+    if (custs.length && !custs.includes(r.customerId)) return false;
+    return `${productName(r.productId)} ${loadTypeLabel(r.loadType)} ${customerName(r.customerId)} ${r.vehicle||''} ${r.note||''}`.toLowerCase().includes(q);
+  });
+  const box = document.getElementById('loadTable');
+  if (box) box.innerHTML = loadsTable(rows);
+}
+function deleteLoad(id) {
+  if (db.bills.some(b => b.loadId === id)) {
+    alert('ลบไม่ได้ มีบิลอ้างอิง — ลบบิลก่อน'); return;
+  }
+  if (!confirm('ยืนยันลบรายการขึ้นรถ?')) return;
+  db.loads = db.loads.filter(x => x.id !== id); save(); render();
+}
+
+function billingHTML() {
+  const open = db.loads.map(l => ({ l, rem: remainingKg(l), st: loadStatus(l) }))
+    .filter(x => x.st.key !== 'done')
+    .sort((a,b) => (a.l.date||'').localeCompare(b.l.date||''));
+  const openTable = open.length
+    ? `<div class="table-wrap"><table>
+<thead><tr><th>วันที่ขึ้นรถ</th><th>ประเภท</th><th>สินค้า</th><th class="right">ขึ้นรถ</th><th class="right">ตัดแล้ว</th><th class="right">เหลือ</th><th>สถานะ</th><th></th></tr></thead>
+<tbody>${open.map(({l,rem,st}) => `<tr>
+<td>${niceDate(l.date)}</td>
+<td><span class="pill ${loadTypePill(l.loadType)}">${esc(loadTypeLabel(l.loadType))}</span>
+<div class="muted">${l.customerId?esc(customerName(l.customerId)):'—'}</div></td>
+<td>${esc(productName(l.productId))}</td>
+<td class="right">${fmtNum(l.kg)}</td>
+<td class="right">${fmtNum(billedKg(l.id))}</td>
+<td class="right"><b>${fmtNum(rem)}</b></td>
+<td><span class="pill ${st.cls}">${st.label}</span></td>
+<td><button class="small" type="button" onclick="openBillModal('${l.id}')">ตัดบิล</button></td>
+</tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">ไม่มีรายการค้างตัดบิล</div>';
+  const bills = [...db.bills].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const billTable = bills.length
+    ? `<div class="table-wrap"><table>
+<thead><tr><th>เลขที่บิล</th><th>วันที่</th><th>อ้างอิง</th><th>สินค้า</th><th>ลูกค้า</th><th class="right">กก.</th><th class="right">ยอดบิล</th><th>เก็บเงิน</th><th></th></tr></thead>
+<tbody>${bills.map(b => {
+  const load = b.loadId ? db.loads.find(l => l.id === b.loadId) : null;
+  const info = billCollectInfo(b);
+  const g = getBillGroupByBillId(b.id);
+  const groupRemain = g ? g.info.remain : info.remain;
+  const groupLabel = g && g.lineCount > 1 ? `กลุ่ม ${g.lineCount} รายการ · ค้าง ${moneyShort(groupRemain)}` : `ค้าง ${moneyShort(Math.max(0,info.remain))}`;
+  return `<tr>
+<td><b>${esc(billDisplayNo(b))}</b>${b.legacy?'<div class="muted">บิลค้างเก่า</div>':''}
+${g && g.lineCount>1?`<div class="muted">รวมกลุ่ม ${g.lineCount} รายการ</div>`:''}</td>
+<td>${niceDate(b.date)}</td>
+<td>${b.legacy?'<span class="pill warn">คีย์บิลเก่า</span>':(load?`${niceDate(load.date)} · ${esc(loadTypeLabel(load.loadType))}`:'—')}</td>
+<td>${b.productId?esc(productName(b.productId)):'—'}</td>
+<td>${esc(customerName(b.customerId))}</td>
+<td class="right">${fmtNum(b.kg)}</td>
+<td class="right"><b>${money(b.total)}</b></td>
+<td>${num(b.total)<=0 ? '<span class="muted">—</span>' : `<span class="pill ${info.cls}">${info.label}</span><div class="muted">${groupLabel}</div>`}</td>
+<td class="quick-actions">
+${(g?g.info.key:info.key)!=='done'?`<button class="small" type="button" onclick="goCollectBill('${b.id}')">เก็บเงิน</button>`:''}
+${b.legacy
+  ? `<button class="secondary small" type="button" onclick="editing.legacyBill='${b.id}';setPage('collections')">แก้ไข</button>`
+  : `<button class="secondary small" type="button" onclick="editBill('${b.id}')">แก้ไข</button>`}
+<button class="danger small" type="button" onclick="deleteBill('${b.id}')">ลบ</button>
+</td>
+</tr>`;
+}).join('')}</tbody></table></div>`
+    : '<div class="empty">ยังไม่มีบิล</div>';
+  return `${flowBar('billing')}
+<div class="notice">ตัดบิลจาก <b>ขึ้นรถ-ส่งลูกค้า</b> · เลขบิลเดียวกันวันเดียวกันจะ <b>รวมยอดตั้งเก็บเงิน</b></div>
+<div class="panel">
+<div class="section-head"><h2>รอตัดบิล</h2>
+<div class="quick-actions">
+<span class="pill warn">${open.length} รายการ</span>
+<button class="secondary small" type="button" onclick="setPage('loads')">ไปขึ้นรถ / ยกยอด</button>
+<button class="secondary small" type="button" onclick="setPage('billTx')">ดูรายการตัดบิล</button>
+</div>
+</div>
+${openTable}
+</div>
+<div class="panel">
+<div class="section-head"><h2>ประวัติบิล</h2>
+<div class="quick-actions">
+<button class="secondary small" type="button" onclick="setPage('billTx')">รายการตัดบิล (ละเอียด)</button>
+<button class="secondary small" type="button" onclick="exportCSV('bills')">ส่งออก CSV</button>
+</div>
+</div>
+${billTable}
+</div>`;
+}
+
+function buildBillTransactions(filters = {}) {
+  const q = (filters.q || '').toLowerCase().trim();
+  const dFrom = filters.dateFrom || '';
+  const dTo = filters.dateTo || '';
+  const productIds = filters.productIds || [];
+  const customerIds = filters.customerIds || [];
+  const collectSts = filters.collectSts || [];
+  const sources = filters.sources || [];
+  const view = filters.view || 'flat';
+
+  const rows = db.bills.map(b => {
+    const load = b.loadId ? db.loads.find(l => l.id === b.loadId) : null;
+    const info = billCollectInfo(b);
+    const g = getBillGroupByBillId(b.id);
+    return {
+      b, load, info, group: g, billNo: billDisplayNo(b),
+      productLabel: b.productId ? productName(b.productId) : (b.legacy ? 'บิลเก่า' : '—'),
+      customerLabel: customerName(b.customerId),
+      loadLabel: b.legacy ? 'คีย์บิลเก่า (ไม่อ้างอิงขึ้นรถ)' : (load ? `${niceDate(load.date)} · ${loadTypeLabel(load.loadType)}${load.vehicle ? ' · รถ ' + load.vehicle : ''}` : '— ไม่พบรายการขึ้นรถ —'),
+      loadDate: load?.date || '', loadKg: load ? num(load.kg) : 0,
+      billedOnLoad: load ? billedKg(load.id) : num(b.kg),
+      remainOnLoad: load ? remainingKg(load) : 0,
+      loadStatus: load ? loadStatus(load) : null
+    };
+  }).filter(x => {
+    if (dFrom && (x.b.date || '') < dFrom) return false;
+    if (dTo && (x.b.date || '') > dTo) return false;
+    if (productIds.length && !productIds.includes(x.b.productId)) return false;
+    if (customerIds.length && !customerIds.includes(x.b.customerId)) return false;
+    if (collectSts.length && !collectSts.includes(x.info.key)) return false;
+    if (sources.length) {
+      const src = x.b.legacy ? 'legacy' : 'load';
+      if (!sources.includes(src)) return false;
+    }
+    if (q) {
+      const hay = `${x.billNo} ${x.productLabel} ${x.customerLabel} ${x.loadLabel} ${x.b.note || ''} ${x.load?.vehicle || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  rows.sort((a, b) => (b.b.date || '').localeCompare(a.b.date || '') || String(b.billNo).localeCompare(String(a.billNo), 'th') || String(b.b.id).localeCompare(String(a.b.id)));
+  return { rows, view };
+}
+
+function billTxRowHTML(x) {
+  const g = x.group;
+  const groupHint = g && g.lineCount > 1 ? `<div class="muted">กลุ่ม ${g.lineCount} รายการ · ค้างกลุ่ม ${moneyShort(g.info.remain)}</div>` : '';
+  return `<tr>
+<td><b>${esc(x.billNo)}</b>${x.b.legacy ? '<div><span class="pill warn">บิลเก่า</span></div>' : ''}<div class="muted">id: ${esc(String(x.b.id).slice(-8))}</div></td>
+<td>${niceDate(x.b.date)}</td>
+<td>${esc(x.loadLabel)}${x.load ? `<div class="muted">ขึ้นรถ ${fmtNum(x.loadKg)} · ตัดแล้ว ${fmtNum(x.billedOnLoad)} · เหลือ ${fmtNum(x.remainOnLoad)} กก.${x.loadStatus ? ` · <span class="pill ${x.loadStatus.cls}">${x.loadStatus.label}</span>` : ''}</div>` : ''}</td>
+<td>${esc(x.productLabel)}</td>
+<td>${esc(x.customerLabel)}</td>
+<td class="right">${fmtNum(x.b.kg)}<div class="muted">${moneyShort(x.b.priceKg)} /กก.</div></td>
+<td class="right"><b>${money(x.b.total)}</b></td>
+<td>${num(x.b.total) <= 0 ? '<span class="muted">—</span>' : `<span class="pill ${x.info.cls}">${x.info.label}</span><div class="muted">เก็บ ${moneyShort(x.info.got)} · ค้าง ${moneyShort(Math.max(0, x.info.remain))}</div>${groupHint}`}</td>
+<td>${esc(x.b.note || '—')}</td>
+<td class="quick-actions">
+${(g ? g.info.key : x.info.key) !== 'done' && num(x.b.total) > 0 ? `<button class="small" type="button" onclick="goCollectBill('${x.b.id}')">เก็บเงิน</button>` : ''}
+${x.b.legacy ? `<button class="secondary small" type="button" onclick="editing.legacyBill='${x.b.id}';setPage('collections')">แก้ไข</button>` : (x.load ? `<button class="secondary small" type="button" onclick="editBill('${x.b.id}')">แก้ไข</button>` : '')}
+<button class="danger small" type="button" onclick="deleteBill('${x.b.id}')">ลบ</button>
+</td>
+</tr>`;
+}
+function billTxFlatTable(rows) {
+  if (!rows.length) return '<div class="empty">ไม่พบรายการตัดบิลตามเงื่อนไข</div>';
+  const sumKg = rows.reduce((s, x) => s + num(x.b.kg), 0);
+  const sumTotal = rows.reduce((s, x) => s + num(x.b.total), 0);
+  const sumGot = rows.reduce((s, x) => s + x.info.got, 0);
+  const sumRemain = rows.reduce((s, x) => s + Math.max(0, x.info.remain), 0);
+  return `<div class="table-wrap"><table style="min-width:1100px">
+<thead><tr><th>เลขที่บิล</th><th>วันที่บิล</th><th>อ้างอิงขึ้นรถ</th><th>สินค้า</th><th>ลูกค้า</th><th class="right">กก. / ราคา</th><th class="right">ยอดบิล</th><th>สถานะเก็บ</th><th>หมายเหตุ</th><th></th></tr></thead>
+<tbody>${rows.map(billTxRowHTML).join('')}</tbody>
+<tfoot><tr><td colspan="5"><b>รวม ${rows.length} transaction</b></td><td class="right"><b>${fmtNum(sumKg)} กก.</b></td><td class="right"><b>${money(sumTotal)}</b></td><td colspan="3" class="muted">เก็บแล้ว ${moneyShort(sumGot)} · ค้าง ${moneyShort(sumRemain)}</td></tr></tfoot>
+</table></div>`;
+}
+function billTxGroupedHTML(rows) {
+  if (!rows.length) return '<div class="empty">ไม่พบรายการตัดบิลตามเงื่อนไข</div>';
+  const loadMap = new Map(); const legacy = [];
+  rows.forEach(x => {
+    if (x.b.legacy || !x.load) { legacy.push(x); return; }
+    if (!loadMap.has(x.load.id)) loadMap.set(x.load.id, { load: x.load, items: [] });
+    loadMap.get(x.load.id).items.push(x);
+  });
+  const groups = [...loadMap.values()].sort((a, b) => (b.load.date || '').localeCompare(a.load.date || ''));
+  let html = '';
+  groups.forEach(({ load, items }) => {
+    const st = loadStatus(load);
+    const sumKg = items.reduce((s, x) => s + num(x.b.kg), 0);
+    const sumTotal = items.reduce((s, x) => s + num(x.b.total), 0);
+    html += `<div class="tx-group"><div class="tx-group-head"><div>
+  <h3>🚚 ขึ้นรถ ${niceDate(load.date)} · ${esc(productName(load.productId))}</h3>
+  <div class="muted">${esc(loadTypeLabel(load.loadType))}${load.customerId ? ' · ลูกค้า ' + esc(customerName(load.customerId)) : ''}${load.vehicle ? ' · รถ ' + esc(load.vehicle) : ''}</div>
+</div><div class="right">
+  <div>ขึ้นรถ <b>${fmtNum(load.kg)}</b> · ตัดแล้ว <b>${fmtNum(billedKg(load.id))}</b> · เหลือ <b>${fmtNum(remainingKg(load))}</b></div>
+  <div style="margin-top:4px"><span class="pill ${st.cls}">${st.label}</span> <span class="pill blue">${items.length} transaction</span> <span class="pill">${moneyShort(sumTotal)} · ${fmtNum(sumKg)} กก.</span></div>
+  <div class="quick-actions" style="margin-top:6px;justify-content:flex-end">${st.key !== 'done' ? `<button class="small" type="button" onclick="openBillModal('${load.id}')">ตัดบิลเพิ่ม</button>` : ''}</div>
+</div></div>${billTxFlatTable(items)}</div>`;
+  });
+  if (legacy.length) {
+    const sumTotal = legacy.reduce((s, x) => s + num(x.b.total), 0);
+    html += `<div class="tx-group"><div class="tx-group-head"><div><h3>📜 บิลค้างเก่า / ไม่ผูกขึ้นรถ</h3></div>
+<div class="right"><span class="pill warn">${legacy.length} transaction</span> <span class="pill">${moneyShort(sumTotal)} บาท</span></div></div>${billTxFlatTable(legacy)}</div>`;
+  }
+  return html || '<div class="empty">ไม่พบรายการ</div>';
+}
+function getBillTxFiltersFromUI() {
+  return {
+    q: document.getElementById('btxQ')?.value || '',
+    dateFrom: document.getElementById('btxFrom')?.value || '',
+    dateTo: document.getElementById('btxTo')?.value || '',
+    productIds: msGet('btxProductMs'),
+    customerIds: msGet('btxCustomerMs'),
+    collectSts: msGet('btxCollectMs'),
+    sources: msGet('btxSourceMs'),
+    view: document.getElementById('btxView')?.value || 'flat'
+  };
+}
+function refreshBillTxList() {
+  const filters = getBillTxFiltersFromUI();
+  const { rows, view } = buildBillTransactions(filters);
+  const box = document.getElementById('billTxList');
+  const sum = document.getElementById('billTxSummary');
+  if (sum) {
+    const kg = rows.reduce((s, x) => s + num(x.b.kg), 0);
+    const total = rows.reduce((s, x) => s + num(x.b.total), 0);
+    const got = rows.reduce((s, x) => s + x.info.got, 0);
+    const remain = rows.reduce((s, x) => s + Math.max(0, x.info.remain), 0);
+    sum.innerHTML = `<div class="cards" style="margin:0 0 12px">
+<div class="card"><div class="stat-label">จำนวน transaction</div><div class="stat" style="font-size:22px">${rows.length}</div></div>
+<div class="card"><div class="stat-label">น้ำหนักรวม</div><div class="stat" style="font-size:22px">${fmtNum(kg)} กก.</div></div>
+<div class="card"><div class="stat-label">ยอดตัดบิล</div><div class="stat" style="font-size:22px">${money(total)}</div></div>
+<div class="card"><div class="stat-label">เก็บแล้ว / ค้าง</div><div class="stat" style="font-size:18px">${moneyShort(got)}</div><div class="stat-sub">ค้าง ${money(remain)}</div></div>
+</div>`;
+  }
+  if (box) box.innerHTML = view === 'byLoad' ? billTxGroupedHTML(rows) : billTxFlatTable(rows);
+}
+function billTxHTML() {
+  const all = buildBillTransactions({});
+  const kg = all.rows.reduce((s, x) => s + num(x.b.kg), 0);
+  const total = all.rows.reduce((s, x) => s + num(x.b.total), 0);
+  return `${flowBar('billing')}
+<div class="notice">แสดง <b>แต่ละ transaction การตัดบิล</b> · ตัวกรองเป็น multi-select</div>
+<div class="cards">
+<div class="card"><div class="stat-label">Transaction ทั้งหมด</div><div class="stat">${db.bills.length}</div></div>
+<div class="card"><div class="stat-label">น้ำหนักตัดบิล</div><div class="stat" style="font-size:22px">${fmtNum(kg)} กก.</div></div>
+<div class="card"><div class="stat-label">ยอดตัดบิล</div><div class="stat" style="font-size:22px">${money(total)}</div></div>
+<div class="card"><div class="stat-label">ทางลัด</div><div class="quick-actions" style="margin-top:8px">
+<button class="small" type="button" onclick="setPage('billing')">ไปตัดบิล</button>
+<button class="secondary small" type="button" onclick="exportCSV('bills')">CSV บิล</button>
+</div></div></div>
+<div class="panel">
+<div class="section-head"><h2>รายการตัดบิล · แต่ละ transaction</h2>
+<div class="quick-actions">
+<button class="secondary small" type="button" onclick="exportBillTxCSV()">ส่งออกตามตัวกรอง</button>
+<button class="secondary small" type="button" onclick="window.print()">พิมพ์</button>
+</div></div>
+<div class="toolbar no-print">
+<input id="btxQ" placeholder="ค้นหาเลขบิล / ลูกค้า / สินค้า / รถ" style="min-width:200px">
+<input type="date" id="btxFrom"><input type="date" id="btxTo">
+${msHTML('btxProductMs', db.products.map(p=>({value:p.id,label:p.name})), [], 'ทุกสินค้า')}
+${msHTML('btxCustomerMs', db.customers.map(c=>({value:c.id,label:c.name})), [], 'ทุกลูกค้า')}
+${msHTML('btxCollectMs', [
+  {value:'pending',label:'ค้างเก็บ'},{value:'partial',label:'เก็บบางส่วน'},{value:'done',label:'เก็บครบ'},{value:'na',label:'ไม่ต้องเก็บ'}
+], [], 'ทุกสถานะเก็บ')}
+${msHTML('btxSourceMs', [{value:'load',label:'จากขึ้นรถ'},{value:'legacy',label:'บิลค้างเก่า'}], [], 'ทุกแหล่ง')}
+<select id="btxView"><option value="flat">แบบรายการ</option><option value="byLoad">จัดกลุ่มตามขึ้นรถ</option></select>
+<button class="secondary small" type="button" onclick="clearBillTxFilters()">ล้างตัวกรอง</button>
+</div>
+<div id="billTxSummary"></div>
+<div id="billTxList">${billTxFlatTable(all.rows)}</div>
+</div>`;
+}
+function bindBillTx() {
+  document.getElementById('btxQ')?.addEventListener('input', refreshBillTxList);
+  document.getElementById('btxFrom')?.addEventListener('change', refreshBillTxList);
+  document.getElementById('btxTo')?.addEventListener('change', refreshBillTxList);
+  document.getElementById('btxView')?.addEventListener('change', refreshBillTxList);
+  refreshBillTxList();
+}
+function clearBillTxFilters() {
+  ['btxQ','btxFrom','btxTo'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  ['btxProductMs','btxCustomerMs','btxCollectMs','btxSourceMs'].forEach(msClear);
+  const v = document.getElementById('btxView'); if (v) v.value = 'flat';
+  refreshBillTxList();
+}
+function exportBillTxCSV() {
+  try {
+    const { rows } = buildBillTransactions(getBillTxFiltersFromUI());
+    const out = [['เลขที่บิล','วันที่บิล','แหล่ง','วันที่ขึ้นรถ','ประเภทขึ้นรถ','ทะเบียนรถ','สินค้า','ลูกค้า','กก.','ราคา/กก.','ยอดบิล','เก็บแล้ว','ค้าง','สถานะเก็บ','ขึ้นรถ กก.','ตัดแล้วจากขึ้นรถ','เหลือขึ้นรถ','สถานะขึ้นรถ','หมายเหตุ','billId','loadId']];
+    rows.forEach(x => out.push([
+      x.billNo, x.b.date||'', x.b.legacy?'บิลเก่า':'จากขึ้นรถ', x.load?.date||'', x.load?loadTypeLabel(x.load.loadType):'', x.load?.vehicle||'',
+      x.productLabel, x.customerLabel, x.b.kg, x.b.priceKg, x.b.total, x.info.got, x.info.remain, x.info.label,
+      x.loadKg||'', x.load?x.billedOnLoad:'', x.load?x.remainOnLoad:'', x.loadStatus?x.loadStatus.label:'', x.b.note||'', x.b.id, x.b.loadId||''
+    ]));
+    downloadCSV(out, `bill-transactions-${dateToday()}.csv`);
+  } catch (err) { console.error(err); alert('ส่งออกไม่สำเร็จ: ' + (err && err.message ? err.message : err)); }
+}
+
+function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+function openBillModal(loadId) {
+  const load = db.loads.find(x => x.id === loadId);
+  if (!load) { alert('ไม่พบรายการขึ้นรถ'); return; }
+  billTargetId = loadId;
+  const bill = editing.bills ? db.bills.find(x => x.id === editing.bills) : null;
+  const rem = remainingKg(load) + (bill && bill.loadId === load.id ? num(bill.kg) : 0);
+  const defaultCustomer = bill?.customerId || load.customerId || '';
+  document.getElementById('modalRoot').innerHTML = `
+<div class="modal-back" onclick="if(event.target===this){editing.bills=null;billTargetId=null;closeModal()}">
+<div class="modal">
+<h3>${bill?'แก้ไขบิล':'ตัดบิลกลับ'} · ${esc(productName(load.productId))}</h3>
+<div class="notice">ขึ้นรถ <b>${fmtNum(load.kg)}</b> · ตัดแล้ว <b>${fmtNum(billedKg(load.id))}</b> · เหลือ <b>${fmtNum(remainingKg(load))}</b> กก.</div>
+<form class="form-grid" id="billForm">
+<input type="hidden" name="loadId" value="${esc(load.id)}">
+<div class="field"><label>วันที่บิล *</label><input type="date" name="date" value="${esc(bill?.date||dateToday())}" required></div>
+<div class="field"><label>เลขที่บิล *</label><input name="billNo" value="${esc(bill?.billNo||'')}" placeholder="เช่น B-001" required>
+<div class="muted" style="margin-top:4px">เลขเดียวกันวันเดียวกันจะรวมยอดตั้งเก็บเงิน</div></div>
+<div class="field"><label>ลูกค้า</label><select name="customerId">${options(db.customers,defaultCustomer,'ไม่ระบุ')}</select></div>
+<div class="field"><label>น้ำหนักตามบิล (กก.) *</label><input type="number" name="kg" min="0.001" step="0.001" value="${esc(bill?.kg??(rem>0?rem:''))}" required></div>
+<div class="field"><label>ราคาขายต่อกก. *</label><input type="number" name="priceKg" min="0" step="0.01" value="${esc(bill?.priceKg??'')}" required></div>
+<div class="field"><label>หมายเหตุ</label><textarea name="note">${esc(bill?.note||'')}</textarea></div>
+<div class="form-actions">
+<button type="submit">บันทึกตัดบิล</button>
+<button type="button" class="secondary" onclick="editing.bills=null;billTargetId=null;closeModal()">ปิด</button>
+</div>
+</form></div></div>`;
+  document.getElementById('billForm')?.addEventListener('submit', saveBill);
+}
+function saveBill(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const loadId = f.get('loadId');
+  const load = db.loads.find(x => x.id === loadId);
+  if (!load) return;
+  const kg = num(f.get('kg')), priceKg = num(f.get('priceKg'));
+  if (kg <= 0) { alert('น้ำหนักต้องมากกว่า 0'); return; }
+  let billNo = String(f.get('billNo')||'').trim();
+  if (!billNo) { alert('กรุณาระบุเลขที่บิล'); return; }
+  const id = editing.bills || uid();
+  const obj = { id, loadId, legacy:false, date:f.get('date'), billNo, productId:load.productId, customerId:f.get('customerId')||load.customerId||'', kg, priceKg, total: kg*priceKg, note:f.get('note')||'' };
+  const old = db.bills.find(x => x.id === obj.id);
+  if (old) { Object.assign(old, obj); db.collections.forEach(c => { if (c.billId === old.id) c.billNo = old.billNo; }); }
+  else db.bills.push(obj);
+  editing.bills = null; billTargetId = null;
+  if (save()) { closeModal(); render(); }
+}
+function editBill(id) {
+  const b = db.bills.find(x => x.id === id);
+  if (!b || b.legacy) return;
+  editing.bills = id; openBillModal(b.loadId);
+}
+function deleteBill(id) {
+  if (db.collections.some(c => c.billId === id)) { alert('ลบไม่ได้ มีรายการเก็บเงินอ้างอิง — ลบรายการเก็บเงินก่อน'); return; }
+  if (!confirm('ยืนยันลบบิล?')) return;
+  db.bills = db.bills.filter(x => x.id !== id); save(); render();
+}
+
+/* ===== COLLECTIONS ===== */
+function collectFilterSummaryHTML(list) {
+  const rows = list || [];
+  const count = rows.length;
+  const sumAll = rows.reduce((s, c) => s + num(c.amount), 0);
+  const sumDone = rows.filter(c => c.status === 'เก็บแล้ว').reduce((s, c) => s + num(c.amount), 0);
+  const sumPending = rows.filter(c => c.status !== 'เก็บแล้ว').reduce((s, c) => s + num(c.amount), 0);
+  const byMethod = PAY_METHODS.map(m => ({
+    m,
+    amount: rows.filter(c => c.method === m).reduce((s, c) => s + num(c.amount), 0)
+  })).filter(x => x.amount > 0);
+  return `<div class="filter-sum" id="collectFilterSum">
+<div class="fs-item"><div class="fs-label">จำนวนรายการ (ตามตัวกรอง)</div><div class="fs-val">${count}</div></div>
+<div class="fs-item"><div class="fs-label">รวมจำนวนเงิน</div><div class="fs-val">${money(sumAll)}</div></div>
+<div class="fs-item"><div class="fs-label">เฉพาะสถานะเก็บแล้ว</div><div class="fs-val" style="color:var(--green)">${money(sumDone)}</div></div>
+<div class="fs-item"><div class="fs-label">สถานะค้างเก็บ (จดไว้)</div><div class="fs-val" style="color:var(--amber)">${money(sumPending)}</div></div>
+${byMethod.length ? `<div class="fs-item" style="flex:1;min-width:180px"><div class="fs-label">แยกตามวิธีรับเงิน</div><div class="fs-val" style="font-size:14px;font-weight:650">${byMethod.map(x => `${esc(x.m)} ${moneyShort(x.amount)}`).join(' · ')}</div></div>` : ''}
+</div>`;
+}
+
+function collectionsHTML() {
+  const t = totals();
+  const edit = editing.collections ? db.collections.find(x => x.id === editing.collections) : null;
+  let selectedGroup = null;
+  if (edit) selectedGroup = getBillGroupByBillId(edit.billId);
+  else if (collectGroupKey) selectedGroup = getBillGroup(collectGroupKey);
+  else if (collectBillId) selectedGroup = getBillGroupByBillId(collectBillId);
+  const selectedKey = selectedGroup ? selectedGroup.key : '';
+  const pending = collectableGroups();
+  const legacyEdit = editing.legacyBill ? db.bills.find(x => x.id === editing.legacyBill && x.legacy) : null;
+  if (!collectReportAnchor) collectReportAnchor = dateToday();
+  const range = getReportRange(collectReportMode, collectReportAnchor);
+  const inRange = c => c.date >= range.start && c.date <= range.end;
+  const colsInRange = db.collections.filter(c => inRange(c) && c.status === 'เก็บแล้ว');
+  const byMethod = PAY_METHODS.map(m => ({ m, amount: colsInRange.filter(c => c.method === m).reduce((s,c)=>s+num(c.amount),0) }));
+  const rangeGot = colsInRange.reduce((s,c)=>s+num(c.amount),0);
+  const pendingAll = collectableGroups().reduce((s,g)=>s+Math.max(0,g.info.remain),0);
+
+  const billPicker = pending.length || selectedGroup
+    ? `<div class="field"><label>ค้นหา / เลือกบิล</label>
+<input id="billSearch" placeholder="พิมพ์เลขที่บิล หรือชื่อลูกค้า">
+<div id="billPickList" style="max-height:260px;overflow:auto;margin-top:8px">${billPickListHTML(pending, selectedKey)}</div></div>`
+    : '<div class="empty">ไม่มีบิลค้างเก็บ</div>';
+
+  const defaultAmount = edit ? edit.amount : (selectedGroup && selectedGroup.info.remain > 0 ? selectedGroup.info.remain : '');
+
+  const form = `<div class="panel"><h2>${edit?'แก้ไข':'บันทึก'}เก็บเงิน</h2>
+<form class="form-grid" id="collectForm">
+<input type="hidden" name="groupKey" id="collectGroupKey" value="${esc(selectedKey)}">
+${billPicker}
+<div id="selectedBillBox">${selectedGroupBoxHTML(selectedGroup, edit)}</div>
+<div class="field"><label>วันที่เก็บ *</label><input type="date" name="date" value="${esc(edit?.date||dateToday())}" required></div>
+<div class="field"><label>จำนวนเงินที่เก็บ (บาท) *</label>
+<input type="number" name="amount" id="collectAmount" min="0.01" step="0.01" value="${esc(defaultAmount)}" required>
+<div class="muted" style="margin-top:4px">หลายรายการในกลุ่ม — กระจายยอดอัตโนมัติ (FIFO)</div></div>
+<div class="field"><label>วิธีรับเงิน *</label>
+<select name="method" required>${PAY_METHODS.map(m => `<option value="${m}" ${(edit?.method||'สด')===m?'selected':''}>${m}</option>`).join('')}</select></div>
+<div class="field"><label>สถานะ</label>
+<select name="status">
+<option value="เก็บแล้ว" ${(!edit || edit.status==='เก็บแล้ว')?'selected':''}>เก็บแล้ว</option>
+<option value="ค้างเก็บ" ${edit?.status==='ค้างเก็บ'?'selected':''}>ค้างเก็บ (จดไว้ก่อน)</option>
+</select></div>
+<div class="field"><label>หมายเหตุ</label><textarea name="note">${esc(edit?.note||'')}</textarea></div>
+<div class="form-actions">
+<button type="submit">บันทึกเก็บเงิน</button>
+${edit?`<button type="button" class="secondary" onclick="editing.collections=null;collectBillId=null;collectGroupKey=null;render()">ยกเลิก</button>`:''}
+<button type="button" class="secondary" onclick="fillRemainAmount()">ใส่ยอดค้างทั้งหมด</button>
+</div></form></div>`;
+
+  const legacyForm = `<div class="panel"><h2>${legacyEdit?'แก้ไข':'คีย์'}บิลค้างเก่า</h2>
+<div class="notice warn">สำหรับบิลเก่าที่ยังค้างเก็บ ไม่อ้างอิงการขึ้นรถ</div>
+<form class="form-grid" id="legacyBillForm">
+<div class="field"><label>วันที่บิล *</label><input type="date" name="date" value="${esc(legacyEdit?.date||dateToday())}" required></div>
+<div class="field"><label>เลขที่บิล *</label><input name="billNo" value="${esc(legacyEdit?.billNo||'')}" required></div>
+<div class="field"><label>ลูกค้า</label><select name="customerId">${options(db.customers,legacyEdit?.customerId,'ไม่ระบุ')}</select></div>
+<div class="field"><label>สินค้า (ถ้ามี)</label><select name="productId">${options(db.products,legacyEdit?.productId,'ไม่ระบุ')}</select></div>
+<div class="field"><label>น้ำหนัก (กก.)</label><input type="number" name="kg" min="0" step="0.001" value="${esc(legacyEdit?.kg??'')}"></div>
+<div class="field"><label>ยอดบิลค้าง (บาท) *</label><input type="number" name="total" min="0.01" step="0.01" value="${esc(legacyEdit?.total??'')}" required></div>
+<div class="field"><label>หมายเหตุ</label><textarea name="note">${esc(legacyEdit?.note||'คีย์บิลเก่า')}</textarea></div>
+<div class="form-actions">
+<button type="submit">${legacyEdit?'บันทึกแก้ไข':'เพิ่มบิลค้างเก่า'}</button>
+${legacyEdit?`<button type="button" class="secondary" onclick="editing.legacyBill=null;render()">ยกเลิก</button>`:''}
+</div></form></div>`;
+
+  const history = `<div class="panel">
+<div class="section-head"><h2>ประวัติเก็บเงิน</h2>
+<div class="quick-actions"><span class="pill">${db.collections.length} รายการ</span>
+<button class="secondary small" type="button" onclick="exportCSV('collections')">ส่งออก CSV</button></div></div>
+<div class="toolbar">
+<input id="colFilterText" placeholder="ค้นหาเลขบิล / ลูกค้า">
+${msHTML('colMethodMs', PAY_METHODS.map(m=>({value:m,label:m})), [], 'ทุกวิธี')}
+${msHTML('colStatusMs', [{value:'เก็บแล้ว',label:'เก็บแล้ว'},{value:'ค้างเก็บ',label:'ค้างเก็บ'}], [], 'ทุกสถานะ')}
+<input type="date" id="colFilterDate">
+</div>
+<div id="collectTable">${collectionsTable(db.collections)}</div>
+<div id="collectSumWrap">${collectFilterSummaryHTML(db.collections)}</div>
+</div>`;
+
+  const report = `<div class="panel">
+<div class="section-head"><h2>รายงานเก็บเงิน</h2>
+<div class="quick-actions no-print">
+<button class="secondary small" type="button" onclick="exportCollectReportCSV()">ส่งออก CSV ช่วงนี้</button>
+<button class="secondary small" type="button" onclick="window.print()">พิมพ์</button>
+</div></div>
+<div class="report-controls no-print">
+<label>รูปแบบ<select onchange="setCollectReportMode(this.value)">
+<option value="day" ${collectReportMode==='day'?'selected':''}>รายวัน</option>
+<option value="week" ${collectReportMode==='week'?'selected':''}>รายสัปดาห์</option>
+<option value="month" ${collectReportMode==='month'?'selected':''}>รายเดือน</option>
+</select></label>
+<label>เลือกวันที่<input type="date" value="${esc(collectReportAnchor)}" onchange="onCollectReportAnchorChange(this.value)"></label>
+<button class="secondary small" type="button" onclick="shiftCollectReport(-1)">◀</button>
+<button class="secondary small" type="button" onclick="jumpCollectReportToday()">วันนี้</button>
+<button class="secondary small" type="button" onclick="shiftCollectReport(1)">▶</button>
+</div>
+<div class="report-title"><div class="range">${niceDate(range.start)}${range.start!==range.end?' ถึง '+niceDate(range.end):''}</div></div>
+<div class="cards" style="margin-top:8px">
+<div class="card"><div class="stat-label">เก็บได้ช่วงนี้</div><div class="stat" style="font-size:22px">${money(rangeGot)}</div><div class="stat-sub">${colsInRange.length} รายการ</div></div>
+<div class="card"><div class="stat-label">ค้างเก็บทั้งหมด</div><div class="stat" style="font-size:22px;color:var(--amber)">${money(pendingAll)}</div></div>
+<div class="card"><div class="stat-label">สด</div><div class="stat" style="font-size:20px">${money(byMethod.find(x=>x.m==='สด')?.amount||0)}</div></div>
+<div class="card"><div class="stat-label">โอน / เช็ค</div><div class="stat" style="font-size:20px">${money((byMethod.find(x=>x.m==='โอน')?.amount||0)+(byMethod.find(x=>x.m==='เช็ค')?.amount||0))}</div></div>
+</div>
+${pendingCollectTable()}
+</div>`;
+
+  return `${flowBar('collections')}
+<div class="notice">เลือก <b>เลขที่บิล</b> แล้วบันทึกการเก็บเงิน · ยอดรวมด้านล่างประวัติจะเปลี่ยนตามตัวกรอง</div>
+<div class="cards">
+<div class="card"><div class="stat-label">เก็บแล้วสะสม</div><div class="stat">${money(t.collected)}</div></div>
+<div class="card"><div class="stat-label">ค้างเก็บ</div><div class="stat">${money(t.pendingCollect)}</div><div class="stat-sub">${t.pendingCollectCount} กลุ่มบิล</div></div>
+<div class="card"><div class="stat-label">ยอดตัดบิล</div><div class="stat">${money(t.billSales)}</div></div>
+<div class="card"><div class="stat-label">รายการเก็บเงิน</div><div class="stat">${db.collections.length}</div></div>
+</div>
+<div class="grid2">${form}<div>${history}</div></div>
+<div class="grid2">${legacyForm}<div></div></div>
+${report}`;
+}
+function selectedGroupBoxHTML(group) {
+  if (!group) return '<div class="notice warn">ยังไม่ได้เลือกบิล</div>';
+  const linesHtml = group.lines.map(x => {
+    const name = x.b.productId ? productName(x.b.productId) : (x.b.legacy ? 'บิลเก่า' : '—');
+    return `<div><span>${esc(name)} · ${fmtNum(x.b.kg)} กก.</span><span>ค้าง ${moneyShort(Math.max(0,x.info.remain))} / ${moneyShort(x.info.total)}</span></div>`;
+  }).join('');
+  return `<div class="notice"><b>เลขที่บิล:</b> ${esc(group.billNo)} · ${niceDate(group.date)}
+${group.lineCount>1?` · <span class="pill blue">รวม ${group.lineCount} รายการ</span>`:''}
+${group.legacy?' · <span class="pill warn">บิลค้างเก่า</span>':''}<br>
+ลูกค้า: <b>${esc(group.customerLabel)}</b><br>
+ยอดรวม <b>${money(group.info.total)}</b> · เก็บแล้ว <b>${money(group.info.got)}</b> · ค้าง <b>${money(Math.max(0, group.info.remain))}</b>
+<span class="pill ${group.info.cls}" style="margin-left:6px">${group.info.label}</span>
+${group.lineCount>1?`<div class="bill-lines">${linesHtml}</div>`:''}</div>`;
+}
+function billPickListHTML(pending, selectedKey) {
+  const list = [...pending];
+  if (selectedKey && !list.some(g => g.key === selectedKey)) {
+    const g = getBillGroup(selectedKey); if (g) list.unshift(g);
+  }
+  if (!list.length) return '<div class="muted">ไม่พบบิล</div>';
+  return list.map(g => `
+<div class="bill-pick ${g.key===selectedKey?'active':''}" data-group-key="${esc(g.key)}" onclick="selectCollectGroup('${esc(g.key)}')">
+<div class="row"><div><b>${esc(g.billNo)}</b> · ${niceDate(g.date)}
+${g.lineCount>1?` · <span class="pill blue">${g.lineCount} รายการ</span>`:''}
+${g.legacy?' · <span class="pill warn">เก่า</span>':''}
+<div class="muted">${esc(g.productSummary)}</div><div class="muted">${esc(g.customerLabel)}</div></div>
+<div class="right"><b>${moneyShort(g.info.remain)}</b><div class="muted">จาก ${moneyShort(g.info.total)}</div>
+<span class="pill ${g.info.cls}">${g.info.label}</span></div></div></div>`).join('');
+}
+function selectCollectGroup(key) {
+  collectGroupKey = key; collectBillId = null;
+  const group = getBillGroup(key);
+  const edit = editing.collections ? db.collections.find(x => x.id === editing.collections) : null;
+  const hid = document.getElementById('collectGroupKey'); if (hid) hid.value = key;
+  const box = document.getElementById('selectedBillBox'); if (box) box.innerHTML = selectedGroupBoxHTML(group, edit);
+  const amt = document.getElementById('collectAmount'); if (amt && !edit) amt.value = group && group.info.remain > 0 ? group.info.remain : '';
+  document.querySelectorAll('.bill-pick').forEach(el => el.classList.toggle('active', el.getAttribute('data-group-key') === key));
+}
+function fillRemainAmount() {
+  const key = document.getElementById('collectGroupKey')?.value || collectGroupKey;
+  const group = getBillGroup(key);
+  if (!group) { alert('เลือกบิลก่อน'); return; }
+  const amt = document.getElementById('collectAmount'); if (amt) amt.value = Math.max(0, group.info.remain);
+}
+function bindCollections() {
+  document.getElementById('collectForm')?.addEventListener('submit', saveCollection);
+  document.getElementById('legacyBillForm')?.addEventListener('submit', saveLegacyBill);
+  document.getElementById('billSearch')?.addEventListener('input', e => {
+    const q = e.target.value.toLowerCase().trim();
+    const pending = collectableGroups().filter(g => !q || `${g.billNo} ${g.customerLabel} ${g.productSummary}`.toLowerCase().includes(q));
+    const selectedKey = document.getElementById('collectGroupKey')?.value || '';
+    const list = document.getElementById('billPickList'); if (list) list.innerHTML = billPickListHTML(pending, selectedKey);
+  });
+  document.getElementById('colFilterText')?.addEventListener('input', filterCollections);
+  document.getElementById('colFilterDate')?.addEventListener('change', filterCollections);
+}
+function saveLegacyBill(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const billNo = String(f.get('billNo')||'').trim();
+  const total = num(f.get('total'));
+  if (!billNo) { alert('กรุณาระบุเลขที่บิล'); return; }
+  if (total <= 0) { alert('ยอดบิลต้องมากกว่า 0'); return; }
+  const id = editing.legacyBill || uid();
+  const obj = { id, loadId:'', legacy:true, date:f.get('date'), billNo, productId:f.get('productId')||'', customerId:f.get('customerId')||'', kg:num(f.get('kg')), priceKg:0, total, note:f.get('note')||'คีย์บิลเก่า' };
+  const old = db.bills.find(x => x.id === obj.id);
+  if (old) { Object.assign(old, obj); db.collections.forEach(c => { if (c.billId === old.id) c.billNo = old.billNo; }); }
+  else db.bills.push(obj);
+  editing.legacyBill = null; collectGroupKey = billGroupKey(obj); collectBillId = obj.id;
+  if (save()) render();
+}
+function allocateCollectionToGroup(group, amount, meta, excludeCollectionId) {
+  const lines = group.bills.map(b => ({ b, remain: Math.max(0, billCollectInfo(b, excludeCollectionId).remain) })).filter(x => x.remain > 0.009);
+  let left = Math.round(num(amount) * 100) / 100;
+  const allocations = [];
+  for (const line of lines) {
+    if (left <= 0.009) break;
+    const take = Math.min(line.remain, left);
+    const amt = Math.round(take * 100) / 100;
+    if (amt <= 0) continue;
+    allocations.push({ bill: line.b, amount: amt });
+    left = Math.round((left - amt) * 100) / 100;
+  }
+  if (left > 0.009 && allocations.length) {
+    allocations[allocations.length - 1].amount = Math.round((allocations[allocations.length - 1].amount + left) * 100) / 100;
+  }
+  return allocations.map(a => ({
+    id: uid(), date: meta.date, billId: a.bill.id, billNo: billDisplayNo(a.bill),
+    customerId: a.bill.customerId || '', productId: a.bill.productId || '', kg: num(a.bill.kg),
+    amount: a.amount, method: meta.method, status: meta.status,
+    note: meta.note || (group.lineCount > 1 ? `กลุ่ม ${group.billNo} · ${group.lineCount} รายการ` : '')
+  }));
+}
+function saveCollection(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const groupKey = f.get('groupKey') || collectGroupKey;
+  let group = getBillGroup(groupKey);
+  if (!group && collectBillId) group = getBillGroupByBillId(collectBillId);
+  if (!group) { alert('เลือกบิลก่อน'); return; }
+  const amount = num(f.get('amount'));
+  const status = f.get('status') || 'เก็บแล้ว';
+  const meta = { date: f.get('date'), method: f.get('method') || 'สด', status, note: f.get('note') || '' };
+  if (amount <= 0) { alert('จำนวนเงินต้องมากกว่า 0'); return; }
+  if (editing.collections) {
+    const old = db.collections.find(x => x.id === editing.collections);
+    if (!old) return;
+    const bill = db.bills.find(b => b.id === old.billId) || group.bills[0];
+    if (!bill) return;
+    ensureBillNo(bill);
+    if (status === 'เก็บแล้ว') {
+      const info = billCollectInfo(bill, old.id);
+      if (amount > info.remain + 0.009 && !confirm('จำนวนเงินเกินยอดค้าง — บันทึกต่อหรือไม่?')) return;
+    }
+    Object.assign(old, { date: meta.date, billId: bill.id, billNo: billDisplayNo(bill), customerId: bill.customerId || '', productId: bill.productId || '', kg: num(bill.kg), amount, method: meta.method, status, note: meta.note });
+    editing.collections = null; collectBillId = null; collectGroupKey = null;
+    if (save()) render(); return;
+  }
+  if (status === 'เก็บแล้ว' && amount > group.info.remain + 0.009 && !confirm('จำนวนเงินเกินยอดค้างกลุ่ม — บันทึกต่อหรือไม่?')) return;
+  if (status === 'ค้างเก็บ') {
+    const bill = group.bills[0];
+    db.collections.push({ id: uid(), date: meta.date, billId: bill.id, billNo: billDisplayNo(bill), customerId: bill.customerId || '', productId: bill.productId || '', kg: num(bill.kg), amount, method: meta.method, status: 'ค้างเก็บ', note: meta.note || (group.lineCount > 1 ? `กลุ่ม ${group.billNo}` : '') });
+  } else {
+    const rows = allocateCollectionToGroup(group, amount, meta, null);
+    if (!rows.length) { alert('ไม่มียอดค้างในกลุ่มนี้'); return; }
+    rows.forEach(r => db.collections.push(r));
+  }
+  collectBillId = null; collectGroupKey = null;
+  if (save()) render();
+}
+function collectionsTable(list = db.collections) {
+  if (!list.length) return '<div class="empty">ยังไม่มีรายการเก็บเงิน</div>';
+  return `<div class="table-wrap"><table>
+<thead><tr><th>วันที่เก็บ</th><th>เลขที่บิล</th><th>ลูกค้า</th><th class="right">จำนวน</th><th>วิธี</th><th>สถานะ</th><th></th></tr></thead>
+<tbody>${[...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'') || String(b.id).localeCompare(String(a.id))).map(c => {
+  const bill = db.bills.find(b => b.id === c.billId);
+  return `<tr>
+<td>${niceDate(c.date)}</td>
+<td><b>${esc(c.billNo || billDisplayNo(bill))}</b>
+<div class="muted">${c.productId?esc(productName(c.productId)):'—'} · ${fmtNum(c.kg || bill?.kg)} กก.</div>
+${c.note?`<div class="muted">${esc(c.note)}</div>`:''}</td>
+<td>${esc(customerName(c.customerId || bill?.customerId))}</td>
+<td class="right"><b>${money(c.amount)}</b></td>
+<td><span class="pill blue">${esc(c.method)}</span></td>
+<td><span class="pill ${c.status==='เก็บแล้ว'?'':'warn'}">${esc(c.status)}</span></td>
+<td class="quick-actions">
+<button class="secondary small" type="button" onclick="editing.collections='${c.id}';collectBillId='${c.billId}';collectGroupKey=null;render()">แก้ไข</button>
+<button class="danger small" type="button" onclick="deleteCollection('${c.id}')">ลบ</button>
+</td></tr>`;
+}).join('')}</tbody></table></div>`;
+}
+function filterCollections() {
+  const q = (document.getElementById('colFilterText')?.value||'').toLowerCase();
+  const d = document.getElementById('colFilterDate')?.value||'';
+  const methods = msGet('colMethodMs');
+  const sts = msGet('colStatusMs');
+  const rows = db.collections.filter(c => {
+    if (d && c.date !== d) return false;
+    if (methods.length && !methods.includes(c.method)) return false;
+    if (sts.length && !sts.includes(c.status)) return false;
+    return `${c.billNo||''} ${customerName(c.customerId)} ${productName(c.productId)} ${c.note||''}`.toLowerCase().includes(q);
+  });
+  const table = document.getElementById('collectTable');
+  const sumWrap = document.getElementById('collectSumWrap');
+  if (table) table.innerHTML = collectionsTable(rows);
+  if (sumWrap) sumWrap.innerHTML = collectFilterSummaryHTML(rows);
+}
+function deleteCollection(id) {
+  if (!confirm('ยืนยันลบรายการเก็บเงิน?')) return;
+  db.collections = db.collections.filter(x => x.id !== id); save(); render();
+}
+function pendingCollectTable() {
+  const rows = collectableGroups();
+  if (!rows.length) return '<div class="empty">ไม่มีบิลค้างเก็บ 🎉</div>';
+  return `<div class="section-head" style="margin-top:8px"><h2 style="font-size:16px;margin:0">บิลคงค้าง</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th>เลขที่บิล</th><th>วันที่บิล</th><th>ลูกค้า</th><th>รายการ</th><th class="right">ยอดรวม</th><th class="right">เก็บแล้ว</th><th class="right">ค้าง</th><th>สถานะ</th><th></th></tr></thead>
+<tbody>${rows.map(g => `<tr>
+<td><b>${esc(g.billNo)}</b>${g.legacy?'<div class="muted">เก่า</div>':''}</td>
+<td>${niceDate(g.date)}</td><td>${esc(g.customerLabel)}</td><td class="muted">${esc(g.productSummary)}</td>
+<td class="right">${moneyShort(g.info.total)}</td><td class="right">${moneyShort(g.info.got)}</td>
+<td class="right"><b>${moneyShort(g.info.remain)}</b></td>
+<td><span class="pill ${g.info.cls}">${g.info.label}</span></td>
+<td><button class="small" type="button" onclick="selectCollectGroup('${esc(g.key)}');window.scrollTo({top:0,behavior:'smooth'})">เลือก</button></td>
+</tr>`).join('')}</tbody>
+<tfoot><tr><td colspan="6">รวมค้าง</td><td class="right"><b>${moneyShort(rows.reduce((s,g)=>s+Math.max(0,g.info.remain),0))}</b></td><td colspan="2"></td></tr></tfoot>
+</table></div>`;
+}
+function setCollectReportMode(mode) { collectReportMode = mode; if (!collectReportAnchor) collectReportAnchor = dateToday(); render(); }
+function shiftCollectReport(dir) {
+  const d = parseYMD(collectReportAnchor || dateToday());
+  if (collectReportMode === 'day') d.setDate(d.getDate() + dir);
+  else if (collectReportMode === 'week') d.setDate(d.getDate() + 7 * dir);
+  else d.setMonth(d.getMonth() + dir);
+  collectReportAnchor = toYMD(d); render();
+}
+function jumpCollectReportToday() { collectReportAnchor = dateToday(); render(); }
+function onCollectReportAnchorChange(val) { if (val) { collectReportAnchor = val; render(); } }
+function exportCollectReportCSV() {
+  try {
+    const range = getReportRange(collectReportMode, collectReportAnchor);
+    const cols = db.collections.filter(c => c.date >= range.start && c.date <= range.end);
+    const rows = [['วันที่','เลขที่บิล','ลูกค้า','สินค้า','กก.','จำนวนเงิน','วิธี','สถานะ','หมายเหตุ'],
+      ...cols.map(c => [c.date, c.billNo, customerName(c.customerId), productName(c.productId), c.kg, c.amount, c.method, c.status, c.note])];
+    const pending = collectableGroups();
+    rows.push([]); rows.push(['--- บิลคงค้างปัจจุบัน ---']);
+    rows.push(['เลขที่บิล','วันที่บิล','ลูกค้า','จำนวนรายการ','ยอดรวม','เก็บแล้ว','ค้าง','สถานะ','รายละเอียด']);
+    pending.forEach(g => rows.push([g.billNo, g.date, g.customerLabel, g.lineCount, g.info.total, g.info.got, g.info.remain, g.info.label, g.productSummary]));
+    downloadCSV(rows, `collections-${collectReportMode}-${range.start}-to-${range.end}.csv`);
+  } catch (err) { console.error(err); alert('ส่งออกไม่สำเร็จ: ' + (err && err.message ? err.message : err)); }
+}
+
+function expensesHTML() {
+  const r = editing.expenses ? (db.expenses||[]).find(x => x.id === editing.expenses) : null;
+  const list = db.expenses || [];
+  const sumAll = list.reduce((s,x)=>s+num(x.amount),0);
+  const form = `<div class="panel"><h2>${r?'แก้ไข':'เพิ่ม'}ค่าใช้จ่าย</h2>
+<form class="form-grid" id="expenseForm">
+<div class="field"><label>วันที่ *</label><input type="date" name="date" value="${esc(r?.date||dateToday())}" required></div>
+<div class="field"><label>หมวด *</label>
+<select name="category" required>${EXPENSE_CATS.map(c => `<option value="${esc(c)}" ${(r?.category||'')===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+<div class="field"><label>จำนวนเงิน (บาท) *</label><input type="number" name="amount" min="0.01" step="0.01" value="${esc(r?.amount??'')}" required></div>
+<div class="field"><label>หมายเหตุ</label><textarea name="note">${esc(r?.note||'')}</textarea></div>
+<div class="form-actions">
+<button type="submit">บันทึกค่าใช้จ่าย</button>
+${r?`<button type="button" class="secondary" onclick="editing.expenses=null;render()">ยกเลิก</button>`:''}
+</div></form></div>`;
+  const table = `<div class="panel">
+<div class="section-head"><h2>รายการค่าใช้จ่าย</h2>
+<div class="quick-actions"><span class="pill">${list.length} รายการ · รวม ${money(sumAll)}</span>
+<button class="secondary small" type="button" onclick="exportCSV('expenses')">ส่งออก CSV</button></div></div>
+<div class="toolbar">
+<input id="expFilterText" placeholder="ค้นหาหมวด / หมายเหตุ">
+${msHTML('expCatMs', EXPENSE_CATS.map(c=>({value:c,label:c})), [], 'ทุกหมวด')}
+<input type="date" id="expFilterDate">
+</div>
+<div id="expenseTable">${expensesTable()}</div>
+</div>`;
+  return `<div class="notice">บันทึกค่าใช้จ่ายนอกเหนือต้นทุนซื้อสินค้า · ตัวกรอง multi-select</div>
+<div class="cards">
+<div class="card"><div class="stat-label">ค่าใช้จ่ายสะสม</div><div class="stat">${money(sumAll)}</div></div>
+<div class="card"><div class="stat-label">จำนวนรายการ</div><div class="stat">${list.length}</div></div>
+<div class="card"><div class="stat-label">วันนี้</div><div class="stat">${money(list.filter(x=>x.date===dateToday()).reduce((s,x)=>s+num(x.amount),0))}</div></div>
+<div class="card"><div class="stat-label">เดือนนี้</div><div class="stat">${money(list.filter(x=>(x.date||'').startsWith(dateToday().slice(0,7))).reduce((s,x)=>s+num(x.amount),0))}</div></div>
+</div>
+<div class="grid2">${form}<div>${table}</div></div>`;
+}
+function bindExpenses() {
+  document.getElementById('expenseForm')?.addEventListener('submit', saveExpense);
+  document.getElementById('expFilterText')?.addEventListener('input', filterExpenses);
+  document.getElementById('expFilterDate')?.addEventListener('change', filterExpenses);
+}
+function saveExpense(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const amount = num(f.get('amount'));
+  if (amount <= 0) { alert('จำนวนเงินต้องมากกว่า 0'); return; }
+  if (!db.expenses) db.expenses = [];
+  const obj = { id: editing.expenses || uid(), date: f.get('date'), category: f.get('category') || 'อื่นๆ', amount, note: f.get('note') || '' };
+  const old = db.expenses.find(x => x.id === obj.id);
+  if (old) Object.assign(old, obj); else db.expenses.push(obj);
+  editing.expenses = null; if (save()) render();
+}
+function expensesTable(list) {
+  const rows = list || db.expenses || [];
+  if (!rows.length) return '<div class="empty">ยังไม่มีค่าใช้จ่าย</div>';
+  return `<div class="table-wrap"><table>
+<thead><tr><th>วันที่</th><th>หมวด</th><th class="right">จำนวน</th><th>หมายเหตุ</th><th></th></tr></thead>
+<tbody>${[...rows].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r => `<tr>
+<td>${niceDate(r.date)}</td><td><span class="pill blue">${esc(r.category)}</span></td>
+<td class="right"><b>${money(r.amount)}</b></td><td>${esc(r.note||'')}</td>
+<td class="quick-actions">
+<button class="secondary small" type="button" onclick="editing.expenses='${r.id}';render()">แก้ไข</button>
+<button class="danger small" type="button" onclick="deleteExpense('${r.id}')">ลบ</button>
+</td></tr>`).join('')}</tbody>
+<tfoot><tr><td colspan="2">รวม</td><td class="right"><b>${money(rows.reduce((s,x)=>s+num(x.amount),0))}</b></td><td colspan="2"></td></tr></tfoot>
+</table></div>`;
+}
+function filterExpenses() {
+  const q = (document.getElementById('expFilterText')?.value||'').toLowerCase();
+  const d = document.getElementById('expFilterDate')?.value||'';
+  const cats = msGet('expCatMs');
+  const rows = (db.expenses||[]).filter(r => {
+    if (d && r.date !== d) return false;
+    if (cats.length && !cats.includes(r.category)) return false;
+    return `${r.category} ${r.note||''}`.toLowerCase().includes(q);
+  });
+  document.getElementById('expenseTable').innerHTML = expensesTable(rows);
+}
+function deleteExpense(id) {
+  if (!confirm('ยืนยันลบรายการค่าใช้จ่าย?')) return;
+  db.expenses = (db.expenses||[]).filter(x => x.id !== id); save(); render();
+}
+
+function claimsHTML() {
+  const r = editing.claims ? db.claims.find(x => x.id === editing.claims) : null;
+  setTimeout(() => { document.getElementById('claimForm')?.addEventListener('submit', saveClaim); }, 0);
+  return `<div class="grid2">
+<div class="panel"><h2>${r?'แก้ไข':'บันทึก'}เคลมของเสีย</h2>
+<form id="claimForm" class="form-grid">
+<div class="field"><label>วันที่ *</label><input type="date" name="date" value="${esc(r?.date||dateToday())}" required></div>
+<div class="field"><label>สินค้า *</label><select name="productId" required>${options(db.products,r?.productId,'เลือกสินค้า')}</select></div>
+<div class="field"><label>Supplier</label><select name="supplierId">${options(db.suppliers,r?.supplierId,'เลือก Supplier')}</select></div>
+<div class="field"><label>น้ำหนักของเสีย (กก.) *</label><input name="kg" type="number" min="0" step=".001" value="${esc(r?.kg??'')}" required></div>
+<div class="field"><label>มูลค่าเคลม (บาท) *</label><input name="claimValue" type="number" min="0" step=".01" value="${esc(r?.claimValue??'')}" required></div>
+<div class="field"><label>สาเหตุ *</label>
+<select name="reason">
+<option ${r?.reason==='เน่าเสีย'?'selected':''}>เน่าเสีย</option>
+<option ${r?.reason==='ช้ำ/เสียหาย'?'selected':''}>ช้ำ/เสียหาย</option>
+<option ${r?.reason==='น้ำหนักขาด'?'selected':''}>น้ำหนักขาด</option>
+<option ${r?.reason==='คุณภาพไม่ตรง'?'selected':''}>คุณภาพไม่ตรง</option>
+<option ${r?.reason==='อื่น ๆ'?'selected':''}>อื่น ๆ</option>
+</select></div>
+<div class="field"><label>สถานะชดเชย</label>
+<select name="status">
+<option ${(!r||r.status==='รอดำเนินการ')?'selected':''}>รอดำเนินการ</option>
+<option ${r?.status==='ชดเชยแล้ว'?'selected':''}>ชดเชยแล้ว</option>
+<option ${r?.status==='ไม่อนุมัติ'?'selected':''}>ไม่อนุมัติ</option>
+</select></div>
+<div class="field"><label>ตัดออกจากสต็อก?</label>
+<select name="deductStock">
+<option value="yes" ${!r||r.deductStock?'selected':''}>ตัดสต็อก</option>
+<option value="no" ${r&&!r.deductStock?'selected':''}>ไม่ตัดสต็อก</option>
+</select></div>
+<div class="field"><label>หมายเหตุ</label><textarea name="note">${esc(r?.note||'')}</textarea></div>
+<div class="form-actions">
+<button type="submit">บันทึกเคลม</button>
+${r?`<button type="button" class="secondary" onclick="editing.claims=null;render()">ยกเลิก</button>`:''}
+</div></form></div>
+<div class="panel">
+<div class="section-head"><h2>รายการเคลม</h2><button class="secondary small" type="button" onclick="exportCSV('claims')">ส่งออก CSV</button></div>
+${claimsTable()}
+</div></div>`;
+}
+function claimsTable() {
+  if (!db.claims.length) return '<div class="empty">ยังไม่มีรายการเคลม</div>';
+  return `<div class="table-wrap"><table>
+<thead><tr><th>วันที่</th><th>สินค้า / Supplier</th><th>สาเหตุ</th><th class="right">กก.</th><th class="right">มูลค่า</th><th>สถานะ</th><th></th></tr></thead>
+<tbody>${[...db.claims].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r => `<tr>
+<td>${niceDate(r.date)}</td>
+<td>${esc(productName(r.productId))}<div class="muted">${esc(supplierName(r.supplierId))}</div></td>
+<td>${esc(r.reason)}<div class="muted">${esc(r.note||'')}</div></td>
+<td class="right">${fmtNum(r.kg)}</td><td class="right">${money(r.claimValue)}</td>
+<td><span class="pill ${r.status==='ชดเชยแล้ว'?'':'warn'}">${esc(r.status)}</span>${r.deductStock?'<div class="muted">ตัดสต็อก</div>':''}</td>
+<td class="quick-actions">
+<button class="secondary small" type="button" onclick="editing.claims='${r.id}';render()">แก้ไข</button>
+<button class="danger small" type="button" onclick="deleteClaim('${r.id}')">ลบ</button>
+</td></tr>`).join('')}</tbody></table></div>`;
+}
+function deleteClaim(id) {
+  if (!confirm('ยืนยันลบรายการเคลม?')) return;
+  db.claims = db.claims.filter(x => x.id !== id); save(); render();
+}
+function saveClaim(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const obj = {
+    id: editing.claims||uid(), date:f.get('date'), productId:f.get('productId'), supplierId:f.get('supplierId'),
+    kg:num(f.get('kg')), claimValue:num(f.get('claimValue')), reason:f.get('reason'),
+    status:f.get('status'), deductStock:f.get('deductStock')==='yes', note:f.get('note')||''
+  };
+  const old = db.claims.find(x => x.id === obj.id);
+  if (old) Object.assign(old, obj); else db.claims.push(obj);
+  editing.claims = null; if (save()) render();
+}
+
+function storageHTML() {
+  return `
+<div class="notice">ข้อมูลอยู่ใน <b>localStorage</b> · แนะนำสำรอง JSON เป็นประจำ</div>
+<div class="panel">
+<div class="section-head"><h2>สถานะพื้นที่</h2>
+<div class="quick-actions">
+<button class="secondary small" type="button" onclick="refreshStorageUI(true)">รีเฟรช</button>
+<button class="secondary small" type="button" onclick="backupJSON()">สำรอง JSON ก่อน</button>
+</div></div>
+<div id="storageStatusBox"><div class="muted">กำลังเช็คพื้นที่...</div></div>
+</div>
+<div class="grid2">
+<div class="panel">
+<h2>ล้างประวัติเก่า</h2>
+<div class="notice warn">ลบรายการที่ <b>เก่ากว่า</b> วันที่ที่เลือก · ไม่ลบ master</div>
+<div class="form-grid">
+<div class="field"><label>ลบรายการที่เก่ากว่าวันที่ *</label><input type="date" id="purgeBeforeDate"></div>
+<div class="check-list" id="purgeChecks">
+<label><input type="checkbox" value="purchases" checked> บันทึกซื้อ</label>
+<label><input type="checkbox" value="loads" checked> ขึ้นรถ</label>
+<label><input type="checkbox" value="bills" checked> บิลที่เก็บเงินครบแล้ว</label>
+<label><input type="checkbox" value="collections" checked> ประวัติเก็บเงิน</label>
+<label><input type="checkbox" value="claims" checked> เคลม</label>
+<label><input type="checkbox" value="expenses" checked> ค่าใช้จ่ายอื่นๆ</label>
+</div>
+<div class="form-actions">
+<button type="button" onclick="previewPurge()">ดูจำนวนที่จะลบ</button>
+<button class="danger" type="button" onclick="runPurge()">ล้างประวัติเก่า</button>
+</div>
+<div id="purgePreview" class="muted" style="margin-top:8px"></div>
+</div></div>
+<div class="panel">
+<h2>Reset / ล้างข้อมูล</h2>
+<div class="notice bad">ลบแล้วกู้คืนไม่ได้ถ้าไม่มีไฟล์สำรอง</div>
+<div class="form-grid">
+<div class="field"><label>1) ลบธุรกรรม (เก็บ master)</label><button class="danger" type="button" onclick="resetTransactionsOnly()">Reset ธุรกรรม</button></div>
+<div class="field"><label>2) ลบ key เวอร์ชันเก่า</label><button class="secondary" type="button" onclick="removeLegacyKeys()">ลบ onion_garlic_shop_v1</button></div>
+<div class="field"><label>3) ลบ key อื่น</label><button class="secondary" type="button" onclick="removeOtherLocalKeys()">ลบ key อื่น ๆ</button></div>
+<div class="field"><label>4) Reset ทั้งระบบ</label><button class="danger" type="button" onclick="clearAll()">Reset ทั้งหมด</button></div>
+</div></div></div>
+<div class="panel"><div class="section-head"><h2>รายละเอียดขนาดข้อมูล</h2></div><div id="storageDetailBox"></div></div>`;
+}
+function bindStoragePage() {
+  const d = new Date(); d.setMonth(d.getMonth() - 6);
+  const el = document.getElementById('purgeBeforeDate');
+  if (el && !el.value) el.value = toYMD(d);
+  refreshStorageUI(true);
+}
+async function refreshStorageUI(force) {
+  const info = await refreshStorageInfo(!!force);
+  const box = document.getElementById('storageStatusBox');
+  const detail = document.getElementById('storageDetailBox');
+  if (!box) return;
+  const pct = Math.min(100, Math.round(info.ratio * 1000) / 10);
+  const barCls = info.level === 'bad' ? 'bad' : info.level === 'warn' ? 'warn' : '';
+  const levelPill = info.level === 'bad' ? '<span class="pill bad">วิกฤต</span>' : info.level === 'warn' ? '<span class="pill warn">ควรทำความสะอาด</span>' : '<span class="pill">ปกติ</span>';
+  const q = info.quotaInfo;
+  box.innerHTML = `${storageBannerHTML(info)}
+<div class="cards" style="margin-top:0">
+<div class="card"><div class="stat-label">localStorage ทั้งหมด</div><div class="stat" style="font-size:22px">${fmtBytes(info.lsTotal)}</div><div class="stat-sub">${pct}% ของ ${fmtBytes(info.lsQuota)}</div></div>
+<div class="card"><div class="stat-label">ข้อมูลแอปนี้</div><div class="stat" style="font-size:22px">${fmtBytes(info.appSize)}</div></div>
+<div class="card"><div class="stat-label">Quota</div><div class="stat" style="font-size:18px">${fmtBytes(q.quota)}</div></div>
+<div class="card"><div class="stat-label">สถานะ</div><div class="stat" style="font-size:18px">${levelPill}</div></div>
+</div>
+<div class="storage-bar ${barCls}"><span style="width:${pct}%"></span></div>
+<div class="storage-meta"><span>ใช้ ${fmtBytes(info.lsTotal)} / ~${fmtBytes(info.lsQuota)}</span><span>เหลือ ~${fmtBytes(Math.max(0, info.lsQuota - info.lsTotal))}</span></div>`;
+  if (detail) {
+    const maxPart = Math.max(1, ...info.parts.map(p => p.size));
+    detail.innerHTML = `<div class="storage-breakdown">${info.parts.map(p => `
+<div class="storage-row"><div><b>${esc(p.label)}</b><div class="muted">${p.count} รายการ</div></div>
+<div class="bar-mini"><span style="width:${Math.round(p.size/maxPart*100)}%"></span></div>
+<div class="right"><b>${fmtBytes(p.size)}</b></div></div>`).join('')}</div>
+<div class="table-wrap" style="margin-top:12px"><table style="min-width:0">
+<thead><tr><th>key</th><th class="right">ขนาด</th><th></th></tr></thead>
+<tbody>${info.lsItems.map(it => `<tr>
+<td><code>${esc(it.key)}</code>${it.isApp?' <span class="pill">แอปนี้</span>':''}</td>
+<td class="right">${fmtBytes(it.size)}</td>
+<td class="right">${it.isApp?'—':`<button class="danger small" type="button" onclick="deleteLocalKey('${esc(it.key).replace(/'/g,"\\'")}')">ลบ</button>`}</td>
+</tr>`).join('')}</tbody></table></div>`;
+  }
+  const dash = document.getElementById('dashStorageBanner');
+  if (dash) dash.innerHTML = storageBannerHTML(info) || '';
+}
+function getPurgeOptions() {
+  return {
+    before: document.getElementById('purgeBeforeDate')?.value || '',
+    types: [...document.querySelectorAll('#purgeChecks input[type=checkbox]:checked')].map(x => x.value)
+  };
+}
+function collectPurgePlan(before, types) {
+  const plan = { purchases:[], loads:[], bills:[], collections:[], claims:[], expenses:[], skippedLoads:0, skippedBills:0 };
+  if (!before) return plan;
+  if (types.includes('collections')) plan.collections = db.collections.filter(c => (c.date || '') < before);
+  if (types.includes('claims')) plan.claims = db.claims.filter(c => (c.date || '') < before);
+  if (types.includes('expenses')) plan.expenses = (db.expenses||[]).filter(c => (c.date || '') < before);
+  if (types.includes('bills')) {
+    plan.bills = db.bills.filter(b => {
+      if ((b.date || '') >= before) return false;
+      const info = billCollectInfo(b);
+      if (info.key !== 'done' && info.key !== 'na') { plan.skippedBills++; return false; }
+      return true;
+    });
+  }
+  if (types.includes('loads')) {
+    plan.loads = db.loads.filter(l => {
+      if ((l.date || '') >= before) return false;
+      const relatedBills = db.bills.filter(b => b.loadId === l.id);
+      const willRemoveBillIds = new Set((plan.bills || []).map(b => b.id));
+      if (relatedBills.some(b => !willRemoveBillIds.has(b.id))) { plan.skippedLoads++; return false; }
+      if (remainingKg(l) > 0.0005) { plan.skippedLoads++; return false; }
+      return true;
+    });
+  }
+  if (types.includes('purchases')) plan.purchases = db.purchases.filter(p => (p.date || '') < before);
+  return plan;
+}
+function previewPurge() {
+  const { before, types } = getPurgeOptions();
+  const box = document.getElementById('purgePreview');
+  if (!before) { if (box) box.innerHTML = '<span style="color:var(--red)">เลือกวันที่ก่อน</span>'; return; }
+  if (!types.length) { if (box) box.innerHTML = '<span style="color:var(--red)">เลือกอย่างน้อย 1 ประเภท</span>'; return; }
+  const plan = collectPurgePlan(before, types);
+  if (box) box.innerHTML = `จะลบก่อน <b>${niceDate(before)}</b><br>
+• ซื้อ: <b>${plan.purchases.length}</b><br>• ขึ้นรถ: <b>${plan.loads.length}</b>${plan.skippedLoads?` (ข้าม ${plan.skippedLoads})`:''}<br>
+• บิล: <b>${plan.bills.length}</b>${plan.skippedBills?` (ข้าม ${plan.skippedBills})`:''}<br>
+• เก็บเงิน: <b>${plan.collections.length}</b> · เคลม: <b>${plan.claims.length}</b> · ค่าใช้จ่าย: <b>${plan.expenses.length}</b>`;
+}
+function runPurge() {
+  const { before, types } = getPurgeOptions();
+  if (!before) { alert('เลือกวันที่ก่อน'); return; }
+  if (!types.length) { alert('เลือกประเภทที่จะลบ'); return; }
+  const plan = collectPurgePlan(before, types);
+  const total = plan.purchases.length + plan.loads.length + plan.bills.length + plan.collections.length + plan.claims.length + plan.expenses.length;
+  if (total <= 0) { alert('ไม่มีรายการที่ลบได้'); previewPurge(); return; }
+  if (!confirm('สำรอง JSON แล้วหรือยัง?\nจะลบ ' + total + ' รายการ')) return;
+  if (!confirm('ยืนยันอีกครั้ง')) return;
+  const del = (arr, ids) => { const set = new Set(ids.map(x => x.id)); return arr.filter(x => !set.has(x.id)); };
+  if (types.includes('collections')) db.collections = del(db.collections, plan.collections);
+  if (types.includes('bills')) {
+    const billIds = new Set(plan.bills.map(b => b.id));
+    db.collections = db.collections.filter(c => !billIds.has(c.billId));
+    db.bills = del(db.bills, plan.bills);
+  }
+  if (types.includes('loads')) db.loads = del(db.loads, plan.loads);
+  if (types.includes('purchases')) db.purchases = del(db.purchases, plan.purchases);
+  if (types.includes('claims')) db.claims = del(db.claims, plan.claims);
+  if (types.includes('expenses')) db.expenses = del(db.expenses||[], plan.expenses);
+  if (save()) { alert('ล้างแล้ว ' + total + ' รายการ'); storageInfoCache = null; render(); }
+}
+function resetTransactionsOnly() {
+  if (!confirm('สำรอง JSON ก่อนหรือยัง?\nลบธุรกรรม เก็บ master')) return;
+  if (prompt('พิมพ์ ลบธุรกรรม เพื่อยืนยัน') !== 'ลบธุรกรรม') return;
+  db.purchases=[]; db.loads=[]; db.bills=[]; db.collections=[]; db.claims=[]; db.expenses=[];
+  if (save()) { alert('Reset ธุรกรรมแล้ว'); storageInfoCache=null; render(); }
+}
+function removeLegacyKeys() {
+  if (localStorage.getItem('onion_garlic_shop_v1') == null) { alert('ไม่พบ key เก่า'); return; }
+  if (!confirm('ลบ onion_garlic_shop_v1 ?')) return;
+  localStorage.removeItem('onion_garlic_shop_v1'); storageInfoCache=null; alert('ลบแล้ว'); refreshStorageUI(true);
+}
+function removeOtherLocalKeys() {
+  const others = measureLocalStorage().items.filter(x => !x.isApp);
+  if (!others.length) { alert('ไม่มี key อื่น'); return; }
+  if (!confirm('ลบ ' + others.length + ' key อื่น?')) return;
+  others.forEach(x => { try { localStorage.removeItem(x.key); } catch(_){} });
+  storageInfoCache=null; alert('ลบแล้ว'); refreshStorageUI(true);
+}
+function deleteLocalKey(key) {
+  if (!key || key === KEY) return;
+  if (!confirm('ลบ key: ' + key + ' ?')) return;
+  try { localStorage.removeItem(key); } catch(_){}
+  storageInfoCache=null; refreshStorageUI(true);
+}
+
+function getReportRange(mode, anchor) {
+  const d = parseYMD(anchor || dateToday());
+  if (isNaN(d.getTime())) { const t = dateToday(); return { start:t, end:t, days:[t], label:'รายวัน', titleSuffix:'รายวัน' }; }
+  if (mode === 'week') {
+    const start = new Date(d); start.setDate(d.getDate() - d.getDay());
+    const days = []; for (let i=0;i<7;i++){ const x=new Date(start); x.setDate(start.getDate()+i); days.push(toYMD(x)); }
+    return { start: days[0], end: days[6], days, label:'รายสัปดาห์', titleSuffix:'รายสัปดาห์' };
+  }
+  if (mode === 'month') {
+    const y=d.getFullYear(), m=d.getMonth(), last=new Date(y,m+1,0).getDate(), days=[];
+    for (let i=1;i<=last;i++) days.push(toYMD(new Date(y,m,i)));
+    return { start:days[0], end:days[days.length-1], days, label:'รายเดือน', titleSuffix:'รายเดือน' };
+  }
+  const s = toYMD(d); return { start:s, end:s, days:[s], label:'รายวัน', titleSuffix:'รายวัน' };
+}
+function setReportMode(mode) { reportMode = mode; if (!reportAnchor) reportAnchor = dateToday(); render(); }
+function shiftReport(dir) {
+  const d = parseYMD(reportAnchor || dateToday());
+  if (reportMode === 'day') d.setDate(d.getDate() + dir);
+  else if (reportMode === 'week') d.setDate(d.getDate() + 7 * dir);
+  else d.setMonth(d.getMonth() + dir);
+  reportAnchor = toYMD(d); render();
+}
+function jumpReportToday() { reportAnchor = dateToday(); render(); }
+function onReportAnchorChange(val) { if (val) { reportAnchor = val; render(); } }
+function setSalesMode(mode) { salesMode = mode; if (!salesAnchor) salesAnchor = dateToday(); render(); }
+function shiftSales(dir) {
+  const d = parseYMD(salesAnchor || dateToday());
+  if (salesMode === 'day') d.setDate(d.getDate() + dir);
+  else if (salesMode === 'week') d.setDate(d.getDate() + 7 * dir);
+  else d.setMonth(d.getMonth() + dir);
+  salesAnchor = toYMD(d); render();
+}
+function jumpSalesToday() { salesAnchor = dateToday(); render(); }
+function onSalesAnchorChange(val) { if (val) { salesAnchor = val; render(); } }
+function avgCostKg(productId, asOf) {
+  let kg=0, cost=0;
+  db.purchases.forEach(r => { if (r.productId!==productId) return; if (asOf && r.date>asOf) return; kg+=num(r.kg); cost+=num(r.total); });
+  return kg<=0?0:cost/kg;
+}
+function openingKg(productId, start) {
+  let kg=0;
+  db.purchases.forEach(r => { if (r.productId===productId && r.date<start) kg+=num(r.kg); });
+  db.loads.forEach(r => { if (r.productId===productId && r.date<start) kg-=num(r.kg); });
+  db.claims.forEach(r => { if (r.productId===productId && r.deductStock && r.date<start) kg-=num(r.kg); });
+  return Math.round(kg*1000)/1000;
+}
+function soldKgOnDay(productId, day) { return db.loads.filter(r => r.productId===productId && r.date===day).reduce((s,r)=>s+num(r.kg),0); }
+function buyKgInRange(productId, start, end) { return db.purchases.filter(r => r.productId===productId && r.date>=start && r.date<=end).reduce((s,r)=>s+num(r.kg),0); }
+function wasteKgInRange(productId, start, end) { return db.claims.filter(r => r.productId===productId && r.deductStock && r.date>=start && r.date<=end).reduce((s,r)=>s+num(r.kg),0); }
+function buildLedger(range) {
+  const { start, end, days } = range;
+  return db.products.map(p => {
+    const open = openingKg(p.id, start), buy = buyKgInRange(p.id, start, end);
+    const total = Math.round((open+buy)*1000)/1000;
+    const dayKg = days.map(d => Math.round(soldKgOnDay(p.id,d)*1000)/1000);
+    const sold = dayKg.reduce((s,n)=>s+n,0), waste = wasteKgInRange(p.id,start,end);
+    const remain = Math.round((total-sold-waste)*1000)/1000;
+    return { product:p, open, buy, total, dayKg, sold, waste, remain };
+  });
+}
+function reportsHTML() {
+  if (!reportAnchor) reportAnchor = dateToday();
+  const range = getReportRange(reportMode, reportAnchor);
+  const { start, end, days, titleSuffix } = range;
+  const inRange = r => r.date >= start && r.date <= end;
+  const buys = db.purchases.filter(inRange);
+  const bills = db.bills.filter(b => inRange(b) && !b.legacy);
+  const claims = db.claims.filter(inRange);
+  const sumBuy = buys.reduce((s,r)=>s+num(r.total),0);
+  const sumSale = bills.reduce((s,r)=>s+num(r.total),0);
+  const sumClaim = claims.reduce((s,r)=>s+num(r.claimValue),0);
+  const sumComp = claims.filter(c=>c.status==='ชดเชยแล้ว').reduce((s,r)=>s+num(r.claimValue),0);
+  const sumExp = (db.expenses||[]).filter(inRange).reduce((s,r)=>s+num(r.amount),0);
+  const ledger = buildLedger(range);
+  const totalsRow = {
+    open: ledger.reduce((s,r)=>s+r.open,0), buy: ledger.reduce((s,r)=>s+r.buy,0), total: ledger.reduce((s,r)=>s+r.total,0),
+    dayKg: days.map((_,i)=>ledger.reduce((s,r)=>s+r.dayKg[i],0)),
+    waste: ledger.reduce((s,r)=>s+r.waste,0), remain: ledger.reduce((s,r)=>s+r.remain,0)
+  };
+  const jumpLabel = reportMode==='day'?'วันนี้':reportMode==='week'?'วันนี้ / สัปดาห์นี้':'เดือนนี้';
+  const dayHeaders = days.map(d => {
+    const dt = parseYMD(d);
+    if (reportMode==='month') return `<th class="daycol">${dt.getDate()}<div class="muted" style="font-weight:500;font-size:10px">${DAY_TH[dt.getDay()]}</div></th>`;
+    return `<th class="daycol">${DAY_TH[dt.getDay()]} ${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}</th>`;
+  }).join('');
+  const bodyRows = ledger.map(r => `<tr>
+<td><b>${esc(r.product.name)}</b></td>
+<td class="num open">${fmtNum(r.open)}</td><td class="num">${fmtNum(r.buy)}</td><td class="num"><b>${fmtNum(r.total)}</b></td>
+${r.dayKg.map(v=>`<td class="daycol num">${v?fmtNum(v):'0'}</td>`).join('')}
+<td class="num waste">${fmtNum(r.waste)}</td><td class="num remain">${fmtNum(r.remain)}</td></tr>`).join('');
+  return `
+<div class="panel no-print"><div class="section-head"><h2>รายงานสต็อกแบบสมุด</h2>
+<div class="quick-actions">
+<button class="secondary" type="button" onclick="exportLedgerCSV()">ส่งออก CSV</button>
+<button class="secondary" type="button" onclick="window.print()">พิมพ์</button>
+</div></div>
+<div class="report-controls">
+<label>รูปแบบ<select onchange="setReportMode(this.value)">
+<option value="day" ${reportMode==='day'?'selected':''}>รายวัน</option>
+<option value="week" ${reportMode==='week'?'selected':''}>รายสัปดาห์</option>
+<option value="month" ${reportMode==='month'?'selected':''}>รายเดือน</option>
+</select></label>
+<label>เลือกวันที่<input type="date" value="${esc(reportAnchor)}" onchange="onReportAnchorChange(this.value)"></label>
+<button class="secondary small" type="button" onclick="shiftReport(-1)">◀</button>
+<button class="secondary small" type="button" onclick="jumpReportToday()">${jumpLabel}</button>
+<button class="secondary small" type="button" onclick="shiftReport(1)">▶</button>
+</div></div>
+<div class="cards">
+<div class="card"><div class="stat-label">ยอดซื้อช่วงนี้</div><div class="stat">${money(sumBuy)}</div></div>
+<div class="card"><div class="stat-label">ยอดขายช่วงนี้</div><div class="stat">${money(sumSale)}</div></div>
+<div class="card"><div class="stat-label">ค่าใช้จ่ายอื่นๆ</div><div class="stat">${money(sumExp)}</div></div>
+<div class="card"><div class="stat-label">เคลม / ชดเชย</div><div class="stat">${money(sumClaim)}</div><div class="stat-sub">ชดเชยแล้ว ${money(sumComp)}</div></div>
+</div>
+<div class="panel"><div class="report-title"><h2>รายงานสต็อก${esc(titleSuffix)}</h2>
+<div class="range">${niceDate(start)}${start!==end?' ถึง '+niceDate(end):''}</div>
+<div class="unit-note">หน่วย: กก. · ช่องวัน = ขายออก (จากขึ้นรถ)</div></div>
+<div class="table-wrap"><table class="ledger" style="min-width:${Math.max(900,420+days.length*70)}px">
+<thead><tr><th>สินค้า</th><th class="num open">ยกยอด</th><th class="num">ซื้อเพิ่ม</th><th class="num">รวม</th>${dayHeaders}<th class="num waste">ของเสีย</th><th class="num remain">เหลือ</th></tr></thead>
+<tbody>${bodyRows||'<tr><td colspan="20" class="empty">ยังไม่มีสินค้า</td></tr>'}</tbody>
+<tfoot><tr><td>รวมทั้งหมด</td><td class="num open">${fmtNum(totalsRow.open)}</td><td class="num">${fmtNum(totalsRow.buy)}</td><td class="num">${fmtNum(totalsRow.total)}</td>
+${totalsRow.dayKg.map(v=>`<td class="daycol num">${fmtNum(v)}</td>`).join('')}
+<td class="num waste">${fmtNum(totalsRow.waste)}</td><td class="num remain">${fmtNum(totalsRow.remain)}</td></tr></tfoot>
+</table></div></div>`;
+}
+function exportLedgerCSV() {
+  try {
+    const range = getReportRange(reportMode, reportAnchor);
+    const ledger = buildLedger(range);
+    const { start, end, days } = range;
+    const rows = [['สินค้า','ยกยอด','ซื้อเพิ่ม','รวม',...days.map(d=>d),'ของเสีย','เหลือ','ขายออกทั้งช่วง']];
+    ledger.forEach(r => rows.push([r.product.name,r.open,r.buy,r.total,...r.dayKg,r.waste,r.remain,r.sold]));
+    downloadCSV(rows, `ledger-${reportMode}-${start}-to-${end}.csv`);
+  } catch (err) { console.error(err); alert('ส่งออกไม่สำเร็จ: '+(err&&err.message?err.message:err)); }
+}
+function buildSalesReport(range) {
+  const { start, end } = range;
+  return db.products.map(p => {
+    const costPerKg = avgCostKg(p.id, end);
+    const realBills = db.bills.filter(b => b.productId===p.id && b.date>=start && b.date<=end && !b.legacy);
+    const soldKg = realBills.reduce((s,b)=>s+num(b.kg),0);
+    const salesBaht = realBills.reduce((s,b)=>s+num(b.total),0);
+    const costBaht = soldKg * costPerKg;
+    const profitBaht = salesBaht - costBaht;
+    const avgSale = soldKg>0 ? salesBaht/soldKg : 0;
+    return { product:p, soldKg:Math.round(soldKg*1000)/1000, costPerKg, avgSale, salesBaht, costBaht, profitBaht, billCount:realBills.length };
+  });
+}
+function salesHTML() {
+  if (!salesAnchor) salesAnchor = dateToday();
+  const range = getReportRange(salesMode, salesAnchor);
+  const { start, end, titleSuffix } = range;
+  const rows = buildSalesReport(range);
+  const sumExp = (db.expenses||[]).filter(r => r.date>=start && r.date<=end).reduce((s,r)=>s+num(r.amount),0);
+  const sum = rows.reduce((a,r)=>({ soldKg:a.soldKg+r.soldKg, salesBaht:a.salesBaht+r.salesBaht, costBaht:a.costBaht+r.costBaht, profitBaht:a.profitBaht+r.profitBaht, billCount:a.billCount+r.billCount }), {soldKg:0,salesBaht:0,costBaht:0,profitBaht:0,billCount:0});
+  const netProfit = sum.profitBaht - sumExp;
+  const jumpLabel = salesMode==='day'?'วันนี้':salesMode==='week'?'วันนี้ / สัปดาห์นี้':'เดือนนี้';
+  const profitCls = n => n>=0?'profit-pos':'profit-neg';
+  const body = rows.map(r => {
+    const has = r.soldKg>0 || r.salesBaht>0;
+    return `<tr style="${has?'':'opacity:.55'}">
+<td><b>${esc(r.product.name)}</b><div class="muted">${r.billCount} บิล</div></td>
+<td class="num">${fmtNum(r.soldKg)}</td><td class="num">${moneyShort(r.avgSale)}</td><td class="num"><b>${moneyShort(r.salesBaht)}</b></td>
+<td class="num cost">${moneyShort(r.costPerKg)}</td><td class="num cost"><b>${moneyShort(r.costBaht)}</b></td>
+<td class="num profit ${profitCls(r.profitBaht)}"><b>${moneyShort(r.profitBaht)}</b>
+<div class="muted" style="font-size:11px">${r.salesBaht>0?((r.profitBaht/r.salesBaht)*100).toFixed(1)+'%':'—'}</div></td></tr>`;
+  }).join('');
+  return `
+<div class="panel no-print"><div class="section-head"><h2>รายงานขาย / ต้นทุน / กำไร</h2>
+<div class="quick-actions">
+<button class="secondary" type="button" onclick="exportSalesCSV()">ส่งออก CSV</button>
+<button class="secondary" type="button" onclick="window.print()">พิมพ์</button>
+</div></div>
+<div class="report-controls">
+<label>รูปแบบ<select onchange="setSalesMode(this.value)">
+<option value="day" ${salesMode==='day'?'selected':''}>รายวัน</option>
+<option value="week" ${salesMode==='week'?'selected':''}>รายสัปดาห์</option>
+<option value="month" ${salesMode==='month'?'selected':''}>รายเดือน</option>
+</select></label>
+<label>เลือกวันที่<input type="date" value="${esc(salesAnchor)}" onchange="onSalesAnchorChange(this.value)"></label>
+<button class="secondary small" type="button" onclick="shiftSales(-1)">◀</button>
+<button class="secondary small" type="button" onclick="jumpSalesToday()">${jumpLabel}</button>
+<button class="secondary small" type="button" onclick="shiftSales(1)">▶</button>
+</div></div>
+<div class="cards">
+<div class="card"><div class="stat-label">ขายทั้งสิ้น</div><div class="stat">${money(sum.salesBaht)}</div><div class="stat-sub">${fmtNum(sum.soldKg)} กก. · ${sum.billCount} บิล</div></div>
+<div class="card"><div class="stat-label">ต้นทุนขาย</div><div class="stat">${money(sum.costBaht)}</div></div>
+<div class="card"><div class="stat-label">กำไรขั้นต้น</div><div class="stat ${profitCls(sum.profitBaht)}">${money(sum.profitBaht)}</div></div>
+<div class="card"><div class="stat-label">กำไรสุทธิ</div><div class="stat ${profitCls(netProfit)}">${money(netProfit)}</div><div class="stat-sub">ค่าใช้จ่าย ${money(sumExp)}</div></div>
+</div>
+<div class="panel"><div class="report-title"><h2>รายงานขาย${esc(titleSuffix)}</h2>
+<div class="range">${niceDate(start)}${start!==end?' ถึง '+niceDate(end):''}</div></div>
+<div class="table-wrap"><table class="sales-table" style="min-width:900px">
+<thead><tr><th>สินค้า</th><th class="num">ขาย (กก.)</th><th class="num">ราคาขายเฉลี่ย/กก.</th><th class="num">ขายทั้งสิ้น</th><th class="num cost">ต้นทุน/กก.</th><th class="num cost">ต้นทุนขาย</th><th class="num profit">กำไร</th></tr></thead>
+<tbody>${body||'<tr><td colspan="7" class="empty">ยังไม่มีสินค้า</td></tr>'}</tbody>
+<tfoot><tr><td>รวมทั้งหมด</td><td class="num">${fmtNum(sum.soldKg)}</td>
+<td class="num">${sum.soldKg>0?moneyShort(sum.salesBaht/sum.soldKg):'0.00'}</td>
+<td class="num"><b>${moneyShort(sum.salesBaht)}</b></td><td class="num cost">—</td>
+<td class="num cost"><b>${moneyShort(sum.costBaht)}</b></td>
+<td class="num profit ${profitCls(sum.profitBaht)}"><b>${moneyShort(sum.profitBaht)}</b></td></tr></tfoot>
+</table></div></div>`;
+}
+function exportSalesCSV() {
+  try {
+    const range = getReportRange(salesMode, salesAnchor);
+    const rowsData = buildSalesReport(range);
+    const { start, end } = range;
+    const sumExp = (db.expenses||[]).filter(r => r.date>=start && r.date<=end).reduce((s,r)=>s+num(r.amount),0);
+    const rows = [['สินค้า','ขาย (กก.)','ราคาขายเฉลี่ย/กก.','ขายทั้งสิ้น','ต้นทุน/กก.','ต้นทุนขาย','กำไร','มาร์จิน %','จำนวนบิล']];
+    rowsData.forEach(r => {
+      const margin = r.salesBaht>0 ? ((r.profitBaht/r.salesBaht)*100).toFixed(2) : '';
+      rows.push([r.product.name,r.soldKg,round2(r.avgSale),round2(r.salesBaht),round2(r.costPerKg),round2(r.costBaht),round2(r.profitBaht),margin,r.billCount]);
+    });
+    const sum = rowsData.reduce((a,r)=>({soldKg:a.soldKg+r.soldKg,salesBaht:a.salesBaht+r.salesBaht,costBaht:a.costBaht+r.costBaht,profitBaht:a.profitBaht+r.profitBaht,billCount:a.billCount+r.billCount}),{soldKg:0,salesBaht:0,costBaht:0,profitBaht:0,billCount:0});
+    rows.push(['รวมทั้งหมด',sum.soldKg,sum.soldKg>0?round2(sum.salesBaht/sum.soldKg):0,round2(sum.salesBaht),'',round2(sum.costBaht),round2(sum.profitBaht),sum.salesBaht>0?((sum.profitBaht/sum.salesBaht)*100).toFixed(2):'',sum.billCount]);
+    rows.push([]); rows.push(['ค่าใช้จ่ายอื่นๆ','','','','','',round2(sumExp)]);
+    rows.push(['กำไรสุทธิ','','','','','',round2(sum.profitBaht-sumExp)]);
+    downloadCSV(rows, `sales-${salesMode}-${start}-to-${end}.csv`);
+  } catch (err) { console.error(err); alert('ส่งออกไม่สำเร็จ: '+(err&&err.message?err.message:err)); }
+}
+function round2(n){ return Math.round(num(n)*100)/100; }
+
+function settingsHTML() {
+  return `<div class="mini-grid">
+<div class="panel"><h2>สินค้า</h2>
+<form class="form-grid" id="productForm">
+<div class="field"><label>ชื่อสินค้า *</label><input name="name" required></div>
+<div class="field"><label>กก. ต่อหน่วยเริ่มต้น</label><input name="unitKg" type="number" min=".001" step=".001" value="10" required></div>
+<button type="submit">เพิ่มสินค้า</button></form>
+<div style="margin-top:14px">${simpleList('products')}</div></div>
+<div class="panel"><h2>Supplier</h2>
+<form class="form-grid" id="supplierForm">
+<div class="field"><label>ชื่อ *</label><input name="name" required></div>
+<div class="field"><label>โทร</label><input name="phone"></div>
+<div class="field"><label>หมายเหตุ</label><input name="note"></div>
+<button type="submit">เพิ่ม Supplier</button></form>
+<div style="margin-top:14px">${simpleList('suppliers')}</div></div>
+<div class="panel"><h2>ลูกค้า</h2>
+<form class="form-grid" id="customerForm">
+<div class="field"><label>ชื่อ *</label><input name="name" required></div>
+<div class="field"><label>โทร</label><input name="phone"></div>
+<div class="field"><label>หมายเหตุ</label><input name="note"></div>
+<button type="submit">เพิ่มลูกค้า</button></form>
+<div style="margin-top:14px">${simpleList('customers')}</div></div>
+</div>`;
+}
+function simpleList(type) {
+  if (!db[type].length) return '<div class="muted">ยังไม่มีข้อมูล</div>';
+  return `<div class="table-wrap"><table style="min-width:0"><tbody>${db[type].map(x => {
+    const detail = type==='products' ? `<div class="muted">${num(x.unitKg)} กก./หน่วย</div>` : `<div class="muted">${esc(x.phone||'')} ${esc(x.note||'')}</div>`;
+    return `<tr><td><b>${esc(x.name)}</b>${detail}</td>
+<td class="right"><button class="danger small" type="button" onclick="deleteSetting('${type}','${x.id}')">ลบ</button></td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+function bindSettings() {
+  for (const [type,id] of [['products','productForm'],['suppliers','supplierForm'],['customers','customerForm']]) {
+    document.getElementById(id)?.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const obj = { id: uid(), name: String(f.get('name')||'').trim() };
+      if (!obj.name) return;
+      if (type === 'products') obj.unitKg = num(f.get('unitKg'));
+      else { obj.phone = f.get('phone')||''; obj.note = f.get('note')||''; }
+      db[type].push(obj); save(); render();
+    });
+  }
+}
+function deleteSetting(type, id) {
+  if (type==='products' && [...db.purchases,...db.loads,...db.bills,...db.claims].some(x=>x.productId===id)) { alert('ลบไม่ได้ มีประวัติอ้างอิง'); return; }
+  if (type==='suppliers' && [...db.purchases,...db.claims].some(x=>x.supplierId===id)) { alert('ลบไม่ได้ มีประวัติอ้างอิง'); return; }
+  if (type==='customers' && [...db.loads,...db.bills,...db.collections].some(x=>x.customerId===id)) { alert('ลบไม่ได้ มีประวัติอ้างอิง'); return; }
+  if (!confirm('ยืนยันลบ?')) return;
+  db[type] = db[type].filter(x => x.id !== id); save(); render();
+}
+function backupHTML() {
+  return `<div class="panel"><h2>สำรองข้อมูล</h2>
+<p class="muted">ดาวน์โหลด JSON ทั้งหมด · ควรทำก่อนล้าง/Reset</p>
+<button type="button" onclick="backupJSON()">ดาวน์โหลด JSON</button>
+<button class="secondary" type="button" onclick="setPage('storage')">ไปเช็คพื้นที่</button></div>
+<div class="panel"><h2>กู้คืนจาก JSON</h2>
+<input type="file" id="restoreInput" accept=".json,application/json">
+<div style="margin-top:12px"><button class="secondary" type="button" onclick="restoreJSON()">กู้คืน</button></div></div>
+<div class="panel"><h2>สรุปในเครื่องนี้</h2>
+<p>สินค้า ${db.products.length} · Supplier ${db.suppliers.length} · ลูกค้า ${db.customers.length}<br>
+ซื้อ ${db.purchases.length} · ขึ้นรถ ${db.loads.length} · บิล ${db.bills.length} · เก็บเงิน ${db.collections.length} · ค่าใช้จ่าย ${(db.expenses||[]).length} · เคลม ${db.claims.length}</p>
+<button class="danger" type="button" onclick="clearAll()">ล้างข้อมูลทั้งหมด</button></div>
+<div class="panel"><h2>ทดสอบ Export</h2>
+<p class="muted">ถ้าปุ่มอื่นส่งออกไม่ได้ ลองปุ่มนี้ก่อน — ต้องได้ไฟล์มีข้อความ</p>
+<button class="secondary" type="button" onclick="testDownload()">ทดสอบดาวน์โหลดไฟล์</button>
+<button class="secondary" type="button" onclick="exportCSV('loads')">ทดสอบ CSV ขึ้นรถ</button></div>`;
+}
+function backupJSON() {
+  try {
+    const payload = JSON.stringify({ ...db, backupDate:new Date().toISOString(), app:'onion-garlic-shop-v2' }, null, 2);
+    downloadBlob(new Blob([payload], { type:'application/json;charset=utf-8' }), `onion-garlic-backup-${dateToday()}.json`);
+  } catch (err) { console.error(err); alert('สำรองไม่สำเร็จ: '+(err&&err.message?err.message:err)); }
+}
+function restoreJSON() {
+  const file = document.getElementById('restoreInput')?.files?.[0];
+  if (!file) { alert('เลือกไฟล์ก่อน'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const x = JSON.parse(reader.result);
+      for (const k of ['products','suppliers','customers','purchases','claims']) if (!Array.isArray(x[k])) throw new Error('bad');
+      if (!Array.isArray(x.loads)) x.loads = [];
+      if (!Array.isArray(x.bills)) x.bills = [];
+      if (!Array.isArray(x.collections)) x.collections = [];
+      if (!Array.isArray(x.expenses)) x.expenses = [];
+      if (!confirm('แทนที่ข้อมูลปัจจุบันทั้งหมด?')) return;
+      db = { products:x.products, suppliers:x.suppliers, customers:x.customers, purchases:x.purchases, loads:x.loads, bills:x.bills, collections:x.collections, claims:x.claims, expenses:x.expenses };
+      db.bills.forEach(b => { ensureBillNo(b); if (b.legacy == null) b.legacy = !b.loadId; });
+      if (save()) { render(); alert('กู้คืนสำเร็จ'); }
+    } catch (e) { alert('ไฟล์ไม่ถูกต้อง'); }
+  };
+  reader.readAsText(file);
+}
+function clearAll() {
+  if (!confirm('ลบข้อมูลทั้งหมด?')) return;
+  if (prompt('พิมพ์ ลบข้อมูล เพื่อยืนยัน') !== 'ลบข้อมูล') return;
+  db = structuredClone(defaultData);
+  if (save()) { storageInfoCache = null; render(); }
+}
+
+/* ===== CSV / DOWNLOAD (fixed: classic only, always has content) ===== */
+function csvCell(v) {
+  const s = v == null ? '' : String(v);
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function rowsToCSV(rows) {
+  if (!Array.isArray(rows) || !rows.length) return '\ufeff(ไม่มีข้อมูล)\r\n';
+  return '\ufeff' + rows.map(r => {
+    const arr = Array.isArray(r) ? r : [r];
+    return arr.map(csvCell).join(',');
+  }).join('\r\n') + '\r\n';
+}
+function downloadCSV(rows, filename) {
+  const csv = rowsToCSV(rows);
+  if (!csv || csv.replace(/^\ufeff/, '').trim().length === 0) {
+    alert('ไม่มีข้อมูลให้ส่งออก');
+    return;
+  }
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  downloadBlob(blob, filename || (`export-${dateToday()}.csv`));
+}
+function classicDownload(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  // click แบบตรง ๆ ชัวร์กว่า dispatchEvent บนบาง browser
+  a.click();
+  setTimeout(() => {
+    try { document.body.removeChild(a); } catch (_) {}
+    URL.revokeObjectURL(url);
+  }, 2000);
+}
+function downloadBlob(blob, name) {
+  try {
+    if (!blob) throw new Error('ไม่มีข้อมูลสำหรับดาวน์โหลด');
+    if (!(blob instanceof Blob)) blob = new Blob([blob], { type: 'application/octet-stream' });
+    if (blob.size === 0) throw new Error('ไฟล์ว่าง — ไม่มีข้อมูล');
+    name = String(name || 'download.bin');
+    // ใช้ classic เสมอ (showSaveFilePicker บางเครื่องได้ไฟล์ว่าง)
+    if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') {
+      window.navigator.msSaveOrOpenBlob(blob, name);
+      return;
+    }
+    classicDownload(blob, name);
+  } catch (err) {
+    console.error(err);
+    alert('ดาวน์โหลดไม่สำเร็จ: ' + (err && err.message ? err.message : err));
+  }
+}
+function testDownload() {
+  const text = 'ทดสอบดาวน์โหลด OK\nเวลา: ' + new Date().toISOString() + '\nถ้าอ่านบรรทัดนี้ได้ = ระบบดาวน์โหลดใช้งานได้\n';
+  downloadBlob(new Blob([text], { type: 'text/plain;charset=utf-8' }), `test-download-${dateToday()}.txt`);
+}
+function exportCSV(type) {
+  try {
+    let rows = [];
+    if (type === 'purchases') {
+      rows = [['วันที่','สินค้า','Supplier','จำนวน','หน่วย','กก.','ต้นทุน/กก.','ยอดรวม','หมายเหตุ']];
+      db.purchases.forEach(r => rows.push([r.date||'', productName(r.productId), supplierName(r.supplierId), r.qty, r.unit||'', r.kg, r.priceKg, r.total, r.note||'']));
+    } else if (type === 'loads') {
+      rows = [['วันที่','ประเภท','สินค้า','ลูกค้า','ขึ้นรถ กก.','ตัดบิลแล้ว','เหลือ','สถานะ','รถ','หมายเหตุ']];
+      db.loads.forEach(r => rows.push([r.date||'', loadTypeLabel(r.loadType), productName(r.productId), customerName(r.customerId), r.kg, billedKg(r.id), remainingKg(r), loadStatus(r).label, r.vehicle||'', r.note||'']));
+    } else if (type === 'bills') {
+      rows = [['เลขที่บิล','วันที่บิล','สินค้า','ลูกค้า','กก.','ราคา/กก.','ยอด','เก็บแล้ว','ค้าง','สถานะเก็บ','บิลเก่า','หมายเหตุ']];
+      db.bills.forEach(r => {
+        const info = billCollectInfo(r);
+        rows.push([billDisplayNo(r), r.date||'', productName(r.productId), customerName(r.customerId), r.kg, r.priceKg, r.total, info.got, info.remain, info.label, r.legacy?'ใช่':'ไม่', r.note||'']);
+      });
+    } else if (type === 'collections') {
+      rows = [['วันที่','เลขที่บิล','ลูกค้า','สินค้า','กก.','จำนวนเงิน','วิธี','สถานะ','หมายเหตุ']];
+      db.collections.forEach(r => rows.push([r.date||'', r.billNo||'', customerName(r.customerId), productName(r.productId), r.kg, r.amount, r.method||'', r.status||'', r.note||'']));
+    } else if (type === 'claims') {
+      rows = [['วันที่','สินค้า','Supplier','กก.','สาเหตุ','มูลค่า','สถานะ','ตัดสต็อก','หมายเหตุ']];
+      db.claims.forEach(r => rows.push([r.date||'', productName(r.productId), supplierName(r.supplierId), r.kg, r.reason||'', r.claimValue, r.status||'', r.deductStock?'ใช่':'ไม่', r.note||'']));
+    } else if (type === 'expenses') {
+      rows = [['วันที่','หมวด','จำนวนเงิน','หมายเหตุ']];
+      (db.expenses||[]).forEach(r => rows.push([r.date||'', r.category||'', r.amount, r.note||'']));
+    } else if (type === 'stock') {
+      const t = totals();
+      rows = [['สินค้า','คงเหลือ กก.','กก.ต่อหน่วย']];
+      db.products.forEach(p => rows.push([p.name, t.stock[p.id]||0, p.unitKg]));
+    } else {
+      alert('ไม่รู้จักประเภท export: ' + type);
+      return;
+    }
+    if (rows.length <= 1) {
+      // ยังส่ง header อย่างน้อย 1 แถว + ข้อความว่าง
+      rows.push(['(ยังไม่มีข้อมูล)']);
+    }
+    downloadCSV(rows, `${type}-${dateToday()}.csv`);
+  } catch (err) {
+    console.error(err);
+    alert('ส่งออกไม่สำเร็จ: ' + (err && err.message ? err.message : err));
+  }
+}
+
+render();
+refreshStorageInfo(true).then(info => {
+  if (page === 'dashboard') {
+    const dash = document.getElementById('dashStorageBanner');
+    if (dash) dash.innerHTML = storageBannerHTML(info) || '';
+  }
+}).catch(()=>{});
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
