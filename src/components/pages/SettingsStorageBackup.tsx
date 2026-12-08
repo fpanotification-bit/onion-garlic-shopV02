@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { PageId, ShopDB } from '../../types/shop';
 import {
   LEGACY_STORAGE_KEY,
-  STORAGE_KEY,
   backupJSON,
   collectPurgePlan,
   fmtBytes,
@@ -15,7 +14,6 @@ import {
   uid,
   type StorageInfo,
 } from '../../lib/shopLogic';
-import { StorageBanner } from '../ShopWidgets';
 
 export function SettingsPage({
   db,
@@ -297,6 +295,9 @@ export function SettingsPage({
 export function StoragePage({
   db,
   storageInfo,
+  legacyLocalCount = 0,
+  onMigrateLegacyLocal,
+  onClearLegacyLocal,
   onRefreshStorage,
   onPurge,
   onResetTransactions,
@@ -308,6 +309,9 @@ export function StoragePage({
 }: {
   db: ShopDB;
   storageInfo: StorageInfo | null;
+  legacyLocalCount?: number;
+  onMigrateLegacyLocal?: () => Promise<void>;
+  onClearLegacyLocal?: () => Promise<void>;
   onRefreshStorage: () => Promise<void>;
   onPurge: (before: string, types: string[]) => void;
   onResetTransactions: () => void;
@@ -371,25 +375,24 @@ export function StoragePage({
       return;
     }
     const ok1 = await onConfirm({
-      title: 'ยืนยันล้างประวัติเก่า',
-      message: `สำรอง JSON แล้วหรือยัง?\nจะลบ ${total} รายการ`,
+      title: 'ยืนยันล้างประวัติเก่าบน Google Sheets',
+      message: `สำรอง JSON แล้วหรือยัง?\nจะลบ ${total} รายการออกจากแท็บหลักของ Google Sheets`,
       danger: true,
     });
     if (!ok1) return;
     const ok2 = await onConfirm({
       title: 'ยืนยันอีกครั้ง',
-      message: 'ยืนยันอีกครั้ง',
+      message: 'ยืนยันลบประวัติเก่าและอัปเดต Google Sheets?',
       danger: true,
     });
     if (!ok2) return;
     onPurge(purgeBeforeDate, purgeTypes);
-    await onAlert(`ล้างแล้ว ${total} รายการ`);
   };
 
   const handleResetTx = async () => {
     const ok = await onConfirm({
-      title: 'Reset ธุรกรรม',
-      message: 'สำรอง JSON ก่อนหรือยัง?\nลบธุรกรรม เก็บ master',
+      title: 'Reset ธุรกรรมใน Google Sheets',
+      message: 'สำรอง JSON ก่อนหรือยัง?\nลบธุรกรรมทั้งหมด (เก็บสินค้า/Supplier/ลูกค้าไว้)',
       danger: true,
     });
     if (!ok) return;
@@ -401,7 +404,6 @@ export function StoragePage({
     });
     if (typed === 'ลบธุรกรรม') {
       onResetTransactions();
-      await onAlert('Reset ธุรกรรมแล้ว');
     }
   };
 
@@ -449,7 +451,7 @@ export function StoragePage({
   };
 
   const handleDeleteLocalKey = async (key: string) => {
-    if (!key || key === STORAGE_KEY) return;
+    if (!key) return;
     if (
       await onConfirm({
         title: 'ลบ localStorage key',
@@ -469,7 +471,7 @@ export function StoragePage({
   const handleClearAll = async () => {
     const ok = await onConfirm({
       title: 'Reset ทั้งหมด',
-      message: 'ลบข้อมูลทั้งหมด?',
+      message: 'ลบข้อมูลทั้งหมดใน Google Sheets?',
       danger: true,
     });
     if (!ok) return;
@@ -482,27 +484,47 @@ export function StoragePage({
     if (typed === 'ลบข้อมูล') onClearAll();
   };
 
-  const pct = storageInfo
-    ? Math.min(100, Math.round(storageInfo.ratio * 1000) / 10)
-    : 0;
-  const barCls =
-    storageInfo?.level === 'bad'
-      ? 'bad'
-      : storageInfo?.level === 'warn'
-      ? 'warn'
-      : '';
   const maxPart = storageInfo
     ? Math.max(1, ...storageInfo.parts.map((p) => p.size))
     : 1;
+  const totalOnlineRows =
+    db.products.length +
+    db.suppliers.length +
+    db.customers.length +
+    db.purchases.length +
+    db.loads.length +
+    db.bills.length +
+    db.collections.length +
+    db.claims.length +
+    (db.expenses || []).length;
 
   return (
     <>
       <div className="notice">
-        ข้อมูลอยู่ใน <b>localStorage</b> · แนะนำสำรอง JSON เป็นประจำ
+        <b>โหมดออนไลน์ Google Sheets</b> · ข้อมูลทั้งหมดเก็บและซิงก์โดยตรงบน{' '}
+        <b>Google Sheets</b> ไม่เก็บข้อมูลร้านใน localStorage ของเครื่องนี้
       </div>
+      {legacyLocalCount > 0 && (
+        <div className="notice warn">
+          <b>พบข้อมูลเดิมค้างอยู่ใน localStorage ({legacyLocalCount} รายการ)</b> —
+          สามารถย้ายขึ้น Google Sheets แล้วล้างออกจากเบราว์เซอร์ได้ทันที
+          <div className="quick-actions" style={{ marginTop: '8px' }}>
+            {onMigrateLegacyLocal && (
+              <button type="button" className="small" onClick={onMigrateLegacyLocal}>
+                ⬆ ย้ายข้อมูลเดิมขึ้น Google Sheets และล้าง localStorage
+              </button>
+            )}
+            {onClearLegacyLocal && (
+              <button type="button" className="danger small" onClick={onClearLegacyLocal}>
+                ล้างข้อมูลเดิมใน localStorage ทิ้ง
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       <div className="panel">
         <div className="section-head">
-          <h2>สถานะพื้นที่</h2>
+          <h2>สถานะข้อมูลออนไลน์ (Google Sheets)</h2>
           <div className="quick-actions">
             <button
               className="secondary small"
@@ -516,7 +538,7 @@ export function StoragePage({
               type="button"
               onClick={() => backupJSON(db)}
             >
-              สำรอง JSON ก่อน
+              สำรอง JSON
             </button>
             {onOpenArchiveModal && (
               <>
@@ -525,7 +547,7 @@ export function StoragePage({
                   type="button"
                   onClick={() => onOpenArchiveModal('archive')}
                 >
-                  📦 ย้ายรายการจบแล้วขึ้น Google Sheets
+                  📦 ย้ายรายการจบแล้วไปแท็บถาวร
                 </button>
                 <button
                   className="secondary small"
@@ -539,61 +561,39 @@ export function StoragePage({
           </div>
         </div>
         {storageInfo ? (
-          <>
-            <StorageBanner info={storageInfo} />
-            <div className="cards" style={{ marginTop: 0 }}>
-              <div className="card">
-                <div className="stat-label">localStorage ทั้งหมด</div>
-                <div className="stat" style={{ fontSize: '22px' }}>
-                  {fmtBytes(storageInfo.lsTotal)}
-                </div>
-                <div className="stat-sub">
-                  {pct}% ของ {fmtBytes(storageInfo.lsQuota)}
-                </div>
+          <div className="cards" style={{ marginTop: 0 }}>
+            <div className="card">
+              <div className="stat-label">รายการออนไลน์ทั้งหมด</div>
+              <div className="stat" style={{ fontSize: '22px' }}>
+                {totalOnlineRows.toLocaleString('th-TH')}
               </div>
-              <div className="card">
-                <div className="stat-label">ข้อมูลแอปนี้</div>
-                <div className="stat" style={{ fontSize: '22px' }}>
-                  {fmtBytes(storageInfo.appSize)}
-                </div>
+              <div className="stat-sub">แถวใน Google Sheets</div>
+            </div>
+            <div className="card">
+              <div className="stat-label">ขนาดชุดข้อมูลปัจจุบัน</div>
+              <div className="stat" style={{ fontSize: '22px' }}>
+                {fmtBytes(storageInfo.appSize)}
               </div>
-              <div className="card">
-                <div className="stat-label">Quota</div>
-                <div className="stat" style={{ fontSize: '18px' }}>
-                  {fmtBytes(storageInfo.quotaInfo.quota)}
-                </div>
+              <div className="stat-sub">ทำงานบนหน่วยความจำ + Google Sheets</div>
+            </div>
+            <div className="card">
+              <div className="stat-label">ข้อมูลเดิมใน localStorage</div>
+              <div className="stat" style={{ fontSize: '22px' }}>
+                {fmtBytes(storageInfo.lsTotal)}
               </div>
-              <div className="card">
-                <div className="stat-label">สถานะ</div>
-                <div className="stat" style={{ fontSize: '18px' }}>
-                  {storageInfo.level === 'bad' ? (
-                    <span className="pill bad">วิกฤต</span>
-                  ) : storageInfo.level === 'warn' ? (
-                    <span className="pill warn">ควรทำความสะอาด</span>
-                  ) : (
-                    <span className="pill">ปกติ</span>
-                  )}
-                </div>
+              <div className="stat-sub">
+                {storageInfo.lsTotal === 0 ? 'สะอาด 0 B' : `${storageInfo.lsItems.length} keys`}
               </div>
             </div>
-            <div className={`storage-bar ${barCls}`}>
-              <span style={{ width: `${pct}%` }}></span>
+            <div className="card">
+              <div className="stat-label">สถานะการจัดเก็บ</div>
+              <div className="stat" style={{ fontSize: '18px' }}>
+                <span className="pill">Google Sheets ออนไลน์</span>
+              </div>
             </div>
-            <div className="storage-meta">
-              <span>
-                ใช้ {fmtBytes(storageInfo.lsTotal)} / ~
-                {fmtBytes(storageInfo.lsQuota)}
-              </span>
-              <span>
-                เหลือ ~
-                {fmtBytes(
-                  Math.max(0, storageInfo.lsQuota - storageInfo.lsTotal)
-                )}
-              </span>
-            </div>
-          </>
+          </div>
         ) : (
-          <div className="muted">กำลังเช็คพื้นที่...</div>
+          <div className="muted">กำลังตรวจสอบข้อมูล...</div>
         )}
       </div>
 
@@ -849,14 +849,13 @@ export function BackupPage({
           if (!Array.isArray(x[k])) throw new Error('bad');
         }
         const ok = await onConfirm({
-          title: 'กู้คืนข้อมูลจาก JSON',
-          message: 'แทนที่ข้อมูลปัจจุบันทั้งหมด?',
+          title: 'กู้คืนข้อมูลจาก JSON ขึ้น Google Sheets',
+          message: 'แทนที่ข้อมูลปัจจุบันทั้งหมดบน Google Sheets?',
           danger: true,
         });
         if (!ok) return;
         const normalized = normalizeDB(x);
         onRestoreDB(normalized);
-        await onAlert('กู้คืนสำเร็จ');
       } catch {
         await onAlert('ไฟล์ไม่ถูกต้อง');
       }
@@ -932,7 +931,7 @@ export function BackupPage({
       </div>
 
       <div className="panel">
-        <h2>สรุปในเครื่องนี้</h2>
+        <h2>สรุปข้อมูลออนไลน์ (Google Sheets)</h2>
         <p>
           สินค้า {db.products.length} · Supplier {db.suppliers.length} · ลูกค้า{' '}
           {db.customers.length}
@@ -942,7 +941,7 @@ export function BackupPage({
           {(db.expenses || []).length} · เคลม {db.claims.length}
         </p>
         <button className="danger" type="button" onClick={handleClearAll}>
-          ล้างข้อมูลทั้งหมด
+          ล้างข้อมูลทั้งหมดใน Google Sheets
         </button>
       </div>
 

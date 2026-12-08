@@ -66,6 +66,7 @@ export function ArchiveSheetsModal({
   const [tab, setTab] = useState<'archive' | 'retrieve'>(initialTab);
   const [cutoffDate, setCutoffDate] = useState(() => dateToday());
   const [includePurchases, setIncludePurchases] = useState(true);
+  const [includeExpenses, setIncludeExpenses] = useState(false);
   const [busy, setBusy] = useState(false);
 
   // Retrieve tab state
@@ -80,6 +81,7 @@ export function ArchiveSheetsModal({
       open
         ? collectCompletedArchivePlan(db, cutoffDate || '9999-12-31', {
             includePurchases,
+            includeExpenses,
           })
         : {
             purchases: [],
@@ -93,7 +95,7 @@ export function ArchiveSheetsModal({
             skippedBills: 0,
             skippedClaims: 0,
           },
-    [open, db, cutoffDate, includePurchases]
+    [open, db, cutoffDate, includePurchases, includeExpenses]
   );
 
   const setPresetDays = (daysAgo: number) => {
@@ -113,9 +115,9 @@ export function ArchiveSheetsModal({
       return;
     }
     const ok = await onConfirm({
-      title: 'ยืนยันย้ายรายการที่จบแล้วขึ้น Google Sheets?',
-      message: `ระบบจะ:\n1) บันทึกรายการที่จบแล้ว ${plan.totalCount} รายการ ไปเก็บถาวรในแท็บ archive_* ของ "${sheetConfig.spreadsheetTitle}"\n• ขึ้นรถ: ${plan.loads.length}\n• บิล: ${plan.bills.length}\n• เก็บเงิน: ${plan.collections.length}\n• ซื้อสินค้า: ${plan.purchases.length}\n• เคลม: ${plan.claims.length}\n• ค่าใช้จ่าย: ${plan.expenses.length}\n\n2) ล้างรายการเหล่านี้ออกจากเครื่อง (คงสต็อกสินค้าคงเหลือเดิมไว้ 100% ด้วยยอดสต็อกยกมาอัตโนมัติ)`,
-      confirmLabel: 'ยืนยันย้ายขึ้น Google Sheets และล้างในเครื่อง',
+      title: 'ยืนยันย้ายรายการที่จบแล้วไปเก็บในแท็บประวัติถาวร?',
+      message: `ระบบจะ:\n1) บันทึกรายการที่จบแล้ว ${plan.totalCount} รายการ ไปเก็บถาวรในแท็บ archive_* ของ "${sheetConfig.spreadsheetTitle}"\n• ขึ้นรถ: ${plan.loads.length}\n• บิล: ${plan.bills.length}\n• เก็บเงิน: ${plan.collections.length}\n• ซื้อสินค้า: ${plan.purchases.length}\n• เคลม: ${plan.claims.length}\n• ค่าใช้จ่าย: ${plan.expenses.length}\n\n2) ย้ายออกจากแท็บใช้งานปัจจุบันใน Google Sheets (คงสต็อกสินค้าคงเหลือเดิมไว้ 100% ด้วยยอดสต็อกยกมาอัตโนมัติ)`,
+      confirmLabel: 'ยืนยันย้ายไปแท็บถาวร',
       danger: true,
     });
     if (!ok) return;
@@ -129,8 +131,8 @@ export function ArchiveSheetsModal({
       const now = new Date().toISOString();
       onUpdateDbAfterArchive(nextDb, now);
       await onAlert(
-        `ย้ายข้อมูลที่จบแล้วขึ้น Google Sheets "${res.title}" สำเร็จ\n• เพิ่มในแท็บถาวร: ${res.archivedRows} แถว\n• ข้อมูลค้างดำเนินงานในเครื่อง/ชีตหลัก: ${res.activeRows} แถว`,
-        'สำรองและล้างข้อมูลสำเร็จ'
+        `ย้ายข้อมูลที่จบแล้วใน Google Sheets "${res.title}" สำเร็จ\n• เพิ่มในแท็บถาวร: ${res.archivedRows} แถว\n• ข้อมูลค้างดำเนินงานในแท็บหลัก: ${res.activeRows} แถว`,
+        'จัดเก็บประวัติถาวรสำเร็จ'
       );
     } catch (err: unknown) {
       const e = err as { message?: string };
@@ -396,9 +398,9 @@ export function ArchiveSheetsModal({
           <div>
             <div className="notice">
               ระบบจะเลือกเฉพาะ <b>รายการที่จบแล้ว 100%</b> (บิลเก็บครบแล้ว · ขึ้นรถตัดบิลและเก็บครบแล้ว ·
-              เคลมที่ปิดแล้ว · ค่าใช้จ่าย/ซื้อสินค้าตามช่วงวันที่) ไปต่อท้ายเก็บถาวรในแท็บ{' '}
-              <code>archive_*</code> ของ Google Sheets และลบออกจากเครื่องเพื่อให้เครื่องเบาและเร็วเสมอ{' '}
-              โดย<b>ยอดสต็อกสินค้าคงเหลือจะไม่เปลี่ยนแปลง</b>
+              เคลมที่ปิดแล้ว · ซื้อสินค้าตามช่วงวันที่) ไปต่อท้ายเก็บถาวรในแท็บ{' '}
+              <code>archive_*</code> ของ Google Sheets และย้ายออกจากแท็บใช้งานหลักเพื่อให้หน้างานกระชับและเร็ว{' '}
+              โดย<b>ยอดสต็อกสินค้าคงเหลือจะไม่เปลี่ยนแปลง</b> (และรายการค่าใช้จ่ายจะยังคงอยู่ในโปรแกรมตามปกติ เว้นแต่จะติ๊กเลือก)
             </div>
 
             <div className="panel" style={{ padding: '14px', marginBottom: '12px' }}>
@@ -433,14 +435,24 @@ export function ArchiveSheetsModal({
                   เก่ากว่า 30 วัน
                 </button>
               </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
-                <input
-                  type="checkbox"
-                  checked={includePurchases}
-                  onChange={(e) => setIncludePurchases(e.target.checked)}
-                />
-                ย้ายประวัติซื้อสินค้า (purchases) ขึ้น Google Sheets ด้วย (ระบบจะสรุปเป็นยอดสต็อกยกมาให้โดยอัตโนมัติ)
-              </label>
+              <div style={{ display: 'grid', gap: '6px' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
+                  <input
+                    type="checkbox"
+                    checked={includePurchases}
+                    onChange={(e) => setIncludePurchases(e.target.checked)}
+                  />
+                  ย้ายประวัติซื้อสินค้า (purchases) ไปแท็บถาวรด้วย (สรุปเป็นยอดสต็อกยกมาให้อัตโนมัติ)
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
+                  <input
+                    type="checkbox"
+                    checked={includeExpenses}
+                    onChange={(e) => setIncludeExpenses(e.target.checked)}
+                  />
+                  ย้ายรายการค่าใช้จ่าย (expenses) ไปแท็บถาวรด้วย (ปกติไม่ควรติ๊ก เพื่อให้ดูสรุปกำไร/รายจ่ายได้ต่อเนื่อง)
+                </label>
+              </div>
             </div>
 
             <div className="cards" style={{ marginTop: 0 }}>
@@ -455,7 +467,7 @@ export function ArchiveSheetsModal({
                   {plan.loads.length} / {plan.bills.length} / {plan.collections.length}
                 </div>
                 <div className="stat-sub">
-                  คงค้างในเครื่อง: ขึ้นรถ {plan.skippedLoads} · บิล {plan.skippedBills}
+                  คงค้างทำงาน: ขึ้นรถ {plan.skippedLoads} · บิล {plan.skippedBills}
                 </div>
               </div>
               <div className="card">
@@ -474,8 +486,8 @@ export function ArchiveSheetsModal({
                 onClick={handleArchiveNow}
               >
                 {busy
-                  ? 'กำลังย้ายขึ้น Google Sheets...'
-                  : `📦 ย้าย ${plan.totalCount} รายการไป Google Sheets และล้างในเครื่อง`}
+                  ? 'กำลังย้ายไปแท็บถาวร...'
+                  : `📦 ย้าย ${plan.totalCount} รายการไปแท็บถาวรบน Google Sheets`}
               </button>
             </div>
           </div>

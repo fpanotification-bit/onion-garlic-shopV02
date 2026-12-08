@@ -130,9 +130,18 @@ export function idbLoadSheetConfig(): Promise<SheetConfig | null> {
 
 export function loadSavedSheetConfig(): SheetConfig | null {
   try {
-    const raw = JSON.parse(localStorage.getItem(SHEETS_CONFIG_KEY) || 'null');
-    if (raw && typeof raw.spreadsheetId === 'string' && raw.spreadsheetId) {
-      return raw as SheetConfig;
+    if (typeof localStorage !== 'undefined') {
+      const rawStr = localStorage.getItem(SHEETS_CONFIG_KEY);
+      if (rawStr) {
+        const raw = JSON.parse(rawStr);
+        if (raw && typeof raw.spreadsheetId === 'string' && raw.spreadsheetId) {
+          const migrated = raw as SheetConfig;
+          idbSetSheetConfig(migrated);
+          localStorage.removeItem(SHEETS_CONFIG_KEY);
+          return migrated;
+        }
+        localStorage.removeItem(SHEETS_CONFIG_KEY);
+      }
     }
   } catch {
     // ignore
@@ -151,9 +160,7 @@ export function loadSavedSheetConfig(): SheetConfig | null {
 
 export function savePermanentSheetConfig(cfg: SheetConfig | null): void {
   try {
-    if (cfg) {
-      localStorage.setItem(SHEETS_CONFIG_KEY, JSON.stringify(cfg));
-    } else {
+    if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(SHEETS_CONFIG_KEY);
     }
   } catch {

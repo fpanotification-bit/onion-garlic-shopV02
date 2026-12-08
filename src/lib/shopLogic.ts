@@ -240,11 +240,25 @@ export function normalizeDB(raw: unknown): ShopDB {
   };
 }
 
-export function loadDB(): ShopDB {
+export interface LegacyLocalInfo {
+  db: ShopDB;
+  totalRecords: number;
+  hasV2: boolean;
+  hasV1: boolean;
+}
+
+export function inspectLegacyLocalDB(): LegacyLocalInfo | null {
   try {
-    let raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (!raw) {
-      const old = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || 'null');
+    if (typeof localStorage === 'undefined') return null;
+    const rawV2Str = localStorage.getItem(STORAGE_KEY);
+    const rawV1Str = localStorage.getItem(LEGACY_STORAGE_KEY);
+    const hasV2 = rawV2Str != null;
+    const hasV1 = rawV1Str != null;
+    if (!hasV2 && !hasV1) return null;
+
+    let raw = rawV2Str ? JSON.parse(rawV2Str) : null;
+    if (!raw && rawV1Str) {
+      const old = JSON.parse(rawV1Str);
       if (old && old.products) {
         raw = {
           products: old.products || [],
@@ -259,24 +273,40 @@ export function loadDB(): ShopDB {
         };
       }
     }
-    return normalizeDB(raw);
+    if (!raw) return null;
+    const db = normalizeDB(raw);
+    const totalRecords =
+      db.suppliers.length +
+      db.customers.length +
+      db.purchases.length +
+      db.loads.length +
+      db.bills.length +
+      db.collections.length +
+      db.claims.length +
+      (db.expenses || []).length;
+    return { db, totalRecords, hasV2, hasV1 };
   } catch {
-    return cloneDefaultData();
+    return null;
   }
 }
 
-export function saveDB(db: ShopDB): { ok: boolean; error?: string } {
+export function clearLegacyLocalDB(): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    return { ok: true };
-  } catch (e: unknown) {
-    const err = e as { name?: string; message?: string };
-    const msg =
-      err && err.name === 'QuotaExceededError'
-        ? 'พื้นที่เก็บข้อมูลในเบราว์เซอร์เต็ม (QuotaExceeded) — ไปแท็บ «💾 จัดการข้อมูล» เพื่อสำรอง JSON แล้วล้างข้อมูลเก่า หรือ Reset'
-        : 'บันทึกไม่สำเร็จ: ' + (err && err.message ? err.message : String(e));
-    return { ok: false, error: msg };
+    if (typeof localStorage === 'undefined') return;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+    localStorage.removeItem(SHEETS_CONFIG_KEY);
+  } catch {
+    // ignore
   }
+}
+
+export function loadDB(): ShopDB {
+  return cloneDefaultData();
+}
+
+export function saveDB(_db: ShopDB): { ok: boolean; error?: string } {
+  return { ok: true };
 }
 
 export function uid(): string {
@@ -1266,9 +1296,10 @@ export function exportCSV(db: ShopDB, type: string) {
 export function collectCompletedArchivePlan(
   db: ShopDB,
   cutoffDate = '9999-12-31',
-  options: { includePurchases?: boolean } = {}
+  options: { includePurchases?: boolean; includeExpenses?: boolean } = {}
 ): ArchivePlan {
   const includePurchases = options.includePurchases !== false;
+  const includeExpenses = options.includeExpenses === true;
   const billedMap = buildBilledKgMap(db);
   const collectedMap = buildCollectedByBillMap(db);
   const groupByKey = new Map(buildBillGroups(db).map((g) => [g.key, g]));
@@ -1361,9 +1392,11 @@ export function collectCompletedArchivePlan(
       c.status !== 'รอดำเนินการ' &&
       (!cutoffDate || asStr(c.date) <= cutoffDate)
   );
-  const expenses = (db.expenses || []).filter(
-    (e) => !cutoffDate || asStr(e.date) <= cutoffDate
-  );
+  const expenses = includeExpenses
+    ? (db.expenses || []).filter(
+        (e) => !cutoffDate || asStr(e.date) <= cutoffDate
+      )
+    : [];
   const purchases = includePurchases
     ? db.purchases.filter(
         (p) =>

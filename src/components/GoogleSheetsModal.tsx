@@ -410,7 +410,7 @@ export function GoogleSheetsModal({
                     onSetSheetConfig({ ...sheetConfig, locked: e.target.checked })
                   }
                 />
-                🔒 ล็อกผูกกับสเปรดชีตนี้ถาวร (จำไว้ทั้งใน localStorage และ IndexedDB ป้องกันเผลอยกเลิก)
+                🔒 ล็อกผูกกับสเปรดชีตนี้ถาวร (จำการเชื่อมไว้ใน IndexedDB ป้องกันเผลอยกเลิก)
               </label>
               <label>
                 <input
@@ -423,7 +423,7 @@ export function GoogleSheetsModal({
                     })
                   }
                 />
-                📦 แจ้งเตือนย้ายรายการที่จบแล้วขึ้น Google Sheets อัตโนมัติเมื่อสะสมครบ 10 รายการ
+                📦 แจ้งเตือนย้ายรายการที่จบแล้วไปแท็บถาวร (archive_*) อัตโนมัติเมื่อสะสมครบ 10 รายการ
               </label>
             </div>
 
@@ -441,7 +441,7 @@ export function GoogleSheetsModal({
                 disabled={busy || !user}
                 onClick={handlePull}
               >
-                ⬇ ดึงข้อมูลจาก Google Sheets
+                ⬇ โหลดล่าสุดจาก Google Sheets
               </button>
               <button
                 type="button"
@@ -452,25 +452,14 @@ export function GoogleSheetsModal({
                   onOpenArchiveModal('archive');
                 }}
               >
-                📦 ย้ายที่จบแล้ว / ดูประวัติถาวร
+                📦 จัดเก็บประวัติถาวร (archive_*)
               </button>
               {sheetHref && (
                 <a
                   href={sheetHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    padding: '9px 13px',
-                    borderRadius: '9px',
-                    background: '#edf1ed',
-                    color: '#29372d',
-                    border: '1px solid var(--line)',
-                    fontWeight: 650,
-                    textDecoration: 'none',
-                    fontSize: '13px',
-                  }}
+                  className="glass-link-btn"
                 >
                   เปิดดูใน Google Sheets ↗
                 </a>

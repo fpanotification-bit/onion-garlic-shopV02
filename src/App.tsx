@@ -13,17 +13,18 @@ import type {
   ShopDB,
 } from './types/shop';
 import {
+  clearLegacyLocalDB,
   cloneDefaultData,
   collectCompletedArchivePlan,
   dateToday,
   exportCSV,
   fmtNum,
-  loadDB,
+  inspectLegacyLocalDB,
   niceDate,
   normalizeDB,
   refreshStorageInfo,
-  saveDB,
   uid,
+  type LegacyLocalInfo,
   type StorageInfo,
 } from './lib/shopLogic';
 import {
@@ -37,6 +38,7 @@ import {
   describeSyncSummary,
   idbLoadSheetConfig,
   loadSavedSheetConfig,
+  pullDbFromSheets,
   pushDbToSheets,
   safeSpreadsheetUrl,
   savePermanentSheetConfig,
@@ -178,7 +180,12 @@ class PageErrorBoundary extends Component<
 }
 
 export default function App() {
-  const [db, setDb] = useState<ShopDB>(() => loadDB());
+  const [db, setDb] = useState<ShopDB>(() => cloneDefaultData());
+  const dbRef = useRef<ShopDB>(db);
+  useEffect(() => {
+    dbRef.current = db;
+  }, [db]);
+
   const [page, setPageState] = useState<PageId>('dashboard');
   const [preloadProductId, setPreloadProductId] = useState('');
 
@@ -190,11 +197,15 @@ export default function App() {
   const [editLegacyBillId, setEditLegacyBillId] = useState<string | null>(null);
 
   const [storageInfo, setStorageInfo] = useState<StorageInfo | null>(null);
+  const [legacyLocalInfo, setLegacyLocalInfo] = useState<LegacyLocalInfo | null>(
+    () => inspectLegacyLocalDB()
+  );
   const [dialog, setDialog] = useState<DialogRequest | null>(null);
 
-  // Google Auth + Google Sheets state (session-long login + permanent sheet binding)
+  // Google Auth + Online Google Sheets state (no localStorage shop persistence)
   const [user, setUser] = useState<GoogleSessionUser | null>(null);
   const [hasToken, setHasToken] = useState(false);
+  const [onlineLoaded, setOnlineLoaded] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [sheetConfig, setSheetConfigState] = useState<SheetConfig | null>(() =>
     loadSavedSheetConfig()
@@ -303,31 +314,138 @@ export default function App() {
     return () => unsub();
   }, []);
 
-  const persistDb = useCallback(
-    (updater: (prev: ShopDB) => ShopDB, markDirty = true) => {
-      setDb((prev) => {
-        const next = updater(prev);
-        const res = saveDB(next);
-        if (!res.ok) {
-          showAlert(res.error || 'บันทึกไม่สำเร็จ').then(() => {
-            setPageState('storage');
-          });
-          return prev;
-        }
-        if (markDirty && sheetConfig) setHasUnsynced(true);
-        refreshStorageInfo(next)
-          .then(setStorageInfo)
-          .catch(() => {});
-        return next;
-      });
-    },
-    [sheetConfig, showAlert]
-  );
-
   const setSheetConfig = useCallback((cfg: SheetConfig | null) => {
     setSheetConfigState(cfg);
     savePermanentSheetConfig(cfg);
   }, []);
+
+  const pullLatestFromSheets = useCallback(
+    async (cfg: SheetConfig, tokenOverride?: string, silentError = false) => {
+      setQuickSyncing(true);
+      try {
+        const res = tokenOverride
+          ? await pullDbFromSheets(cfg.spreadsheetId, tokenOverride)
+          : await (async () => {
+              const t = await ensureValidToken();
+              setHasToken(true);
+              try {
+                return await pullDbFromSheets(cfg.spreadsheetId, t);
+              } catch (err: unknown) {
+                const e = err as Error & { status?: number };
+                if (e?.status === 401) {
+                  clearCachedToken();
+                  setHasToken(false);
+                  const fresh = await ensureValidToken();
+                  setHasToken(true);
+                  return await pullDbFromSheets(cfg.spreadsheetId, fresh);
+                }
+                throw err;
+              }
+            })();
+        const normalized = normalizeDB(res.db);
+        const now = new Date().toISOString();
+        dbRef.current = normalized;
+        setDb(normalized);
+        setOnlineLoaded(true);
+        setHasUnsynced(false);
+        setSheetConfig({
+          ...cfg,
+          spreadsheetTitle: res.title,
+          lastSyncedAt: now,
+        });
+        refreshStorageInfo(normalized).then(setStorageInfo).catch(() => {});
+        return true;
+      } catch (err: unknown) {
+        if (!silentError) {
+          const e = err as { message?: string };
+          await showAlert(e?.message || 'โหลดข้อมูลจาก Google Sheets ไม่สำเร็จ');
+        }
+        return false;
+      } finally {
+        setQuickSyncing(false);
+      }
+    },
+    [setSheetConfig, showAlert]
+  );
+
+  const persistDb = useCallback(
+    async (
+      updater: (prev: ShopDB) => ShopDB,
+      opts?: { alreadyConfirmed?: boolean; actionLabel?: string }
+    ): Promise<boolean> => {
+      if (!sheetConfig) {
+        const openSetup = await showConfirm({
+          title: 'ยังไม่ได้เชื่อมต่อ Google Sheets',
+          message:
+            'ระบบทำงานแบบออนไลน์บน Google Sheets เท่านั้น (ไม่เก็บข้อมูลในเครื่อง)\nต้องการเปิดหน้าเข้าสู่ระบบและผูก Google Sheets ตอนนี้เลยหรือไม่?',
+          confirmLabel: 'เปิดหน้าผูก Google Sheets',
+        });
+        if (openSetup) setSheetsModalOpen(true);
+        return false;
+      }
+
+      if (!opts?.alreadyConfirmed) {
+        const ok = await showConfirm({
+          title: 'ยืนยันบันทึกลง Google Sheets ออนไลน์?',
+          message: `ต้องการ${
+            opts?.actionLabel || 'บันทึกการเปลี่ยนแปลงนี้'
+          }ลงใน Google Sheets "${sheetConfig.spreadsheetTitle}" ทันทีหรือไม่?`,
+          confirmLabel: 'ยืนยันบันทึกลง Google Sheets',
+        });
+        if (!ok) return false;
+      }
+
+      const next = updater(dbRef.current);
+      setQuickSyncing(true);
+      try {
+        const token = await ensureValidToken();
+        setHasToken(true);
+        let res;
+        try {
+          res = await pushDbToSheets(sheetConfig.spreadsheetId, next, token);
+        } catch (err: unknown) {
+          const e = err as Error & { status?: number };
+          if (e?.status === 401) {
+            clearCachedToken();
+            setHasToken(false);
+            const fresh = await ensureValidToken();
+            setHasToken(true);
+            res = await pushDbToSheets(sheetConfig.spreadsheetId, next, fresh);
+          } else {
+            throw err;
+          }
+        }
+        const now = new Date().toISOString();
+        dbRef.current = next;
+        setDb(next);
+        setOnlineLoaded(true);
+        setHasUnsynced(false);
+        setSheetConfig({
+          ...sheetConfig,
+          spreadsheetTitle: res.title,
+          lastSyncedAt: now,
+        });
+        refreshStorageInfo(next).then(setStorageInfo).catch(() => {});
+        return true;
+      } catch (err: unknown) {
+        const e = err as { code?: string; message?: string };
+        if (
+          e?.code === 'auth/popup-closed-by-user' ||
+          e?.code === 'auth/cancelled-popup-request'
+        ) {
+          return false;
+        }
+        await showAlert(
+          e?.message || 'บันทึกลง Google Sheets ไม่สำเร็จ กรุณาลองอีกครั้ง',
+          'บันทึกออนไลน์ไม่สำเร็จ'
+        );
+        return false;
+      } finally {
+        setQuickSyncing(false);
+      }
+    },
+    [sheetConfig, setSheetConfig, showAlert, showConfirm]
+  );
 
   const setPage = useCallback((p: PageId, productId?: string) => {
     setPageState(p);
@@ -347,6 +465,9 @@ export default function App() {
       const result = await googleSignIn(user?.email || undefined);
       setUser(result.user);
       setHasToken(true);
+      if (sheetConfig) {
+        await pullLatestFromSheets(sheetConfig, result.accessToken);
+      }
     } catch (err: unknown) {
       const e = err as { message?: string };
       await showAlert(
@@ -364,6 +485,9 @@ export default function App() {
       const result = await switchGoogleAccount();
       setUser(result.user);
       setHasToken(true);
+      if (sheetConfig) {
+        await pullLatestFromSheets(sheetConfig, result.accessToken);
+      }
     } catch (err: unknown) {
       const e = err as { code?: string; message?: string };
       if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') {
@@ -399,15 +523,70 @@ export default function App() {
     []
   );
 
+  const handleMigrateLegacyLocal = useCallback(async () => {
+    const info = inspectLegacyLocalDB();
+    if (!info || info.totalRecords === 0) {
+      clearLegacyLocalDB();
+      setLegacyLocalInfo(null);
+      await handleRefreshStorage();
+      await showAlert('ไม่พบข้อมูลค้างใน localStorage แล้ว');
+      return;
+    }
+    if (!sheetConfig) {
+      await showAlert(
+        'กรุณาเข้าสู่ระบบ Google และสร้าง/ผูก Google Sheets ก่อนย้ายข้อมูลเดิมขึ้นออนไลน์'
+      );
+      setSheetsModalOpen(true);
+      return;
+    }
+    const ok = await showConfirm({
+      title: 'ย้ายข้อมูลเดิมจาก localStorage ขึ้น Google Sheets?',
+      message: `พบข้อมูลเดิมในเบราว์เซอร์ ${info.totalRecords} รายการ (${describeSyncSummary(
+        info.db
+      )})\n\nระบบจะอัปโหลดขึ้น Google Sheets "${sheetConfig.spreadsheetTitle}" แล้วลบข้อมูลออกจาก localStorage ทันที`,
+      confirmLabel: 'ย้ายขึ้น Google Sheets และล้าง localStorage',
+      danger: true,
+    });
+    if (!ok) return;
+
+    const saved = await persistDb(() => info.db, {
+      alreadyConfirmed: true,
+    });
+    if (saved) {
+      clearLegacyLocalDB();
+      setLegacyLocalInfo(null);
+      await handleRefreshStorage(info.db);
+      await showAlert(
+        `ย้ายข้อมูล ${info.totalRecords} รายการขึ้น Google Sheets และล้าง localStorage เรียบร้อยแล้ว`,
+        'ย้ายข้อมูลสำเร็จ'
+      );
+    }
+  }, [handleRefreshStorage, persistDb, sheetConfig, showAlert, showConfirm]);
+
+  const handleClearLegacyLocal = useCallback(async () => {
+    const ok = await showConfirm({
+      title: 'ล้างข้อมูลเดิมใน localStorage?',
+      message:
+        'ยืนยันลบข้อมูลเก่าที่ค้างอยู่ใน localStorage ของเบราว์เซอร์นี้ออกทั้งหมด? (ข้อมูลบน Google Sheets จะไม่ได้รับผลกระทบ)',
+      confirmLabel: 'ล้าง localStorage ทิ้ง',
+      danger: true,
+    });
+    if (!ok) return;
+    clearLegacyLocalDB();
+    setLegacyLocalInfo(null);
+    await handleRefreshStorage();
+    await showAlert('ล้างข้อมูลใน localStorage เรียบร้อยแล้ว');
+  }, [handleRefreshStorage, showAlert, showConfirm]);
+
   const archiveReadyPlan = useMemo(
-    () => collectCompletedArchivePlan(db, dateToday(), { includePurchases: true }),
+    () => collectCompletedArchivePlan(db, dateToday(), { includePurchases: true, includeExpenses: false }),
     [db]
   );
 
   // Polite auto-archive prompt when >= 10 completed items accumulate and sheet is connected
   useEffect(() => {
     if (!sheetConfig || sheetConfig.autoArchivePrompt === false) return;
-    if (!user) return;
+    if (!user || !onlineLoaded) return;
     if (archiveReadyPlan.totalCount < 10) return;
     if (archiveReadyPlan.totalCount <= autoArchiveDismissedAtRef.current) return;
     if (dialog || archiveModalOpen || sheetsModalOpen) return;
@@ -442,36 +621,40 @@ export default function App() {
     async (archivedData: ArchivedSheetData) => {
       let addedCount = 0;
       let hadOpening = false;
-      persistDb((prev) => {
-        hadOpening = prev.purchases.some((p) => p.id.startsWith('opening_'));
-        const mergeById = <T extends { id: string }>(cur: T[], incoming: T[]) => {
-          const seen = new Set(cur.map((x) => x.id));
-          const fresh = incoming.filter((x) => {
-            if (!x.id || seen.has(x.id)) return false;
-            seen.add(x.id);
-            addedCount++;
-            return true;
+      const saved = await persistDb(
+        (prev) => {
+          hadOpening = prev.purchases.some((p) => p.id.startsWith('opening_'));
+          const mergeById = <T extends { id: string }>(cur: T[], incoming: T[]) => {
+            const seen = new Set(cur.map((x) => x.id));
+            const fresh = incoming.filter((x) => {
+              if (!x.id || seen.has(x.id)) return false;
+              seen.add(x.id);
+              addedCount++;
+              return true;
+            });
+            return [...cur, ...fresh];
+          };
+          return normalizeDB({
+            ...prev,
+            purchases: mergeById(prev.purchases, archivedData.purchases),
+            loads: mergeById(prev.loads, archivedData.loads),
+            bills: mergeById(prev.bills, archivedData.bills),
+            collections: mergeById(prev.collections, archivedData.collections),
+            claims: mergeById(prev.claims, archivedData.claims),
+            expenses: mergeById(prev.expenses || [], archivedData.expenses),
           });
-          return [...cur, ...fresh];
-        };
-        return normalizeDB({
-          ...prev,
-          purchases: mergeById(prev.purchases, archivedData.purchases),
-          loads: mergeById(prev.loads, archivedData.loads),
-          bills: mergeById(prev.bills, archivedData.bills),
-          collections: mergeById(prev.collections, archivedData.collections),
-          claims: mergeById(prev.claims, archivedData.claims),
-          expenses: mergeById(prev.expenses || [], archivedData.expenses),
-        });
-      });
+        },
+        { alreadyConfirmed: true }
+      );
+      if (!saved) return;
       await showAlert(
         addedCount > 0
-          ? `นำข้อมูลประวัติจาก Google Sheets กลับเข้าเครื่อง ${addedCount} รายการสำเร็จ` +
+          ? `นำข้อมูลประวัติกลับมาแสดงในแท็บหลักบน Google Sheets ${addedCount} รายการสำเร็จ` +
               (hadOpening
                 ? '\n\nหมายเหตุ: มีรายการ "ยอดสต็อกยกมาอัตโนมัติ" อยู่ในบันทึกซื้อ หากดึงประวัติซื้อ/ขึ้นรถทั้งหมดกลับมา สามารถลบรายการยอดยกมาในหน้าบันทึกซื้อเพื่อไม่ให้สต็อกนับซ้ำ'
                 : '')
-          : 'ข้อมูลทั้งหมดมีอยู่ในเครื่องอยู่แล้ว ไม่พบรายการใหม่ที่ต้องเพิ่ม',
-        'ดึงประวัติเข้าเครื่อง'
+          : 'ข้อมูลทั้งหมดมีอยู่ในแท็บหลักอยู่แล้ว ไม่พบรายการใหม่ที่ต้องเพิ่ม',
+        'ดึงประวัติกลับมาใช้งาน'
       );
     },
     [persistDb, showAlert]
@@ -561,7 +744,7 @@ export default function App() {
         <div className="sidebar-gsheet no-print">
           <div className="gs-card">
             <div style={{ fontWeight: 700, marginBottom: '4px' }}>
-              📊 Google Sheets
+              📊 Google Sheets ออนไลน์
             </div>
             {!user ? (
               <div style={{ color: '#c5d9ca', marginBottom: '8px' }}>
@@ -571,11 +754,9 @@ export default function App() {
               <div style={{ color: '#c5d9ca', marginBottom: '8px' }}>
                 {sheetConfig.locked !== false ? '🔒 ' : ''}ผูกกับ:{' '}
                 <b style={{ color: '#fff' }}>{sheetConfig.spreadsheetTitle}</b>
-                {hasUnsynced && (
-                  <div style={{ color: '#ffd97d', marginTop: '3px' }}>
-                    • มีข้อมูลใหม่ยังไม่ซิงก์
-                  </div>
-                )}
+                <div style={{ color: onlineLoaded ? '#b7efc5' : '#ffd97d', marginTop: '3px' }}>
+                  {onlineLoaded ? '• โหลดข้อมูลออนไลน์แล้ว' : '• กดโหลดข้อมูลจากชีต'}
+                </div>
                 {archiveReadyPlan.totalCount > 0 && (
                   <div style={{ color: '#b7efc5', marginTop: '3px' }}>
                     • จบแล้วรอเก็บถาวร {archiveReadyPlan.totalCount} รายการ
@@ -613,7 +794,7 @@ export default function App() {
         <div className="top">
           <div>
             <h1>{PAGE_TITLES[page] || 'ระบบจัดการร้าน'}</h1>
-            <div className="muted">วันที่ {niceDate(dateToday())}</div>
+            <div className="muted">วันที่ {niceDate(dateToday())} · ข้อมูลออนไลน์บน Google Sheets</div>
           </div>
           <div className="quick-actions no-print">
             {!user ? (
@@ -626,13 +807,21 @@ export default function App() {
                 <button
                   type="button"
                   disabled={quickSyncing}
-                  onClick={handleQuickPush}
+                  onClick={() => pullLatestFromSheets(sheetConfig)}
                 >
                   {quickSyncing
-                    ? 'กำลังซิงก์...'
-                    : hasUnsynced
-                    ? '⬆ ซิงก์ขึ้น Google Sheets (มีรายการใหม่)'
-                    : '⬆ ซิงก์ขึ้น Google Sheets'}
+                    ? 'กำลังเชื่อมต่อ...'
+                    : onlineLoaded
+                    ? '🔄 รีเฟรชจาก Google Sheets'
+                    : '⬇ โหลดข้อมูลจาก Google Sheets'}
+                </button>
+                <button
+                  type="button"
+                  className="secondary"
+                  disabled={quickSyncing}
+                  onClick={handleQuickPush}
+                >
+                  ⬆ ซิงก์ทั้งหมดขึ้นชีต
                 </button>
                 {archiveReadyPlan.totalCount > 0 && (
                   <button
@@ -640,7 +829,7 @@ export default function App() {
                     className="secondary"
                     onClick={() => handleOpenArchiveModal('archive')}
                   >
-                    📦 ย้ายที่จบแล้วขึ้นชีต ({archiveReadyPlan.totalCount})
+                    📦 ย้ายที่จบแล้ว ({archiveReadyPlan.totalCount})
                   </button>
                 )}
                 <button
@@ -669,11 +858,10 @@ export default function App() {
         {/* Google Sheets status bar */}
         <div className="sheet-banner no-print">
           <div className="sheet-banner-left">
-            <span className="pill">📊 Google Sheets</span>
+            <span className="pill">📊 Google Sheets ออนไลน์</span>
             {!user ? (
               <span className="muted">
-                กด <b>Sign in with Google</b> เพื่อสร้างหรือเชื่อม Google Sheets
-                สำหรับเก็บข้อมูลร้าน (ล็อกอินค้างไว้จนกว่าจะปิดโปรแกรม)
+                กด <b>Sign in with Google</b> เพื่อโหลดและบันทึกข้อมูลทั้งหมดบน Google Sheets โดยตรง (ไม่เก็บใน localStorage)
               </span>
             ) : sheetConfig ? (
               <span className="muted">
@@ -681,13 +869,18 @@ export default function App() {
                 <b>{sheetConfig.spreadsheetTitle}</b>
                 {` · ${user.email || 'Google'}`}
                 {sheetConfig.lastSyncedAt
-                  ? ` · ซิงก์ล่าสุด ${new Date(
+                  ? ` · อัปเดตล่าสุด ${new Date(
                       sheetConfig.lastSyncedAt
                     ).toLocaleString('th-TH')}`
                   : ''}
+                {!onlineLoaded && (
+                  <span className="pill warn" style={{ marginLeft: '8px' }}>
+                    ยังไม่ได้โหลดข้อมูลรอบนี้
+                  </span>
+                )}
                 {hasUnsynced && (
                   <span className="pill warn" style={{ marginLeft: '8px' }}>
-                    ยังไม่ซิงก์ล่าสุด
+                    รอซิงก์
                   </span>
                 )}
               </span>
@@ -724,10 +917,25 @@ export default function App() {
               className="secondary small"
               onClick={() => setSheetsModalOpen(true)}
             >
-              ตั้งค่า / ดึง-ส่ง Google Sheets
+              ตั้งค่า Google Sheets
             </button>
           </div>
         </div>
+
+        {legacyLocalInfo && legacyLocalInfo.totalRecords > 0 && (
+          <div className="notice warn no-print">
+            <b>พบข้อมูลเก่าใน localStorage ของเบราว์เซอร์ ({legacyLocalInfo.totalRecords} รายการ)</b> —
+            ระบบใหม่เก็บข้อมูลบน Google Sheets ทั้งหมดแล้ว คุณสามารถย้ายข้อมูลเก่านี้ขึ้น Google Sheets แล้วล้างออกจาก localStorage ได้เลย
+            <div className="quick-actions" style={{ marginTop: '8px' }}>
+              <button type="button" className="small" onClick={handleMigrateLegacyLocal}>
+                ⬆ ย้ายข้อมูลเดิมขึ้น Google Sheets แล้วล้าง localStorage
+              </button>
+              <button type="button" className="danger small" onClick={handleClearLegacyLocal}>
+                ล้างข้อมูลเดิมใน localStorage ทิ้ง
+              </button>
+            </div>
+          </div>
+        )}
 
         <PageErrorBoundary
           pageKey={page}
@@ -764,23 +972,29 @@ export default function App() {
         {page === 'purchases' && (
           <PurchasesPage
             db={db}
-            onSavePurchase={(item: Purchase) =>
-              persistDb((prev) => {
-                const exists = prev.purchases.some((x) => x.id === item.id);
-                return {
+            onSavePurchase={(item: Purchase) => {
+              void persistDb(
+                (prev) => {
+                  const exists = prev.purchases.some((x) => x.id === item.id);
+                  return {
+                    ...prev,
+                    purchases: exists
+                      ? prev.purchases.map((x) => (x.id === item.id ? item : x))
+                      : [...prev.purchases, item],
+                  };
+                },
+                { actionLabel: 'บันทึกรายการซื้อสินค้า' }
+              );
+            }}
+            onDeletePurchase={(id) => {
+              void persistDb(
+                (prev) => ({
                   ...prev,
-                  purchases: exists
-                    ? prev.purchases.map((x) => (x.id === item.id ? item : x))
-                    : [...prev.purchases, item],
-                };
-              })
-            }
-            onDeletePurchase={(id) =>
-              persistDb((prev) => ({
-                ...prev,
-                purchases: prev.purchases.filter((x) => x.id !== id),
-              }))
-            }
+                  purchases: prev.purchases.filter((x) => x.id !== id),
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
             onExportCSV={handleExportCSV}
             onAlert={showAlert}
             onConfirm={showConfirm}
@@ -792,81 +1006,92 @@ export default function App() {
             db={db}
             preloadProductId={preloadProductId}
             onClearPreloadProduct={() => setPreloadProductId('')}
-            onSaveLoad={(item: LoadItem) =>
-              persistDb((prev) => {
-                const exists = prev.loads.some((x) => x.id === item.id);
-                return {
+            onSaveLoad={(item: LoadItem) => {
+              void persistDb(
+                (prev) => {
+                  const exists = prev.loads.some((x) => x.id === item.id);
+                  return {
+                    ...prev,
+                    loads: exists
+                      ? prev.loads.map((x) => (x.id === item.id ? item : x))
+                      : [...prev.loads, item],
+                  };
+                },
+                { actionLabel: 'บันทึกรายการขึ้นรถ' }
+              );
+            }}
+            onDeleteLoad={(id) => {
+              void persistDb(
+                (prev) => ({
                   ...prev,
-                  loads: exists
-                    ? prev.loads.map((x) => (x.id === item.id ? item : x))
-                    : [...prev.loads, item],
-                };
-              })
-            }
-            onDeleteLoad={(id) =>
-              persistDb((prev) => ({
-                ...prev,
-                loads: prev.loads.filter((x) => x.id !== id),
-              }))
-            }
+                  loads: prev.loads.filter((x) => x.id !== id),
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
             onCarryForward={async (ids, toDate) => {
               let doneCount = 0;
-              persistDb((prev) => {
-                const idSet = new Set(ids);
-                const nextLoads = prev.loads.map((l) => ({ ...l }));
-                const addedLoads: LoadItem[] = [];
-                nextLoads.forEach((l) => {
-                  if (!idSet.has(l.id)) return;
-                  const billed = prev.bills
-                    .filter((b) => b.loadId === l.id)
-                    .reduce((s, b) => s + (Number(b.kg) || 0), 0);
-                  const rem = Math.round(((Number(l.kg) || 0) - billed) * 1000) / 1000;
-                  if (rem <= 0.0005) return;
-                  const newOldKg = Math.round(billed * 1000) / 1000;
-                  const noteExtra = `ยกยอดค้าง ${fmtNum(rem)} กก. ไป ${toDate}`;
-                  const baseNote = (l.note || '')
-                    .replace(/\s*\|?\s*ยกยอดค้าง.*$/, '')
-                    .trim();
-                  if (newOldKg <= 0.0005) {
-                    l.date = toDate;
-                    l.note =
-                      (baseNote ? baseNote + ' | ' : '') +
-                      `ยกมาจากก่อนหน้า · ${noteExtra}`;
-                    l.carriedFrom = l.carriedFrom || l.id;
-                    l.carriedOn = dateToday();
-                  } else {
-                    l.kg = newOldKg;
-                    l.qty = newOldKg;
-                    l.unit = 'kg';
-                    l.unitKg = 1;
-                    l.note = (baseNote ? baseNote + ' | ' : '') + noteExtra;
-                    addedLoads.push({
-                      id: uid(),
-                      date: toDate,
-                      loadType: l.loadType || 'ส่งลูกค้า',
-                      productId: l.productId,
-                      customerId: l.customerId || '',
-                      unit: 'kg',
-                      qty: rem,
-                      unitKg: 1,
-                      kg: rem,
-                      vehicle: l.vehicle || '',
-                      note:
-                        `ยกยอดจาก ${l.date || niceDate(l.date)} · ต้นทาง ${fmtNum(
-                          rem
-                        )} กก.` +
-                        (l.note && !l.note.includes('ยกยอด') ? ' · ' + l.note : ''),
-                      carriedFrom: l.id,
-                      carriedOn: dateToday(),
-                    });
-                  }
-                  doneCount++;
-                });
-                return { ...prev, loads: [...nextLoads, ...addedLoads] };
-              });
-              await showAlert(
-                `ยกยอดสำเร็จ ${doneCount} รายการ\nไปวันที่ ${niceDate(toDate)}`
+              const ok = await persistDb(
+                (prev) => {
+                  const idSet = new Set(ids);
+                  const nextLoads = prev.loads.map((l) => ({ ...l }));
+                  const addedLoads: LoadItem[] = [];
+                  nextLoads.forEach((l) => {
+                    if (!idSet.has(l.id)) return;
+                    const billed = prev.bills
+                      .filter((b) => b.loadId === l.id)
+                      .reduce((s, b) => s + (Number(b.kg) || 0), 0);
+                    const rem = Math.round(((Number(l.kg) || 0) - billed) * 1000) / 1000;
+                    if (rem <= 0.0005) return;
+                    const newOldKg = Math.round(billed * 1000) / 1000;
+                    const noteExtra = `ยกยอดค้าง ${fmtNum(rem)} กก. ไป ${toDate}`;
+                    const baseNote = (l.note || '')
+                      .replace(/\s*\|?\s*ยกยอดค้าง.*$/, '')
+                      .trim();
+                    if (newOldKg <= 0.0005) {
+                      l.date = toDate;
+                      l.note =
+                        (baseNote ? baseNote + ' | ' : '') +
+                        `ยกมาจากก่อนหน้า · ${noteExtra}`;
+                      l.carriedFrom = l.carriedFrom || l.id;
+                      l.carriedOn = dateToday();
+                    } else {
+                      l.kg = newOldKg;
+                      l.qty = newOldKg;
+                      l.unit = 'kg';
+                      l.unitKg = 1;
+                      l.note = (baseNote ? baseNote + ' | ' : '') + noteExtra;
+                      addedLoads.push({
+                        id: uid(),
+                        date: toDate,
+                        loadType: l.loadType || 'ส่งลูกค้า',
+                        productId: l.productId,
+                        customerId: l.customerId || '',
+                        unit: 'kg',
+                        qty: rem,
+                        unitKg: 1,
+                        kg: rem,
+                        vehicle: l.vehicle || '',
+                        note:
+                          `ยกยอดจาก ${l.date || niceDate(l.date)} · ต้นทาง ${fmtNum(
+                            rem
+                          )} กก.` +
+                          (l.note && !l.note.includes('ยกยอด') ? ' · ' + l.note : ''),
+                        carriedFrom: l.id,
+                        carriedOn: dateToday(),
+                      });
+                    }
+                    doneCount++;
+                  });
+                  return { ...prev, loads: [...nextLoads, ...addedLoads] };
+                },
+                { actionLabel: `ยกยอดขึ้นรถ ${ids.length} รายการ ไปวันที่ ${niceDate(toDate)}` }
               );
+              if (ok) {
+                await showAlert(
+                  `ยกยอดสำเร็จ ${doneCount} รายการ\nไปวันที่ ${niceDate(toDate)}`
+                );
+              }
             }}
             onOpenBillModal={(loadId) => {
               setEditingBillId(null);
@@ -904,12 +1129,15 @@ export default function App() {
               setEditingBillId(billId);
               setBillModalLoadId(b.loadId);
             }}
-            onDeleteBill={(billId) =>
-              persistDb((prev) => ({
-                ...prev,
-                bills: prev.bills.filter((x) => x.id !== billId),
-              }))
-            }
+            onDeleteBill={(billId) => {
+              void persistDb(
+                (prev) => ({
+                  ...prev,
+                  bills: prev.bills.filter((x) => x.id !== billId),
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
             onGoCollectBill={(billId) => {
               setCollectBillId(billId);
               setCollectGroupKey(null);
@@ -936,45 +1164,54 @@ export default function App() {
               setCollectGroupKey(null);
               setEditLegacyBillId(null);
             }}
-            onSaveCollections={(items: Collection[], replaceId?: string) =>
-              persistDb((prev) => {
-                if (replaceId) {
-                  const item = items[0];
+            onSaveCollections={(items: Collection[], replaceId?: string) => {
+              void persistDb(
+                (prev) => {
+                  if (replaceId) {
+                    const item = items[0];
+                    return {
+                      ...prev,
+                      collections: prev.collections.map((c) =>
+                        c.id === replaceId ? item : c
+                      ),
+                    };
+                  }
                   return {
                     ...prev,
-                    collections: prev.collections.map((c) =>
-                      c.id === replaceId ? item : c
-                    ),
+                    collections: [...prev.collections, ...items],
                   };
-                }
-                return {
+                },
+                { actionLabel: 'บันทึกรายการเก็บเงิน' }
+              );
+            }}
+            onDeleteCollection={(id) => {
+              void persistDb(
+                (prev) => ({
                   ...prev,
-                  collections: [...prev.collections, ...items],
-                };
-              })
-            }
-            onDeleteCollection={(id) =>
-              persistDb((prev) => ({
-                ...prev,
-                collections: prev.collections.filter((x) => x.id !== id),
-              }))
-            }
-            onSaveLegacyBill={(bill: Bill) =>
-              persistDb((prev) => {
-                const exists = prev.bills.some((x) => x.id === bill.id);
-                return {
-                  ...prev,
-                  bills: exists
-                    ? prev.bills.map((x) => (x.id === bill.id ? bill : x))
-                    : [...prev.bills, bill],
-                  collections: exists
-                    ? prev.collections.map((c) =>
-                        c.billId === bill.id ? { ...c, billNo: bill.billNo } : c
-                      )
-                    : prev.collections,
-                };
-              })
-            }
+                  collections: prev.collections.filter((x) => x.id !== id),
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
+            onSaveLegacyBill={(bill: Bill) => {
+              void persistDb(
+                (prev) => {
+                  const exists = prev.bills.some((x) => x.id === bill.id);
+                  return {
+                    ...prev,
+                    bills: exists
+                      ? prev.bills.map((x) => (x.id === bill.id ? bill : x))
+                      : [...prev.bills, bill],
+                    collections: exists
+                      ? prev.collections.map((c) =>
+                          c.billId === bill.id ? { ...c, billNo: bill.billNo } : c
+                        )
+                      : prev.collections,
+                  };
+                },
+                { actionLabel: 'บันทึกบิลเก่าค้างเก็บ' }
+              );
+            }}
             onExportCSV={handleExportCSV}
             onAlert={showAlert}
             onConfirm={showConfirm}
@@ -984,24 +1221,30 @@ export default function App() {
         {page === 'expenses' && (
           <ExpensesPage
             db={db}
-            onSaveExpense={(item: Expense) =>
-              persistDb((prev) => {
-                const list = prev.expenses || [];
-                const exists = list.some((x) => x.id === item.id);
-                return {
+            onSaveExpense={(item: Expense) => {
+              void persistDb(
+                (prev) => {
+                  const list = prev.expenses || [];
+                  const exists = list.some((x) => x.id === item.id);
+                  return {
+                    ...prev,
+                    expenses: exists
+                      ? list.map((x) => (x.id === item.id ? item : x))
+                      : [...list, item],
+                  };
+                },
+                { actionLabel: 'บันทึกรายการค่าใช้จ่าย' }
+              );
+            }}
+            onDeleteExpense={(id) => {
+              void persistDb(
+                (prev) => ({
                   ...prev,
-                  expenses: exists
-                    ? list.map((x) => (x.id === item.id ? item : x))
-                    : [...list, item],
-                };
-              })
-            }
-            onDeleteExpense={(id) =>
-              persistDb((prev) => ({
-                ...prev,
-                expenses: (prev.expenses || []).filter((x) => x.id !== id),
-              }))
-            }
+                  expenses: (prev.expenses || []).filter((x) => x.id !== id),
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
             onExportCSV={handleExportCSV}
             onAlert={showAlert}
             onConfirm={showConfirm}
@@ -1011,23 +1254,29 @@ export default function App() {
         {page === 'claims' && (
           <ClaimsPage
             db={db}
-            onSaveClaim={(item: Claim) =>
-              persistDb((prev) => {
-                const exists = prev.claims.some((x) => x.id === item.id);
-                return {
+            onSaveClaim={(item: Claim) => {
+              void persistDb(
+                (prev) => {
+                  const exists = prev.claims.some((x) => x.id === item.id);
+                  return {
+                    ...prev,
+                    claims: exists
+                      ? prev.claims.map((x) => (x.id === item.id ? item : x))
+                      : [...prev.claims, item],
+                  };
+                },
+                { actionLabel: 'บันทึกรายการเคลมของเสีย' }
+              );
+            }}
+            onDeleteClaim={(id) => {
+              void persistDb(
+                (prev) => ({
                   ...prev,
-                  claims: exists
-                    ? prev.claims.map((x) => (x.id === item.id ? item : x))
-                    : [...prev.claims, item],
-                };
-              })
-            }
-            onDeleteClaim={(id) =>
-              persistDb((prev) => ({
-                ...prev,
-                claims: prev.claims.filter((x) => x.id !== id),
-              }))
-            }
+                  claims: prev.claims.filter((x) => x.id !== id),
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
             onExportCSV={handleExportCSV}
             onConfirm={showConfirm}
           />
@@ -1040,30 +1289,42 @@ export default function App() {
         {page === 'settings' && (
           <SettingsPage
             db={db}
-            onAddProduct={(name, unitKg) =>
-              persistDb((prev) => ({
-                ...prev,
-                products: [...prev.products, { id: uid(), name, unitKg }],
-              }))
-            }
-            onAddSupplier={(name, phone, note) =>
-              persistDb((prev) => ({
-                ...prev,
-                suppliers: [...prev.suppliers, { id: uid(), name, phone, note }],
-              }))
-            }
-            onAddCustomer={(name, phone, note) =>
-              persistDb((prev) => ({
-                ...prev,
-                customers: [...prev.customers, { id: uid(), name, phone, note }],
-              }))
-            }
-            onDeleteSetting={(type, id) =>
-              persistDb((prev) => ({
-                ...prev,
-                [type]: prev[type].filter((x) => x.id !== id),
-              }))
-            }
+            onAddProduct={(name, unitKg) => {
+              void persistDb(
+                (prev) => ({
+                  ...prev,
+                  products: [...prev.products, { id: uid(), name, unitKg }],
+                }),
+                { actionLabel: `เพิ่มสินค้า "${name}"` }
+              );
+            }}
+            onAddSupplier={(name, phone, note) => {
+              void persistDb(
+                (prev) => ({
+                  ...prev,
+                  suppliers: [...prev.suppliers, { id: uid(), name, phone, note }],
+                }),
+                { actionLabel: `เพิ่ม Supplier "${name}"` }
+              );
+            }}
+            onAddCustomer={(name, phone, note) => {
+              void persistDb(
+                (prev) => ({
+                  ...prev,
+                  customers: [...prev.customers, { id: uid(), name, phone, note }],
+                }),
+                { actionLabel: `เพิ่มลูกค้า "${name}"` }
+              );
+            }}
+            onDeleteSetting={(type, id) => {
+              void persistDb(
+                (prev) => ({
+                  ...prev,
+                  [type]: prev[type].filter((x) => x.id !== id),
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
             onAlert={showAlert}
             onConfirm={showConfirm}
           />
@@ -1073,83 +1334,93 @@ export default function App() {
           <StoragePage
             db={db}
             storageInfo={storageInfo}
+            legacyLocalCount={legacyLocalInfo?.totalRecords || 0}
+            onMigrateLegacyLocal={handleMigrateLegacyLocal}
+            onClearLegacyLocal={handleClearLegacyLocal}
             onRefreshStorage={() => handleRefreshStorage()}
-            onPurge={(before, types) =>
-              persistDb((prev) => {
-                const next = { ...prev };
-                const del = <T extends { id: string }>(arr: T[], ids: T[]) => {
-                  const set = new Set(ids.map((x) => x.id));
-                  return arr.filter((x) => !set.has(x.id));
-                };
-                // Recompute purge plan cleanly on prev
-                const collections = types.includes('collections')
-                  ? prev.collections.filter((c) => (c.date || '') < before)
-                  : [];
-                const claims = types.includes('claims')
-                  ? prev.claims.filter((c) => (c.date || '') < before)
-                  : [];
-                const expenses = types.includes('expenses')
-                  ? (prev.expenses || []).filter((c) => (c.date || '') < before)
-                  : [];
-                const bills = types.includes('bills')
-                  ? prev.bills.filter((b) => {
-                      if ((b.date || '') >= before) return false;
-                      const got = prev.collections
-                        .filter((c) => c.billId === b.id && c.status === 'เก็บแล้ว')
-                        .reduce((s, c) => s + (Number(c.amount) || 0), 0);
-                      const total = Number(b.total) || 0;
-                      const remain = Math.round((total - got) * 100) / 100;
-                      return total <= 0 || (got > 0 && remain <= 0.009);
-                    })
-                  : [];
-                const willRemoveBillIds = new Set(bills.map((b) => b.id));
-                const loads = types.includes('loads')
-                  ? prev.loads.filter((l) => {
-                      if ((l.date || '') >= before) return false;
-                      const related = prev.bills.filter((b) => b.loadId === l.id);
-                      if (related.some((b) => !willRemoveBillIds.has(b.id)))
-                        return false;
-                      const billed = related.reduce(
-                        (s, b) => s + (Number(b.kg) || 0),
-                        0
-                      );
-                      return (Number(l.kg) || 0) - billed <= 0.0005;
-                    })
-                  : [];
-                const purchases = types.includes('purchases')
-                  ? prev.purchases.filter((p) => (p.date || '') < before)
-                  : [];
+            onPurge={(before, types) => {
+              void persistDb(
+                (prev) => {
+                  const next = { ...prev };
+                  const del = <T extends { id: string }>(arr: T[], ids: T[]) => {
+                    const set = new Set(ids.map((x) => x.id));
+                    return arr.filter((x) => !set.has(x.id));
+                  };
+                  const collections = types.includes('collections')
+                    ? prev.collections.filter((c) => (c.date || '') < before)
+                    : [];
+                  const claims = types.includes('claims')
+                    ? prev.claims.filter((c) => (c.date || '') < before)
+                    : [];
+                  const expenses = types.includes('expenses')
+                    ? (prev.expenses || []).filter((c) => (c.date || '') < before)
+                    : [];
+                  const bills = types.includes('bills')
+                    ? prev.bills.filter((b) => {
+                        if ((b.date || '') >= before) return false;
+                        const got = prev.collections
+                          .filter((c) => c.billId === b.id && c.status === 'เก็บแล้ว')
+                          .reduce((s, c) => s + (Number(c.amount) || 0), 0);
+                        const total = Number(b.total) || 0;
+                        const remain = Math.round((total - got) * 100) / 100;
+                        return total <= 0 || (got > 0 && remain <= 0.009);
+                      })
+                    : [];
+                  const willRemoveBillIds = new Set(bills.map((b) => b.id));
+                  const loads = types.includes('loads')
+                    ? prev.loads.filter((l) => {
+                        if ((l.date || '') >= before) return false;
+                        const related = prev.bills.filter((b) => b.loadId === l.id);
+                        if (related.some((b) => !willRemoveBillIds.has(b.id)))
+                          return false;
+                        const billed = related.reduce(
+                          (s, b) => s + (Number(b.kg) || 0),
+                          0
+                        );
+                        return (Number(l.kg) || 0) - billed <= 0.0005;
+                      })
+                    : [];
+                  const purchases = types.includes('purchases')
+                    ? prev.purchases.filter((p) => (p.date || '') < before)
+                    : [];
 
-                if (types.includes('collections'))
-                  next.collections = del(prev.collections, collections);
-                if (types.includes('bills')) {
-                  next.collections = (next.collections || []).filter(
-                    (c) => !willRemoveBillIds.has(c.billId)
-                  );
-                  next.bills = del(prev.bills, bills);
-                }
-                if (types.includes('loads')) next.loads = del(prev.loads, loads);
-                if (types.includes('purchases'))
-                  next.purchases = del(prev.purchases, purchases);
-                if (types.includes('claims'))
-                  next.claims = del(prev.claims, claims);
-                if (types.includes('expenses'))
-                  next.expenses = del(prev.expenses || [], expenses);
-                return next;
-              })
-            }
-            onResetTransactions={() =>
-              persistDb((prev) => ({
-                ...prev,
-                purchases: [],
-                loads: [],
-                bills: [],
-                collections: [],
-                claims: [],
-                expenses: [],
-              }))
-            }
-            onClearAll={() => persistDb(() => cloneDefaultData())}
+                  if (types.includes('collections'))
+                    next.collections = del(prev.collections, collections);
+                  if (types.includes('bills')) {
+                    next.collections = (next.collections || []).filter(
+                      (c) => !willRemoveBillIds.has(c.billId)
+                    );
+                    next.bills = del(prev.bills, bills);
+                  }
+                  if (types.includes('loads')) next.loads = del(prev.loads, loads);
+                  if (types.includes('purchases'))
+                    next.purchases = del(prev.purchases, purchases);
+                  if (types.includes('claims'))
+                    next.claims = del(prev.claims, claims);
+                  if (types.includes('expenses'))
+                    next.expenses = del(prev.expenses || [], expenses);
+                  return next;
+                },
+                { alreadyConfirmed: true }
+              );
+            }}
+            onResetTransactions={() => {
+              void persistDb(
+                (prev) => ({
+                  ...prev,
+                  purchases: [],
+                  loads: [],
+                  bills: [],
+                  collections: [],
+                  claims: [],
+                  expenses: [],
+                }),
+                { alreadyConfirmed: true }
+              );
+            }}
+            onClearAll={() => {
+              void persistDb(() => cloneDefaultData(), { alreadyConfirmed: true });
+            }}
             onOpenArchiveModal={handleOpenArchiveModal}
             onAlert={showAlert}
             onConfirm={showConfirm}
@@ -1161,8 +1432,12 @@ export default function App() {
           <BackupPage
             db={db}
             onSetPage={setPage}
-            onRestoreDB={(nextDb) => persistDb(() => nextDb)}
-            onClearAll={() => persistDb(() => cloneDefaultData())}
+            onRestoreDB={(nextDb) => {
+              void persistDb(() => nextDb, { alreadyConfirmed: true });
+            }}
+            onClearAll={() => {
+              void persistDb(() => cloneDefaultData(), { alreadyConfirmed: true });
+            }}
             onExportCSV={handleExportCSV}
             onOpenSheetsModal={() => setSheetsModalOpen(true)}
             onOpenArchiveModal={handleOpenArchiveModal}
@@ -1174,9 +1449,7 @@ export default function App() {
         </PageErrorBoundary>
 
         <div className="footer-note no-print">
-          ข้อมูลเก็บใน localStorage ของเบราว์เซอร์เครื่องนี้ และสามารถซิงก์กับ Google
-          Sheets ได้ตลอดเวลา · ควรสำรอง JSON เป็นประจำ · เช็คพื้นที่ที่แท็บ
-          จัดการข้อมูล
+          โหมดออนไลน์ Google Sheets · ข้อมูลทั้งหมดบันทึกและซิงก์บน Google Sheets โดยตรง (ไม่เก็บข้อมูลร้านใน localStorage) · ตรวจสอบสถานะได้ที่แท็บ จัดการข้อมูล
         </div>
       </main>
 
@@ -1186,23 +1459,28 @@ export default function App() {
           db={db}
           load={activeBillModalLoad}
           editingBill={activeEditingBill}
-          onSave={(bill) => {
-            persistDb((prev) => {
-              const exists = prev.bills.some((x) => x.id === bill.id);
-              return {
-                ...prev,
-                bills: exists
-                  ? prev.bills.map((x) => (x.id === bill.id ? bill : x))
-                  : [...prev.bills, bill],
-                collections: exists
-                  ? prev.collections.map((c) =>
-                      c.billId === bill.id ? { ...c, billNo: bill.billNo } : c
-                    )
-                  : prev.collections,
-              };
-            });
-            setBillModalLoadId(null);
-            setEditingBillId(null);
+          onSave={async (bill) => {
+            const ok = await persistDb(
+              (prev) => {
+                const exists = prev.bills.some((x) => x.id === bill.id);
+                return {
+                  ...prev,
+                  bills: exists
+                    ? prev.bills.map((x) => (x.id === bill.id ? bill : x))
+                    : [...prev.bills, bill],
+                  collections: exists
+                    ? prev.collections.map((c) =>
+                        c.billId === bill.id ? { ...c, billNo: bill.billNo } : c
+                      )
+                    : prev.collections,
+                };
+              },
+              { actionLabel: editingBillId ? `แก้ไขบิล ${bill.billNo}` : `ตัดบิล ${bill.billNo}` }
+            );
+            if (ok) {
+              setBillModalLoadId(null);
+              setEditingBillId(null);
+            }
           }}
           onClose={() => {
             setBillModalLoadId(null);
@@ -1226,10 +1504,16 @@ export default function App() {
         hasUnsynced={hasUnsynced}
         onSetSheetConfig={setSheetConfig}
         onReplaceDb={(nextDb) => {
-          persistDb(() => nextDb, false);
+          dbRef.current = nextDb;
+          setDb(nextDb);
+          setOnlineLoaded(true);
+          setHasUnsynced(false);
+          refreshStorageInfo(nextDb).then(setStorageInfo).catch(() => {});
+        }}
+        onMarkSynced={() => {
+          setOnlineLoaded(true);
           setHasUnsynced(false);
         }}
-        onMarkSynced={() => setHasUnsynced(false)}
         onOpenArchiveModal={handleOpenArchiveModal}
         onConfirm={showConfirm}
         onAlert={showAlert}
@@ -1245,11 +1529,14 @@ export default function App() {
           sheetConfig={sheetConfig}
           runWithToken={runWithToken}
           onUpdateDbAfterArchive={(nextDb, syncedAt) => {
-            persistDb(() => nextDb, false);
+            dbRef.current = nextDb;
+            setDb(nextDb);
+            setOnlineLoaded(true);
             setHasUnsynced(false);
             if (sheetConfig) {
               setSheetConfig({ ...sheetConfig, lastSyncedAt: syncedAt });
             }
+            refreshStorageInfo(nextDb).then(setStorageInfo).catch(() => {});
           }}
           onRestoreArchivedToDb={handleRestoreArchivedToDb}
           onOpenSheetsSetup={() => setSheetsModalOpen(true)}
